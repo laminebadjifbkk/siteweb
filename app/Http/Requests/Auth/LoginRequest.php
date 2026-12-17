@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Http;
 
 class LoginRequest extends FormRequest
 {
@@ -25,13 +26,55 @@ class LoginRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
+    /* public function rules(): array
     {
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
         ];
-    }
+    } */
+
+        public function rules(): array
+{
+    return [
+        'email' => ['required', 'string', 'email'],
+        'password' => ['required', 'string'],
+
+        'g-recaptcha-response' => [
+            'required',
+            'string',
+            function ($attribute, $value, $fail) {
+                $secret = config('services.recaptcha.secret_key');
+
+                if (empty($secret)) {
+                    $fail('La configuration reCAPTCHA est absente.');
+                    return;
+                }
+
+                try {
+                    $response = Http::asForm()
+                        ->timeout(5)
+                        ->post('https://www.google.com/recaptcha/api/siteverify', [
+                            'secret' => $secret,
+                            'response' => $value,
+                            'remoteip' => $this->ip(),
+                        ]);
+
+                    if (
+                        ! $response->successful()
+                        || $response->json('success') !== true
+                    ) {
+                        $fail('Veuillez confirmer que vous n’êtes pas un robot.');
+                    }
+                } catch (\Throwable $e) {
+                    report($e);
+
+                    $fail('La vérification de sécurité est indisponible. Veuillez réessayer.');
+                }
+            },
+        ],
+    ];
+}
 
     /**
      * Attempt to authenticate the request's credentials.

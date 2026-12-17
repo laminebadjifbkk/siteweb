@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Connexion — Administration</title>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script>
         /* Applique le thème choisi dans l'admin avant l'affichage, pour éviter un flash */
         try {
@@ -409,6 +410,42 @@
                 transition: none !important
             }
         }
+    
+        /* Google reCAPTCHA */
+        .captcha-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 22px 0;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .captcha-error {
+            display: block;
+            margin-top: 8px;
+            color: var(--bad);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .home-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 44px;
+            margin-top: 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .home-link:hover {
+            background: var(--bg);
+            border-color: var(--accent);
+        }
     </style>
 </head>
 
@@ -489,12 +526,21 @@
 
                     </div>
 
-                    <button class="go" id="go" type="submit">Se connecter</button>
-                    <br>
-                    <br>
-                    <div class="row">
-                    <a href="{{ route('home') }}">← Retour à la page d'accueil</a>
+                    <div class="captcha-wrap">
+                        <div class="g-recaptcha"
+                            data-sitekey="{{ config('services.recaptcha.site_key') }}">
+                        </div>
                     </div>
+
+                    @error('g-recaptcha-response')
+                        <span class="captcha-error" role="alert">{{ $message }}</span>
+                    @enderror
+
+                    <button class="go" id="go" type="submit">Se connecter</button>
+
+                    <a class="home-link" href="{{ route('home') }}">
+                        ← Retour à la page d'accueil
+                    </a>
                 </form>
 
                 <p class="foot">Un problème de connexion ? Contactez l'administrateur du site.</p>
