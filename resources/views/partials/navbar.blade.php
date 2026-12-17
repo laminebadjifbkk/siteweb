@@ -18,7 +18,6 @@
             <a href="https://sigof.onfp.sn" rel="noopener">Espace SIGOF</a>
             @guest
                 <a href="{{ route('login') }}">Connexion</a>
-                <a href="{{ route('register') }}">Inscription</a>
             @endguest
             @auth
                 <a href="{{ route('dashboard') }}">Mon espace</a>
