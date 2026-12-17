@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ArticleController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -68,6 +69,28 @@ Route::middleware(['auth', 'verified', 'can:articles.view'])
             Route::post('articles', [ArticleController::class, 'store'])
                 ->name('articles.store');
         });
+    });
+
+
+/*
+|--------------------------------------------------------------------------
+| Gestion des utilisateurs
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth', 'verified', 'can:users.manage'])
+    ->prefix('admin/users')
+    ->name('admin.users.')
+    ->controller(UserController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{user}/edit', 'edit')->name('edit');
+        Route::put('/{user}', 'update')->name('update');
+        Route::delete('/{user}', 'destroy')->name('destroy');
+        Route::post('/{user}/resend-password-link', 'resendPasswordLink')
+            ->name('resend-password-link');
     });
 
 

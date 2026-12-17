@@ -49,6 +49,11 @@ class NewPasswordController extends Controller
                 ])->save();
 
                 event(new PasswordReset($user));
+
+                // Vérification obligatoire de l'adresse après définition du mot de passe.
+                if (!$user->hasVerifiedEmail()) {
+                    $user->sendEmailVerificationNotification();
+                }
             }
         );
 

@@ -732,7 +732,13 @@
             <a href="#">Newsletter</a>
             <a href="#">Messages reçus<span class="n">5</span></a>
             <small>Administration</small>
-            <a href="#">Utilisateurs et rôles</a>
+            @can('users.manage')
+                <a href="{{ route('admin.users.index') }}"
+                    class="{{ request()->routeIs('admin.users.*') ? 'on' : '' }}"
+                    @if (request()->routeIs('admin.users.*')) aria-current="page" @endif>
+                    Utilisateurs et rôles
+                </a>
+            @endcan
             <a href="#">Paramètres</a>
         </nav>
         <div class="me">
