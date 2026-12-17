@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Translatable\HasTranslations;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Article extends Model
 {
@@ -54,4 +55,9 @@ class Article extends Model
     {
         return static::where("slug->{$locale}", $slug)->first();
     }
+
+    public function attachments(): HasMany
+{
+    return $this->hasMany(ArticleAttachment::class);
+}
 }
