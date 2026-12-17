@@ -486,9 +486,15 @@
                         @if (Route::has('password.request'))
                             <a href="{{ route('password.request') }}">Mot de passe oublié ?</a>
                         @endif
+
                     </div>
 
                     <button class="go" id="go" type="submit">Se connecter</button>
+                    <br>
+                    <br>
+                    <div class="row">
+                    <a href="{{ route('home') }}">← Retour à la page d'accueil</a>
+                    </div>
                 </form>
 
                 <p class="foot">Un problème de connexion ? Contactez l'administrateur du site.</p>
