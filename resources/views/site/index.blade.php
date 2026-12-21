@@ -44,8 +44,8 @@
                         <p class="lead">L'Office national de Formation professionnelle qualifie les travailleurs et
                             les demandeurs d'emploi sur l'ensemble du territoire national, pour une insertion
                             professionnelle durable.</p>
-                        <div class="hero-ctas"><a href="{{ url('formations') }}" class="btn btn-solid">Découvrir nos
-                                formations</a><a href="{{ url('missions') }}" class="btn btn-outline">Nos missions</a></div>
+                        {{-- <div class="hero-ctas"><a href="{{ url('formations') }}" class="btn btn-solid">Découvrir nos
+                                formations</a><a href="{{ url('missions') }}" class="btn btn-outline">Nos missions</a></div> --}}
                     </div>
                     @if (now()->lte('2026-11-30 23:59:59'))
                     <div class="hero-slide">
@@ -65,8 +65,8 @@
                         <h1>Sessions 2026-2027 : pré-inscrivez-vous en ligne.</h1>
                         <p class="lead">Choisissez votre filière, votre pôle régional et déposez votre candidature en
                             quelques minutes. Un conseiller vous recontacte.</p>
-                        <div class="hero-ctas"><a href="{{ url('inscription') }}" class="btn btn-solid">Je me
-                                pré-inscris</a><a href="{{ url('formations') }}" class="btn btn-outline">Voir le catalogue</a>
+                        {{-- <div class="hero-ctas"><a href="{{ url('inscription') }}" class="btn btn-solid">Je me
+                                pré-inscris</a><a href="{{ url('formations') }}" class="btn btn-outline">Voir le catalogue</a> --}}
                         </div>
                     </div>
                     <div class="slide-dots" role="tablist" aria-label="Choisir une annonce"></div>
