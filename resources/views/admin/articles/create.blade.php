@@ -649,6 +649,27 @@
                 </div>
 
                 <div class="card">
+                    <h2>Galerie photos</h2>
+                    @if ($article->exists && $article->images->isNotEmpty())
+                        <div class="two" style="margin-bottom:14px">
+                            @foreach ($article->images as $photo)
+                                <label>
+                                    <img src="{{ asset('storage/' . $photo->path) }}" alt=""
+                                        style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px">
+                                    <input type="checkbox" name="supprimer[]" value="{{ $photo->id }}"> Supprimer
+                                </label>
+                            @endforeach
+                        </div>
+                    @endif
+                    <div class="f"><label for="photos">Ajouter des photos</label>
+                        <input type="file" id="photos" name="photos[]" multiple
+                            accept="image/jpeg,image/png,image/webp">
+                        <span class="hint">10 photos maximum par envoi, 2 Mo chacune. Elles s'affichent en bas de
+                            l'article.</span>
+                    </div>
+                </div>
+
+                <div class="card">
                     <h2>Document joint</h2>
                     <div class="f"><label for="doc">Fichier à télécharger <span
                                 class="hint">(facultatif)</span></label>

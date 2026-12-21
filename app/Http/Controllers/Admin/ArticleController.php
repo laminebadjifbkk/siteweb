@@ -93,6 +93,10 @@ class ArticleController extends Controller
             'domaine_id'       => ['nullable', Rule::exists(Domaine::class, 'id')],
             'image'            => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'image_alt'        => ['nullable', 'string', 'max:255'],
+            'photos'           => ['nullable', 'array', 'max:10'],
+            'photos.*'         => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'supprimer'        => ['nullable', 'array'],
+            'supprimer.*'      => ['integer'],
             'meta_title'       => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:170'],
         ]);
@@ -149,13 +153,23 @@ class ArticleController extends Controller
             Storage::disk('public')->delete($ancienneImage);
         }
 
+        // Galerie : retrait des photos cochées (de cet article uniquement), puis ajout
+        foreach ($article->images()->whereIn('id', $data['supprimer'] ?? [])->get() as $photo) {
+            Storage::disk('public')->delete($photo->path);
+            $photo->delete();
+        }
+
+        foreach ($request->file('photos', []) as $fichier) {
+            $article->images()->create(['path' => $fichier->store('articles/galerie', 'public')]);
+        }
+
         return redirect()
             ->route('admin.articles.index')
             ->with('success', 'Article « ' . $article->title . ' » enregistré.');
     }
 
     /** Ne garde que les balises autorisées, sans attributs (sauf les liens sûrs). */
-    private function nettoyer(?string $html): string
+    public static function nettoyer(?string $html): string
     {
         $html = strip_tags($html ?? '', self::ALLOWED_TAGS);
         if (trim($html) === '') {

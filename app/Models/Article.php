@@ -60,4 +60,9 @@ class Article extends Model
 {
     return $this->hasMany(ArticleAttachment::class);
 }
+
+public function images(): HasMany
+{
+    return $this->hasMany(ArticleImage::class);
+}
 }
