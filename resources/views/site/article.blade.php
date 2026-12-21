@@ -4,282 +4,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Forum national des compétences et de l'emploi : rendez-vous au CICES à la mi-novembre-ONFP</title>
-    <meta name="description"
-        content="L'ONFP réunira apprenants, entreprises, opérateurs et partenaires pour plusieurs jours d'échanges, de démonstrations et de recrutements.">
-    <meta name="theme-color" content="#00853F">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ONFP-Office National de Formation Professionnelle">
-    <meta property="og:title"
-        content="Forum national des compétences et de l'emploi : rendez-vous au CICES à la mi-novembre-ONFP">
-    <meta property="og:description"
-        content="L'ONFP réunira apprenants, entreprises, opérateurs et partenaires pour plusieurs jours d'échanges, de démonstrations et de recrutements.">
-    <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
-    <meta property="og:locale" content="fr_SN">
-    <link rel="canonical" href="https://www.onfp.sn/article.html">
-    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>{{ $article->meta_title ?: $article->title }} - ONFP</title>
+    <meta name="description" content="{{ $article->meta_description ?: $article->excerpt }}">
+    @unless ($article->seo_index)
+        <meta name="robots" content="noindex">
+    @endunless
+    <link rel="icon" href="{{ asset('assets/img/favicon.ico') }}" sizes="any">
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <style>
+        .article {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .article h1 {
+            line-height: 1.2;
+        }
+
+        .article .une {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .galerie {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .galerie img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .tags span {
+            display: inline-block;
+            background: #e3f2ea;
+            color: #05603a;
+            border-radius: 99px;
+            padding: 3px 12px;
+            margin: 0 6px 6px 0;
+            font-weight: 700;
+        }
+
+        .partage a {
+            margin-left: 12px;
+            font-weight: 700;
+        }
+
+        .commentaire {
+            border-top: 1px solid #dfe7e2;
+            padding: 12px 0;
+        }
+
+        .form-com {
+            display: grid;
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .form-com input,
+        .form-com textarea {
+            font: inherit;
+            padding: 10px;
+            border: 1px solid #9fb0a6;
+            border-radius: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-com button {
+            justify-self: start;
+        }
+
+        .ok {
+            color: #05603a;
+            font-weight: 700;
+        }
+
+        .erreur {
+            color: #b3151b;
+            margin: 0;
+        }
+    </style>
 </head>
 
 <body>
-    {{-- <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<div class="badge-bar">
-  <div class="container">
-    <div class="flagdots"><i style="background:#00853F"></i><i style="background:#FDB913"></i><i style="background:#E4032E"></i>
-      <span style="margin-left:6px">République du Sénégal<span class="ministry">-Ministère de l'Emploi et de la Formation professionnelle et technique</span></span></div>
-    <div class="links">
-      <a class="hide-sm" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
-      <a class="hide-sm" href="tel:+221338279251">+221 33 827 92 51</a>
-      <a href="https://sigof.onfp.sn" rel="noopener">Espace SIGOF</a>
-      <span class="lang"><a href="#" aria-current="true" lang="fr">FR</a> <a href="#" lang="en" title="Version anglaise-à développer">EN</a></span>
-    </div>
-  </div>
-</div>
+    @include('partials.navbar', ['active' => 'actualites'])
 
-<header class="site">
-  <div class="container nav-wrap">
-    <a class="brand" href="index.html" aria-label="ONFP-Accueil">
-      <img src="assets/img/logo-onfp-240.webp" alt="Logo ONFP-Office National de Formation Professionnelle" width="64" height="67">
-    </a>
-    <nav class="main" aria-label="Navigation principale"><ul><li><a href="index.html">Accueil</a></li><li class="has-sub"><a href="{{ url('/a-propos') }}">L'ONFP</a><ul class="submenu"><li><a href="{{ url('/a-propos') }}">Présentation & gouvernance</a></li><li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li><li><a href="{{ url('missions') }}">Nos missions</a></li><li><a href="{{ route('poles-regionaux') }}">Pôles régionaux</a></li><li><a href="{{ url('documentation') }}">Documentation</a></li></ul></li><li class="has-sub"><a href="{{ url('formations') }}">Formations</a><ul class="submenu"><li><a href="{{ url('formations') }}">Catalogue des formations</a></li><li><a href="{{ url('certification') }}">Certification & VAE</a></li><li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li><li><a href="{{ url('inscription') }}">Pré-inscription en ligne</a></li></ul></li><li><a href="operateurs.html">Opérateurs</a></li><li><a href="actualites.html" aria-current="page">Actualités</a></li><li><a href="{{ url('marches-publics') }}">Marchés publics</a></li><li><a href="{{ url('contact') }}">Contact</a></li></ul></nav>
-    <div class="nav-actions">
-      <button class="icon-btn" type="button" data-open-search aria-label="Rechercher"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <a href="{{ url('inscription') }}" class="nav-cta">S'inscrire à une formation</a>
-      <button class="icon-btn burger" type="button" aria-label="Ouvrir le menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    </div>
-  </div>
-</header>
-<div class="flag-strip" aria-hidden="true"><i></i><i></i><i></i></div>
-
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="backdrop" data-close-drawer></div>
-  <div class="panel" role="dialog" aria-label="Menu">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <img src="assets/img/logo-onfp-240.webp" alt="ONFP" style="height:52px;width:auto">
-      <button class="icon-btn" type="button" data-close-drawer aria-label="Fermer le menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <ul><li><a href="index.html">Accueil</a></li><li><a href="{{ url('/a-propos') }}">L'ONFP</a><ul><li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li><li><a href="{{ url('missions') }}">Nos missions</a></li><li><a href="{{ route('poles-regionaux') }}">Pôles régionaux</a></li><li><a href="{{ url('documentation') }}">Documentation</a></li></ul></li><li><a href="{{ url('formations') }}">Formations</a><ul><li><a href="{{ url('certification') }}">Certification & VAE</a></li><li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li><li><a href="{{ url('inscription') }}">Pré-inscription en ligne</a></li></ul></li><li><a href="operateurs.html">Opérateurs</a></li><li><a href="actualites.html">Actualités</a></li><li><a href="{{ url('marches-publics') }}">Marchés publics</a></li><li><a href="{{ url('contact') }}">Contact</a></li></ul>
-    <a href="{{ url('inscription') }}" class="btn btn-orange" style="width:100%;justify-content:center">S'inscrire à une formation</a>
-  </div>
-</div>
-
-<div class="search-overlay" id="search-overlay" role="dialog" aria-label="Recherche">
-  <button class="close" type="button" aria-label="Fermer la recherche">×</button>
-  <form action="recherche.html" method="get" role="search">
-    <label class="sr-only" for="q-global">Rechercher sur le site</label>
-    <input id="q-global" type="search" name="q" placeholder="Rechercher une formation, un document, une actualité…">
-    <button class="btn btn-solid" type="submit">Rechercher</button>
-  </form>
-</div> --}}
-
-    @include('partials.navbar', ['active' => 'article'])
     <main id="contenu">
+        <article class="article">
+            <p><a href="{{ route('actualites') }}">← Toutes les actualités</a></p>
+            <h1>{{ $article->title }}</h1>
+            <p><time
+                    datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}</time>
+                · {{ $article->domaine->name ?? 'Actualité' }} · {{ $minutes }} min de lecture
+                · {{ number_format($article->views, 0, ',', ' ') }} vue(s)
+                @if ($article->comments_enabled) · <a href="#commentaires">{{ $article->comments->count() }}
+                commentaire(s)</a> @endif
+            </p>
 
-        <section class="section" style="padding-bottom:40px">
-            <div class="container">
-                <div class="alert info" style="margin-bottom:24px"><strong>Gabarit d'article.</strong> Structure type
-                    d'une actualité (titre, chapô, image, corps, partage, articles liés). Contenu à remplacer.</div>
-                <div class="article-head">
-                    <span class="pill orange">Événement</span>
-                    <h1 style="margin-top:14px">Forum national des compétences et de l'emploi : rendez-vous au CICES à
-                        la mi-novembre</h1>
-                    <div class="article-meta"><span><svg viewBox="0 0 24 24" width="15" height="15"
-                                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="5" width="18" height="16" rx="2" />
-                                <path d="M3 10h18M8 3v4M16 3v4" />
-                            </svg> Publié le 29 septembre 2026</span><span><svg viewBox="0 0 24 24" width="15"
-                                height="15" fill="none" stroke="currentColor" stroke-width="1.8"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="9" cy="8" r="3.5" />
-                                <path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5" />
-                                <circle cx="17" cy="9" r="2.5" />
-                                <path d="M17 14c2.3 0 4 1.3 4.5 4" />
-                            </svg> Service communication</span><span><svg viewBox="0 0 24 24" width="15"
-                                height="15" fill="none" stroke="currentColor" stroke-width="1.8"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="12" r="9" />
-                                <path d="M12 7v5l3 2" />
-                            </svg> 3 min de lecture</span></div>
+            @if ($article->featured_image)
+                <img class="une" src="{{ asset('storage/' . $article->featured_image) }}"
+                    alt="{{ $article->image_alt ?: $article->title }}">
+            @endif
+
+            {{-- $body est nettoyé dans le contrôleur --}}
+            {!! $body !!}
+
+            @if ($article->images->isNotEmpty())
+                <h2>Photos</h2>
+                <div class="galerie">
+                    @foreach ($article->images as $photo)
+                        <a href="{{ asset('storage/' . $photo->path) }}" target="_blank" rel="noopener">
+                            <img src="{{ asset('storage/' . $photo->path) }}" loading="lazy"
+                                alt="{{ $article->title }}, photo {{ $loop->iteration }}">
+                        </a>
+                    @endforeach
                 </div>
-                <div class="thumb t-orange article-cover" role="img" aria-label="Photo de couverture-à fournir">
-                </div>
-                <div class="layout-main-side">
-                    <article class="prose">
-                        <p style="font-size:18px;color:var(--ink)"><strong>L'ONFP réunira apprenants, entreprises,
-                                opérateurs et partenaires pour plusieurs jours d'échanges, de démonstrations et de
-                                recrutements.</strong></p>
-                        <p>L'Office national de Formation professionnelle organise, à la mi-novembre 2026, le Forum
-                            national des compétences et de l'emploi au Centre international du commerce extérieur du
-                            Sénégal (CICES), à Dakar. <em class="todo">[Dates exactes, horaires, thème officiel]</em>
-                        </p>
-                        <h2>Un espace de rencontre entre formation et emploi</h2>
-                        <p>Pendant <em class="todo">[x]</em> jours, les visiteurs pourront découvrir les filières de
-                            formation, assister à des démonstrations de métiers, rencontrer les opérateurs et les
-                            entreprises, et participer à des panels sur l'adéquation formation-emploi.</p>
-                        <blockquote>« <em class="todo">[Citation de la Directrice générale]</em> »</blockquote>
-                        <h2>Au programme</h2>
-                        <ul>
-                            <li>Cérémonie officielle d'ouverture</li>
-                            <li>Stands des pôles régionaux et des opérateurs</li>
-                            <li>Panels et conférences thématiques</li>
-                            <li>Espace recrutement et orientation</li>
-                            <li>Démonstrations de métiers par les apprenants</li>
-                        </ul>
-                        <h2>Informations pratiques</h2>
-                        <p>Lieu : CICES, Dakar. Entrée : <em class="todo">[libre / sur inscription]</em>. Exposants et
-                            partenaires : <a href="{{ url('contact') }}?objet=forum">formulaire de contact</a>.</p>
-                        <div class="share"><strong>Partager :</strong>
-                            <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.onfp.sn/article.html"
-                                target="_blank" rel="noopener">Facebook</a>
-                            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.onfp.sn/article.html"
-                                target="_blank" rel="noopener">LinkedIn</a>
-                            <a href="https://wa.me/?text=https://www.onfp.sn/article.html" target="_blank"
-                                rel="noopener">WhatsApp</a>
-                            <a href="#" data-copy-link>Copier le lien</a>
+            @endif
+
+            @if ($article->tags->isNotEmpty())
+                <p class="tags">
+                    @foreach ($article->tags as $tag)
+                        <span>#{{ $tag->name }}</span>
+                    @endforeach
+                </p>
+            @endif
+
+            @php $adresse = route('articles.show', $article->slug); @endphp
+            <p class="partage">Partager :
+                <a href="https://wa.me/?text={{ urlencode($article->title . ' ' . $adresse) }}" target="_blank"
+                    rel="noopener">WhatsApp</a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($adresse) }}" target="_blank"
+                    rel="noopener">Facebook</a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($adresse) }}" target="_blank"
+                    rel="noopener">LinkedIn</a>
+            </p>
+
+            @if ($article->comments_enabled)
+                <section id="commentaires">
+                    <h2>Commentaires ({{ $article->comments->count() }})</h2>
+
+                    @if (session('commentaire'))
+                        <p class="ok" role="status">{{ session('commentaire') }}</p>
+                    @endif
+
+                    @forelse ($article->comments as $comment)
+                        <div class="commentaire">
+                            <b>{{ $comment->name }}</b> · {{ $comment->created_at->locale('fr')->diffForHumans() }}
+                            <p style="white-space:pre-line">{{ $comment->content }}</p>
                         </div>
-                    </article>
-                    <aside>
-                        <div class="aside-box">
-                            <h3>Catégories</h3>
-                            <ul>
-                                <li><a href="actualites.html">Événements</a></li>
-                                <li><a href="actualites.html">Formation</a></li>
-                                <li><a href="actualites.html">Études</a></li>
-                                <li><a href="actualites.html">Partenariats</a></li>
-                            </ul>
-                        </div>
-                        <div class="aside-box">
-                            <h3>Médias</h3>
-                            <ul>
-                                <li><a href="#">Galerie photos <em class="todo">[à lier]</em></a></li>
-                                <li><a href="#">Dossier de presse (PDF) <em class="todo">[à lier]</em></a>
-                                </li>
-                            </ul>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-        <section class="section alt">
-            <div class="container">
-                <div class="section-head">
-                    <h2>À lire aussi</h2><a class="link-more" href="actualites.html">Toutes les actualités →</a>
-                </div>
-                <div class="grid grid-3"><a class="news-card" href="article.html" data-item data-cat="institution">
-                        <div class="thumb t-green" role="img" aria-label="Illustration-Institution"><span
-                                class="tag">Institution</span></div>
-                        <div class="news-body"><time class="date">22 septembre 2026</time>
-                            <h3>Le Conseil d'administration adopte la nouvelle identité visuelle de l'ONFP</h3>
-                            <p>Le nouveau logo, aux couleurs du drapeau national, a été validé à l'unanimité. Son
-                                déploiement sur l'ensemble des supports est engagé.</p>
-                        </div>
-                    </a><a class="news-card" href="article.html" data-item data-cat="etude">
-                        <div class="thumb t-grey" role="img" aria-label="Illustration-Étude"><span
-                                class="tag">Étude</span></div>
-                        <div class="news-body"><time class="date">24 novembre 2025</time>
-                            <h3>Métiers, compétences et emplois dans les pôles : l'ONFP partage les résultats de sa
-                                mission de prospection</h3>
-                            <p>Atelier de restitution de l'étude nationale sur les emplois durables pour les jeunes et
-                                les femmes à l'horizon 2035.</p>
-                        </div>
-                    </a><a class="news-card" href="article.html" data-item data-cat="formation">
-                        <div class="thumb t-red" role="img" aria-label="Illustration-Formation"><span
-                                class="tag">Formation</span></div>
-                        <div class="news-body"><time class="date">18 février 2026</time>
-                            <h3>Programme 2026 : ouverture des filières coupe-couture et stylisme-modélisme</h3>
-                            <p>De nouvelles filières qualifiantes ouvertes aux candidats sur l'ensemble du territoire.
-                            </p>
-                        </div>
-                    </a></div>
-            </div>
-        </section>
+                    @empty
+                        <p>Soyez le premier à réagir.</p>
+                    @endforelse
+
+                    <form class="form-com" method="POST" action="{{ route('articles.comment', $article->slug) }}">
+                        @csrf
+                        @foreach ($errors->all() as $erreur)
+                            <p class="erreur">{{ $erreur }}</p>
+                        @endforeach
+                        <label for="c-nom">Nom</label>
+                        <input id="c-nom" name="name" value="{{ old('name') }}" maxlength="80" required>
+                        <label for="c-email">E-mail (non publié)</label>
+                        <input id="c-email" name="email" type="email" value="{{ old('email') }}" required>
+                        <input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+                        <label for="c-texte">Commentaire</label>
+                        <textarea id="c-texte" name="content" rows="4" maxlength="2000"
+                            required>{{ old('content') }}</textarea>
+                        <button type="submit" class="btn btn-green">Envoyer</button>
+                    </form>
+                </section>
+            @endif
+
+            @if ($lies->isNotEmpty())
+                <h2>À lire aussi</h2>
+                <ul>
+                    @foreach ($lies as $autre)
+                        <li><a href="{{ route('articles.show', $autre->slug) }}">{{ $autre->title }}</a></li>
+                    @endforeach
+                </ul>
+            @endif
+        </article>
     </main>
 
-    {{-- <footer class="site">
-        <div class="footer-flag" aria-hidden="true"><i style="background:#00853F"></i><i
-                style="background:#FDB913"></i><i style="background:#E4032E"></i></div>
-        <div class="container footer-inner">
-            <div class="footer-brand">
-                <img src="assets/img/logo-onfp-240.webp" alt="Logo ONFP" width="81" height="84">
-                <p>Établissement public créé par la loi n°86-44 du 11 août 1986, l'Office National de Formation
-                    Professionnelle est la référence de la formation professionnelle au Sénégal.</p>
-                <div class="socials"><a href="#" aria-label="Facebook"
-                        title="Facebook-lien à renseigner"><svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.8c0-.5.3-.8 1-.8Z" />
-                        </svg></a><a href="#" aria-label="LinkedIn" title="LinkedIn-lien à renseigner"><svg
-                            viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                                d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm4 6h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21h-4Z" />
-                        </svg></a><a href="#" aria-label="X" title="X-lien à renseigner"><svg
-                            viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                                d="M17.5 3h3.3l-7.2 8.3L22 21h-6.6l-5.2-6.8L4.3 21H1l7.7-8.8L.8 3h6.8l4.7 6.2Zm-1.2 16h1.8L6.8 4.9H4.9Z" />
-                        </svg></a><a href="#" aria-label="YouTube" title="YouTube-lien à renseigner"><svg
-                            viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                                d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1Z" />
-                        </svg></a></div>
-            </div>
-            <div class="fcol">
-                <h4>L'ONFP</h4>
-                <a href="{{ url('/a-propos') }}">Présentation</a>
-                <a href="{{ url('missions') }}">Nos missions</a>
-                <a href="{{ route('poles-regionaux') }}">Pôles régionaux</a>
-                <a href="actualites.html">Actualités</a>
-                <a href="{{ url('marches-publics') }}">Marchés publics</a>
-            </div>
-            <div class="fcol">
-                <h4>Services</h4>
-                <a href="{{ url('formations') }}">Catalogue des formations</a>
-                <a href="{{ url('inscription') }}">Pré-inscription</a>
-                <a href="{{ url('certification') }}">Certification & VAE</a>
-                <a href="operateurs.html">Opérateurs de formation</a>
-                <a href="https://sigof.onfp.sn" rel="noopener">Plateforme SIGOF</a>
-                <a href="{{ url('documentation') }}">Documentation</a>
-            </div>
-            <div class="fcol">
-                <h4>Contact</h4>
-                <span><em class="todo">Sipres 1, lot 2 - 2 voies Liberté 6, extension VDN</em><br>Dakar, Sénégal</span>
-                <a href="tel:+221338279251">+221 33 827 92 51</a>
-                <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
-                <h4 style="margin-top:22px">Lettre d'information</h4>
-                <form class="newsletter" action="#" method="post"
-                    onsubmit="event.preventDefault();this.innerHTML='<span>Merci, inscription enregistrée.</span>'">
-                    <label class="sr-only" for="nl-email">Adresse e-mail</label>
-                    <input id="nl-email" type="email" required placeholder="Votre e-mail">
-                    <button class="btn btn-solid btn-sm" type="submit">OK</button>
-                </form>
-            </div>
-        </div>
-        <div class="foot-bottom">
-            <div class="container">
-                <span>© <span data-year>2026</span> Office National de Formation Professionnelle-Tous droits
-                    réservés</span>
-                <span><a href="{{ url('mentions-legales') }}">Mentions légales</a><a
-                        href="{{ url('mentions-legales') }}#donnees">Données personnelles</a><a href="{{ url('plan-du-site') }}">Plan
-                        du site</a></span>
-            </div>
-        </div>
-    </footer>
-
-    <button class="to-top" type="button" aria-label="Retour en haut de page">↑</button>
-    <div class="cookie" role="region" aria-label="Cookies">
-        <p>Ce site utilise uniquement des cookies techniques nécessaires à son fonctionnement et des mesures d'audience
-            anonymisées. <a href="{{ url('mentions-legales') }}#cookies">En savoir plus</a></p>
-        <button class="btn btn-solid btn-sm" type="button" data-cookie-ok>J'ai compris</button>
-    </div>
-    <script src="assets/js/main.js" defer></script> --}}
-
     @include('partials.footer')
+
 </body>
 
 </html>

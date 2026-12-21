@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Domaine;
+use App\Models\Tag;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -72,6 +73,7 @@ class ArticleController extends Controller
         return view('admin.articles.create', [
             'article'  => $article,
             'domaines' => Domaine::all(),
+            'tags'     => old('tags', $article->tags->pluck('name')->all()),
             'body'     => $this->nettoyer(old('body', $article->body)),
         ]);
     }
@@ -93,6 +95,8 @@ class ArticleController extends Controller
             'domaine_id'       => ['nullable', Rule::exists(Domaine::class, 'id')],
             'image'            => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'image_alt'        => ['nullable', 'string', 'max:255'],
+            'tags'             => ['nullable', 'array', 'max:10'],
+            'tags.*'           => ['string', 'max:40'],
             'photos'           => ['nullable', 'array', 'max:10'],
             'photos.*'         => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'supprimer'        => ['nullable', 'array'],
@@ -163,9 +167,30 @@ class ArticleController extends Controller
             $article->images()->create(['path' => $fichier->store('articles/galerie', 'public')]);
         }
 
+        $article->tags()->sync($this->idsDesTags($data['tags'] ?? []));
+
         return redirect()
             ->route('admin.articles.index')
             ->with('success', 'Article « ' . $article->title . ' » enregistré.');
+    }
+
+    /** Retrouve ou crée les mots-clés, et renvoie leurs identifiants. */
+    private function idsDesTags(array $noms): array
+    {
+        $locale = app()->getLocale();
+
+        return collect($noms)->map(fn ($n) => trim($n))->filter()->unique()->map(function ($nom) use ($locale) {
+            $tag = Tag::where("name->{$locale}", $nom)->first();
+
+            if (! $tag) {
+                $tag = new Tag();
+                $tag->name = $nom;
+                $tag->slug = Str::slug($nom);
+                $tag->save();
+            }
+
+            return $tag->id;
+        })->all();
     }
 
     /** Ne garde que les balises autorisées, sans attributs (sauf les liens sûrs). */

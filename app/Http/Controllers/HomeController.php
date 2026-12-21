@@ -33,7 +33,7 @@ class HomeController extends Controller
         $q = mb_strtolower($request->string('q')->trim()->value());
 
         $articles = $publics
-            ->with('domaine')
+            ->with(['domaine', 'images'])
             ->when($request->integer('domaine'), fn ($query, $id) => $query->where('domaine_id', $id))
             ->when($q !== '', fn ($query) => $query->whereRaw(
                 "LOWER(JSON_UNQUOTE(JSON_EXTRACT(title, ?))) LIKE ?",

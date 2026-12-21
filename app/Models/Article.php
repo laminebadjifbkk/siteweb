@@ -65,4 +65,9 @@ public function images(): HasMany
 {
     return $this->hasMany(ArticleImage::class);
 }
+
+public function comments(): HasMany
+{
+    return $this->hasMany(ArticleComment::class);
+}
 }

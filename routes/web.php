@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CommentController;
+use App\Http\Controllers\ArticlePublicController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -44,7 +46,21 @@ Route::middleware(['auth', 'verified', 'can:articles.view'])
             Route::post('articles', [ArticleController::class, 'store'])->name('articles.store');
             Route::get('articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
             Route::put('articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
+
+            Route::get('/actualites/{slug}', [ArticlePublicController::class, 'show'])
+            ->name('articles.show');
+            Route::post('/actualites/{slug}/commentaires', [ArticlePublicController::class, 'commenter'])
+                ->middleware('throttle:5,1')->name('articles.comment');
         });
+    });
+
+    Route::middleware(['auth', 'verified', 'can:articles.create'])
+    ->prefix('admin/commentaires')->name('admin.comments.')
+    ->controller(CommentController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::patch('/{comment}', 'approve')->name('approve');
+        Route::delete('/{comment}', 'destroy')->name('destroy');
     });
 
 /* Gestion des utilisateurs */

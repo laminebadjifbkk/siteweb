@@ -708,7 +708,7 @@
 @push('scripts')
     <script>
         const ed = $('#ed');
-        let tags = [],
+        let tags = @json($tags),
             slugEdited = @json($article->exists),
             imgData = '';
         const hasPassword = @json(filled($article->password));
@@ -914,6 +914,8 @@
             }
         };
         $('#tg').onblur = addTag;
+
+        chips();
 
         /* Validation et envoi */
         function validate(draft) {
