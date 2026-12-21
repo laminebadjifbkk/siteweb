@@ -28,6 +28,15 @@
     <style>
         a.chip-btn { text-decoration: none; display: inline-block; }
         a.chip-btn[aria-current="true"] { background: #00853F; border-color: #00853F; color: #fff; }
+        .carte { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+        .carte .news-card { flex: 1; }
+        .album-btn { font: inherit; font-weight: 700; min-height: 44px; border: 1px solid #00853F; border-radius: 8px; background: #fff; color: #05603a; cursor: pointer; }
+        .album-btn:hover { background: #00853F; color: #fff; }
+        #album { width: min(960px, 94vw); max-height: 94vh; border: 0; border-radius: 14px; padding: 14px; background: #10201a; color: #fff; }
+        #album::backdrop { background: rgba(0, 0, 0, .8); }
+        #album img { display: block; width: 100%; height: min(70vh, 640px); object-fit: contain; }
+        #album .barre { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 0; }
+        #album button { font: inherit; min-width: 44px; min-height: 44px; border: 1px solid #ffffff66; border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
     </style>
 </head>
 
@@ -71,6 +80,13 @@
 
                 <div class="grid grid-3">
                     @foreach ($articles as $article)
+                        @php
+                            // Album : image à la une puis photos de la galerie
+                            $album = $article->images->pluck('path')
+                                ->when($article->images->isNotEmpty(), fn ($c) => $c->prepend($article->featured_image))
+                                ->filter()->map(fn ($p) => asset('storage/' . $p))->values();
+                        @endphp
+                        <div class="carte">
                         <a class="news-card"
                             href="{{ Route::has('articles.show') ? route('articles.show', $article->slug) : '#' }}">
                             <div class="thumb {{ ['t-orange', 't-green', 't-grey', 't-red', 't-yellow'][$loop->index % 5] }}"
@@ -86,6 +102,11 @@
                                 <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->body), 150) }}</p>
                             </div>
                         </a>
+                            @if ($album->isNotEmpty())
+                                <button type="button" class="album-btn" data-album="{{ $album->toJson() }}"
+                                    data-titre="{{ $article->title }}">📷 Voir l'album ({{ $album->count() }} photos)</button>
+                            @endif
+                        </div>
                     @endforeach
                 </div>
 
@@ -123,6 +144,50 @@
             </div>
         </section>
     </main>
+
+    <dialog id="album" aria-labelledby="album-titre">
+        <div class="barre">
+            <strong id="album-titre"></strong>
+            <button type="button" data-fermer aria-label="Fermer l'album">✕</button>
+        </div>
+        <img id="album-img" src="" alt="">
+        <div class="barre">
+            <button type="button" data-pas="-1" aria-label="Photo précédente">←</button>
+            <span id="album-num" aria-live="polite"></span>
+            <button type="button" data-pas="1" aria-label="Photo suivante">→</button>
+        </div>
+    </dialog>
+
+    <script>
+        (function () {
+            const boite = document.getElementById('album'),
+                img = document.getElementById('album-img');
+            let photos = [], n = 0, titre = '';
+
+            function montrer(i) {
+                n = (i + photos.length) % photos.length;
+                img.src = photos[n];
+                img.alt = titre + ', photo ' + (n + 1);
+                document.getElementById('album-num').textContent = (n + 1) + ' / ' + photos.length;
+            }
+            document.querySelectorAll('[data-album]').forEach(b => b.addEventListener('click', () => {
+                photos = JSON.parse(b.dataset.album);
+                titre = b.dataset.titre;
+                document.getElementById('album-titre').textContent = titre;
+                montrer(0);
+                boite.showModal();
+            }));
+            boite.addEventListener('click', e => {
+                if (e.target === boite || e.target.closest('[data-fermer]')) return boite.close();
+                const b = e.target.closest('[data-pas]');
+                if (b) montrer(n + Number(b.dataset.pas));
+            });
+            boite.addEventListener('keydown', e => {
+                if (e.key === 'ArrowLeft') montrer(n - 1);
+                if (e.key === 'ArrowRight') montrer(n + 1);
+            });
+        })();
+    </script>
 
     @include('partials.footer')
 
