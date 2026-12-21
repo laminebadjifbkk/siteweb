@@ -26,6 +26,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/home-actus.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/hero-mosaic.css') }}">
 </head>
 
 <body>
@@ -33,8 +34,8 @@
     @include('partials.navbar', ['active' => 'accueil'])
 
     <main id="contenu">
-
-        <section class="hero" aria-label="À la une">
+        @include('partials.hero-mosaic')
+        {{-- <section class="hero" aria-label="À la une">
             <div class="container hero-inner">
                 <div class="hero-slides" role="region" aria-roledescription="carrousel" aria-label="Annonces">
                     <div class="hero-slide active">
@@ -43,10 +44,10 @@
                         <h1>Former le Sénégal de demain.</h1>
                         <p class="lead">L'Office national de Formation professionnelle qualifie les travailleurs et
                             les demandeurs d'emploi sur l'ensemble du territoire national, pour une insertion
-                            professionnelle durable.</p>
+                            professionnelle durable.</p> --}}
                         {{-- <div class="hero-ctas"><a href="{{ url('formations') }}" class="btn btn-solid">Découvrir nos
                                 formations</a><a href="{{ url('missions') }}" class="btn btn-outline">Nos missions</a></div> --}}
-                    </div>
+                    {{-- </div>
                     @if (now()->lte('2026-11-30 23:59:59'))
                     <div class="hero-slide">
                         <div class="hero-tag"><span class="dot" style="background:var(--onfp-orange)"></span>
@@ -65,11 +66,11 @@
                         <h1>Sessions 2026-2027 : pré-inscrivez-vous en ligne.</h1>
                         <p class="lead">Choisissez votre filière, votre pôle régional et déposez votre candidature en
                             quelques minutes. Un conseiller vous recontacte.</p>
-                        <div class="hero-ctas">
+                        <div class="hero-ctas"> --}}
                             {{-- <a href="{{ url('inscription') }}" class="btn btn-solid">Je me
                                 pré-inscris</a>
                                 <a href="{{ url('formations') }}" class="btn btn-outline">Voir le catalogue</a> --}}
-                        </div>
+                       {{--  </div>
                     </div>
                     <div class="slide-dots" role="tablist" aria-label="Choisir une annonce"></div>
                 </div>
@@ -90,7 +91,7 @@
                     <a class="hero-actus-tous" href="{{ url('actualites') }}">Toutes les actualités →</a>
                 </aside>
             </div>
-        </section>
+        </section> --}}
 
         <nav class="container raccourcis" aria-label="Accès rapides">
             <a href="#actualites">Actualités</a>
@@ -359,7 +360,7 @@
                     <a href="{{ url('/actualites') }}" class="link-more">Toutes les actualités →</a>
                 </div>
                 <div class="news-grid">
-                    @forelse ($articles as $article)
+                    @forelse ($une as $article)
                         <a class="news-card {{ $loop->first ? 'feature' : '' }}" data-item
                             href="{{ Route::has('articles.show') ? route('articles.show', $article->slug) : url('actualites') }}">
                             <div class="thumb {{ ['t-orange', 't-green', 't-grey'][$loop->index % 3] }}"

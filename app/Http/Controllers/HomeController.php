@@ -15,10 +15,13 @@ class HomeController extends Controller
             ->where('visibility', 'public')
             ->with('domaine')
             ->latest('published_at')
-            ->take(3)
+            ->take(5)
             ->get();
 
-        return view('site.index', compact('articles'));
+            return view('site.index', [
+                'une'       => $articles,          // mosaïque : 5 articles
+                'dernieres' => $articles->take(3), // « Les dernières nouvelles » : 3 cartes
+            ]);
     }
 
     public function actualites(Request $request): View
