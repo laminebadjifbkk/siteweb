@@ -25,6 +25,7 @@
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/home-actus.css') }}">
 </head>
 
 <body>
@@ -46,16 +47,18 @@
                         <div class="hero-ctas"><a href="{{ url('formations') }}" class="btn btn-solid">Découvrir nos
                                 formations</a><a href="{{ url('missions') }}" class="btn btn-outline">Nos missions</a></div>
                     </div>
-                    {{-- <div class="hero-slide">
+                    @if (now()->lte('2026-11-30 23:59:59'))
+                    <div class="hero-slide">
                         <div class="hero-tag"><span class="dot" style="background:var(--onfp-orange)"></span>
                             Événement · Mi-novembre 2026</div>
                         <h1>Forum national des compétences et de l'emploi au CICES.</h1>
                         <p class="lead">Apprenants, entreprises, opérateurs de formation et partenaires se retrouvent
-                            à Dakar pour rapprocher la formation et l'emploi. <em class="todo">[dates exactes]</em>
+                            à Dakar pour rapprocher la formation et l'emploi.
                         </p>
-                        <div class="hero-ctas"><a href="article.html" class="btn btn-solid">Programme du forum</a><a
+                        <div class="hero-ctas"><a href="{{ url('actualites') }}" class="btn btn-solid">Programme du forum</a><a
                                 href="{{ url('contact') }}" class="btn btn-outline">Devenir exposant</a></div>
                     </div>
+                    @endif
                     <div class="hero-slide">
                         <div class="hero-tag"><span class="dot" style="background:var(--onfp-red)"></span>
                             Inscriptions ouvertes</div>
@@ -65,13 +68,35 @@
                         <div class="hero-ctas"><a href="{{ url('inscription') }}" class="btn btn-solid">Je me
                                 pré-inscris</a><a href="{{ url('formations') }}" class="btn btn-outline">Voir le catalogue</a>
                         </div>
-                    </div> --}}
+                    </div>
                     <div class="slide-dots" role="tablist" aria-label="Choisir une annonce"></div>
                 </div>
-                <div class="hero-art"><img src="{{ asset('assets/img/logo-onfp.webp') }}" alt="Logo officiel de l'ONFP"
-                        width="320" height="333"></div>
+                <aside class="hero-actus" aria-labelledby="titre-actus">
+                    <h2 id="titre-actus">Articles récents</h2>
+                    <ul>
+                        @forelse ($articles as $article)
+                            <li>
+                                <a href="{{ Route::has('articles.show') ? route('articles.show', $article->slug) : url('actualites') }}">
+                                    <span class="hero-actus-meta">{{ $article->domaine->name ?? 'Actualité' }} · {{ $article->published_at->locale('fr')->isoFormat('D MMM YYYY') }}</span>
+                                    <span class="hero-actus-titre">{{ $article->title }}</span>
+                                </a>
+                            </li>
+                        @empty
+                            <li><p>Aucun article publié pour le moment.</p></li>
+                        @endforelse
+                    </ul>
+                    <a class="hero-actus-tous" href="{{ url('actualites') }}">Toutes les actualités →</a>
+                </aside>
             </div>
         </section>
+
+        <nav class="container raccourcis" aria-label="Accès rapides">
+            <a href="#actualites">Actualités</a>
+            <a href="{{ url('formations') }}">Formations</a>
+            <a href="{{ url('inscription') }}">Pré-inscription</a>
+            <a href="{{ url('certification') }}#verifier">Vérifier un titre</a>
+            <a href="{{ route('poles-regionaux') }}">Pôles régionaux</a>
+        </nav>
 
         <div class="container stats">
             <div class="stats-grid">
@@ -331,34 +356,27 @@
                     </div>
                     <a href="{{ url('/actualites') }}" class="link-more">Toutes les actualités →</a>
                 </div>
-                <div class="news-grid"><a class="news-card feature" href="article.html" data-item
-                        data-cat="evenement">
-                        <div class="thumb t-orange" role="img" aria-label="Illustration-Événement"><span
-                                class="tag">Événement</span></div>
-                        <div class="news-body"><time class="date">29 septembre 2026</time>
-                            <h3>Forum national des compétences et de l'emploi : rendez-vous au CICES à la mi-novembre
-                            </h3>
-                            <p>L'ONFP réunira apprenants, entreprises, opérateurs et partenaires pour plusieurs jours
-                                d'échanges, de démonstrations et de recrutements.</p>
-                        </div>
-                    </a><a class="news-card" href="article.html" data-item data-cat="institution">
-                        <div class="thumb t-green" role="img" aria-label="Illustration-Institution"><span
-                                class="tag">Institution</span></div>
-                        <div class="news-body"><time class="date">22 septembre 2026</time>
-                            <h3>Le Conseil d'administration adopte la nouvelle identité visuelle de l'ONFP</h3>
-                            <p>Le nouveau logo, aux couleurs du drapeau national, a été validé à l'unanimité. Son
-                                déploiement sur l'ensemble des supports est engagé.</p>
-                        </div>
-                    </a><a class="news-card" href="article.html" data-item data-cat="etude">
-                        <div class="thumb t-grey" role="img" aria-label="Illustration-Étude"><span
-                                class="tag">Étude</span></div>
-                        <div class="news-body"><time class="date">24 novembre 2025</time>
-                            <h3>Métiers, compétences et emplois dans les pôles : l'ONFP partage les résultats de sa
-                                mission de prospection</h3>
-                            <p>Atelier de restitution de l'étude nationale sur les emplois durables pour les jeunes et
-                                les femmes à l'horizon 2035.</p>
-                        </div>
-                    </a></div>
+                <div class="news-grid">
+                    @forelse ($articles as $article)
+                        <a class="news-card {{ $loop->first ? 'feature' : '' }}" data-item
+                            href="{{ Route::has('articles.show') ? route('articles.show', $article->slug) : url('actualites') }}">
+                            <div class="thumb {{ ['t-orange', 't-green', 't-grey'][$loop->index % 3] }}"
+                                @if ($article->featured_image)
+                                    style="background-image:url('{{ asset('storage/' . $article->featured_image) }}');background-size:cover;background-position:center"
+                                    role="img" aria-label="{{ $article->image_alt ?: $article->title }}"
+                                @endif>
+                                <span class="tag">{{ $article->domaine->name ?? 'Actualité' }}</span>
+                            </div>
+                            <div class="news-body">
+                                <time class="date" datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}</time>
+                                <h3>{{ $article->title }}</h3>
+                                <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->body), 150) }}</p>
+                            </div>
+                        </a>
+                    @empty
+                        <p>Aucun article publié pour le moment.</p>
+                    @endforelse
+                </div>
             </div>
         </section>
 

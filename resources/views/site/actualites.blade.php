@@ -15,7 +15,7 @@
         content="Toute l'actualité de l'Office National de Formation Professionnelle : événements, formations, études et partenariats.">
     <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
     <meta property="og:locale" content="fr_SN">
-    <link rel="canonical" href="https://www.onfp.sn/actualites.html">
+    <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="{{ asset('assets/img/favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon-32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
@@ -25,6 +25,10 @@
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <style>
+        a.chip-btn { text-decoration: none; display: inline-block; }
+        a.chip-btn[aria-current="true"] { background: #00853F; border-color: #00853F; color: #fff; }
+    </style>
 </head>
 
 <body>
@@ -44,93 +48,66 @@
                 <p>Événements, programmes, études et partenariats de l'Office.</p>
             </div>
         </div>
-        <section class="section" data-filter-scope>
+        <section class="section">
             <div class="container">
-                <div
-                    style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-                    <div class="chips" role="group" aria-label="Catégories" style="margin:0">
-                        <button type="button" class="chip-btn" data-chip="cat:tous" aria-pressed="true">Toutes</button>
-                        <button type="button" class="chip-btn" data-chip="cat:evenement"
-                            aria-pressed="false">Événements</button>
-                        <button type="button" class="chip-btn" data-chip="cat:institution"
-                            aria-pressed="false">Institution</button>
-                        <button type="button" class="chip-btn" data-chip="cat:formation"
-                            aria-pressed="false">Formation</button>
-                        <button type="button" class="chip-btn" data-chip="cat:etude" aria-pressed="false">Études</button>
-                        <button type="button" class="chip-btn" data-chip="cat:partenariat"
-                            aria-pressed="false">Partenariats</button>
-                        <button type="button" class="chip-btn" data-chip="cat:numerique"
-                            aria-pressed="false">Numérique</button>
-                    </div>
-                    <div class="field" style="min-width:260px"><label class="sr-only" for="a-q">Rechercher</label>
-                        <input id="a-q" type="search" data-filter="q" placeholder="Rechercher une actualité…">
-                    </div>
+                <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+                    <nav class="chips" aria-label="Catégories" style="margin:0">
+                        <a class="chip-btn" href="{{ url()->current() . (request('q') ? '?' . http_build_query(['q' => request('q')]) : '') }}"
+                            @if (! request('domaine')) aria-current="true" @endif>Toutes</a>
+                        @foreach ($domaines as $domaine)
+                            <a class="chip-btn" href="{{ url()->current() . '?' . http_build_query(array_filter(['domaine' => $domaine->id, 'q' => request('q')])) }}"
+                                @if (request('domaine') == $domaine->id) aria-current="true" @endif>{{ $domaine->name }}</a>
+                        @endforeach
+                    </nav>
+                    <form class="field" style="min-width:260px" action="{{ url()->current() }}" method="get" role="search">
+                        <label class="sr-only" for="a-q">Rechercher</label>
+                        <input id="a-q" type="search" name="q" value="{{ request('q') }}" placeholder="Rechercher puis Entrée…">
+                        @if (request('domaine'))
+                            <input type="hidden" name="domaine" value="{{ request('domaine') }}">
+                        @endif
+                    </form>
                 </div>
-                <p class="results-count" data-results-count aria-live="polite"></p>
-                <div class="grid grid-3" data-filter-list>
-                    <a class="news-card" href="article.html" data-item data-cat="evenement">
-                        <div class="thumb t-orange" role="img" aria-label="Illustration-Événement"><span
-                                class="tag">Événement</span></div>
-                        <div class="news-body"><time class="date">29 septembre 2026</time>
-                            <h3>Forum national des compétences et de l'emploi : rendez-vous au CICES à la mi-novembre</h3>
-                            <p>L'ONFP réunira apprenants, entreprises, opérateurs et partenaires pour plusieurs jours
-                                d'échanges, de démonstrations et de recrutements.</p>
-                        </div>
-                    </a>
-                    <a class="news-card" href="article.html" data-item data-cat="institution">
-                        <div class="thumb t-green" role="img" aria-label="Illustration-Institution"><span
-                                class="tag">Institution</span></div>
-                        <div class="news-body"><time class="date">22 septembre 2026</time>
-                            <h3>Le Conseil d'administration adopte la nouvelle identité visuelle de l'ONFP</h3>
-                            <p>Le nouveau logo, aux couleurs du drapeau national, a été validé à l'unanimité. Son
-                                déploiement sur l'ensemble des supports est engagé.</p>
-                        </div>
-                    </a>
-                    <a class="news-card" href="article.html" data-item data-cat="etude">
-                        <div class="thumb t-grey" role="img" aria-label="Illustration-Étude"><span
-                                class="tag">Étude</span></div>
-                        <div class="news-body"><time class="date">24 novembre 2025</time>
-                            <h3>Métiers, compétences et emplois dans les pôles : l'ONFP partage les résultats de sa
-                                mission de prospection</h3>
-                            <p>Atelier de restitution de l'étude nationale sur les emplois durables pour les jeunes et
-                                les femmes à l'horizon 2035.</p>
-                        </div>
-                    </a>
-                    <a class="news-card" href="article.html" data-item data-cat="formation">
-                        <div class="thumb t-red" role="img" aria-label="Illustration-Formation"><span
-                                class="tag">Formation</span></div>
-                        <div class="news-body"><time class="date">18 février 2026</time>
-                            <h3>Programme 2026 : ouverture des filières coupe-couture et stylisme-modélisme</h3>
-                            <p>De nouvelles filières qualifiantes ouvertes aux candidats sur l'ensemble du territoire.</p>
-                        </div>
-                    </a>
-                    <a class="news-card" href="article.html" data-item data-cat="partenariat">
-                        <div class="thumb t-yellow" role="img" aria-label="Illustration-Partenariat"><span
-                                class="tag">Partenariat</span></div>
-                        <div class="news-body"><time class="date">13 juillet 2025</time>
-                            <h3>La formation professionnelle, réponse au défi de l'emploi au Sénégal</h3>
-                            <p>Retour sur les engagements de l'Office aux côtés des pouvoirs publics et des partenaires.</p>
-                        </div>
-                    </a>
-                    <a class="news-card" href="article.html" data-item data-cat="numerique">
-                        <div class="thumb t-green" role="img" aria-label="Illustration-Numérique"><span
-                                class="tag">Numérique</span></div>
-                        <div class="news-body"><time class="date">8 septembre 2026</time>
-                            <h3>SIGOF : une plateforme modernisée pour la gestion des opérations de formation</h3>
-                            <p>La refonte de la plateforme simplifie le suivi des sessions, des apprenants et des
-                                opérateurs.</p>
-                        </div>
-                    </a>
+                <p class="results-count" aria-live="polite">{{ $articles->total() }} actualité(s)</p>
+
+                <div class="grid grid-3">
+                    @foreach ($articles as $article)
+                        <a class="news-card"
+                            href="{{ Route::has('articles.show') ? route('articles.show', $article->slug) : '#' }}">
+                            <div class="thumb {{ ['t-orange', 't-green', 't-grey', 't-red', 't-yellow'][$loop->index % 5] }}"
+                                @if ($article->featured_image)
+                                    style="background-image:url('{{ asset('storage/' . $article->featured_image) }}');background-size:cover;background-position:center"
+                                    role="img" aria-label="{{ $article->image_alt ?: $article->title }}"
+                                @endif>
+                                <span class="tag">{{ $article->domaine->name ?? 'Actualité' }}</span>
+                            </div>
+                            <div class="news-body">
+                                <time class="date" datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}</time>
+                                <h3>{{ $article->title }}</h3>
+                                <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->body), 150) }}</p>
+                            </div>
+                        </a>
+                    @endforeach
                 </div>
-                <div class="empty-state">Aucune actualité dans cette catégorie.</div>
-                <nav aria-label="Pagination">
-                    <ul class="pagination">
-                        <li><a href="#" aria-current="page">1</a></li>
-                        <li><a href="#">2</a></li>
-                        <li><a href="#">3</a></li>
-                        <li><a href="#" aria-label="Page suivante">→</a></li>
-                    </ul>
-                </nav>
+
+                @if ($articles->isEmpty())
+                    <p>Aucune actualité ne correspond à votre recherche.</p>
+                @endif
+
+                @if ($articles->hasPages())
+                    <nav aria-label="Pagination">
+                        <ul class="pagination">
+                            @if (! $articles->onFirstPage())
+                                <li><a href="{{ $articles->previousPageUrl() }}" aria-label="Page précédente">←</a></li>
+                            @endif
+                            @foreach ($articles->getUrlRange(max(1, $articles->currentPage() - 2), min($articles->lastPage(), $articles->currentPage() + 2)) as $page => $lien)
+                                <li><a href="{{ $lien }}" @if ($page === $articles->currentPage()) aria-current="page" @endif>{{ $page }}</a></li>
+                            @endforeach
+                            @if ($articles->hasMorePages())
+                                <li><a href="{{ $articles->nextPageUrl() }}" aria-label="Page suivante">→</a></li>
+                            @endif
+                        </ul>
+                    </nav>
+                @endif
             </div>
         </section>
         <section class="section alt">

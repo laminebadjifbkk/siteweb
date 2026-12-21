@@ -4,16 +4,53 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Models\Article;
+use App\Models\Domaine;
 
 class HomeController extends Controller
 {
-    public function index(): View { return view('site.index'); }
+   public function index(): View
+    {
+        $articles = Article::published()
+            ->where('visibility', 'public')
+            ->with('domaine')
+            ->latest('published_at')
+            ->take(3)
+            ->get();
+
+        return view('site.index', compact('articles'));
+    }
+
+    public function actualites(Request $request): View
+    {
+        $publics = Article::published()->where('visibility', 'public');
+
+        $domaines = Domaine::whereIn('id', (clone $publics)
+            ->whereNotNull('domaine_id')
+            ->select('domaine_id'))->get();
+
+        $locale = app()->getLocale();
+        $q = mb_strtolower($request->string('q')->trim()->value());
+
+        $articles = $publics
+            ->with('domaine')
+            ->when($request->integer('domaine'), fn ($query, $id) => $query->where('domaine_id', $id))
+            ->when($q !== '', fn ($query) => $query->whereRaw(
+                "LOWER(JSON_UNQUOTE(JSON_EXTRACT(title, ?))) LIKE ?",
+                ['$."' . $locale . '"', "%{$q}%"]
+            ))
+            ->latest('published_at')
+            ->paginate(9)
+            ->withQueryString();
+
+        return view('site.actualites', compact('articles', 'domaines'));
+    }
+
     public function inscription(): View { return view('site.inscription'); }
     public function apropos(): View { return view('site.a-propos'); }
     public function polesregionaux(): View { return view('site.poles-regionaux'); }
     public function missions(): View { return view('site.missions'); }
     public function documentation(): View { return view('site.documentation'); }
-    public function actualites(): View { return view('site.actualites'); }
     public function operateurs(): View { return view('site.operateurs'); }
     public function formations(): View { return view('site.formations'); }
     public function marchespublics(): View { return view('site.marches-publics'); }
