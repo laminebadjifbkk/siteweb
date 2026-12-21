@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Models\Domaine;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ class ArticleController extends Controller
                 'r'  => $a->domaine->name ?? 'Sans rubrique',
                 'a'  => $a->user->name ?? '—',
                 's'  => $statuses[$a->status] ?? 'dra',
-                'd'  => Carbon::parse($a->publish_at ?? $a->created_at)->format('Y-m-d'),
+                'd'  => Carbon::parse($a->published_at ?? $a->created_at)->format('Y-m-d'),
                 'v'  => (int) ($a->views ?? 0),
             ]);
 
@@ -88,25 +89,21 @@ class ArticleController extends Controller
             'body'             => strip_tags($data['body'] ?? '', self::ALLOWED_TAGS),
             'excerpt'          => $data['excerpt'] ?? null,
             'status'           => $data['status'],
-            'publish_at'       => $publishAt,
+            'published_at'     => $publishAt,
+            'domaine_id'       => Domaine::where('name', $data['category'] ?? null)->value('id'),
             'visibility'       => $data['visibility'],
             'password'         => $data['visibility'] === 'password' ? bcrypt($data['password']) : null,
             'featured'         => $request->boolean('featured'),
-            'allow_comments'   => $request->boolean('comments'),
-            'indexable'        => $request->boolean('index'),
-            'image'            => $request->file('image')?->store('articles/images', 'public'),
+            'comments_enabled' => $request->boolean('comments'),
+            'seo_index'        => $request->boolean('index'),
+            'featured_image'   => $request->file('image')?->store('articles/images', 'public'),
             'image_alt'        => $data['image_alt'] ?? null,
-            'document'         => $request->file('document')?->store('articles/documents', 'public'),
             'meta_title'       => $data['meta_title'] ?? null,
             'meta_description' => $data['meta_description'] ?? null,
-            'canonical'        => $data['canonical'] ?? null,
         ]);
 
         // Mots-clés : à brancher sur ta table de tags si elle existe.
         // Ex. $article->tags()->sync(collect($data['tags'] ?? [])->map(fn ($t) => Tag::firstOrCreate(['name' => $t])->id));
-
-        // Rubrique : $data['category'] contient le libellé choisi.
-        // Ex. $article->update(['domaine_id' => Domaine::where('name', $data['category'])->value('id')]);
 
         return redirect()
             ->route('admin.articles.index')
@@ -120,7 +117,9 @@ class ArticleController extends Controller
         $slug = $base;
         $i = 2;
 
-        while (Article::where('slug', $slug)->exists()) {
+        $locale = app()->getLocale();
+
+        while (Article::withTrashed()->where("slug->{$locale}", $slug)->exists()) {
             $slug = $base . '-' . $i++;
         }
 
