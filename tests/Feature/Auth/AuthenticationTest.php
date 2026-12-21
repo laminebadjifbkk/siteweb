@@ -4,11 +4,27 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config([
+            'services.recaptcha.secret_key' => 'test-secret',
+        ]);
+
+        Http::fake([
+            'https://www.google.com/recaptcha/api/siteverify' => Http::response([
+                'success' => true,
+            ], 200),
+        ]);
+    }
 
     public function test_login_screen_can_be_rendered(): void
     {
@@ -24,6 +40,7 @@ class AuthenticationTest extends TestCase
         $response = $this->post('/login', [
             'email' => $user->email,
             'password' => 'password',
+            'g-recaptcha-response' => 'token-fictif',
         ]);
 
         $this->assertAuthenticated();
@@ -37,6 +54,7 @@ class AuthenticationTest extends TestCase
         $this->post('/login', [
             'email' => $user->email,
             'password' => 'wrong-password',
+            'g-recaptcha-response' => 'token-fictif',
         ]);
 
         $this->assertGuest();
