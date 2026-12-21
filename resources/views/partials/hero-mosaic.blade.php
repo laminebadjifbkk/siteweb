@@ -1,9 +1,9 @@
 <section class="une" aria-labelledby="titre-une">
     <div class="container">
-        <div class="une-head">
+        {{-- <div class="une-head">
             <h1 id="titre-une">Former le Sénégal de demain.</h1>
             <a href="{{ url('actualites') }}">Toutes les actualités</a>
-        </div>
+        </div> --}}
 
         @if ($une->isEmpty())
             <p>Aucun article publié pour le moment.</p>
