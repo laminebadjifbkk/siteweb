@@ -1,3 +1,8 @@
+# Bloquer l'accès HTTP aux fichiers cachés
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
