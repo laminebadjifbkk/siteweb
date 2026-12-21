@@ -297,8 +297,6 @@
 
 @push('scripts')
     <script>
-        const CREATE_URL = "{{ route('admin.articles.create') }}";
-
         /* Articles réels, préparés par ArticleController@index : id, t (titre), r (rubrique), a (auteur),
            s (pub/rev/sch/dra/arc), d (date AAAA-MM-JJ), v (lectures).
            Js::from échappe correctement le JSON pour qu'un titre ne puisse pas casser la page. */
@@ -392,12 +390,12 @@
                 '<tr class="' + (sel.has(o.id) ? 'sel' : '') + '">' +
                 '<td class="c"><input type="checkbox" data-id="' + o.id + '"' + (sel.has(o.id) ? ' checked' : '') +
                 ' aria-label="Sélectionner ' + esc(o.t) + '"></td>' +
-                '<td><a class="t" href="' + CREATE_URL + '">' + esc(o.t) + '</a><small>' + esc(o.r) + '</small></td>' +
+                '<td><a class="t" href="' + esc(o.u) + '">' + esc(o.t) + '</a><small>' + esc(o.r) + '</small></td>' +
                 '<td>' + esc(o.a) + '</td>' +
                 '<td><span class="tag s-' + o.s + '">' + SL[o.s] + '</span></td>' +
                 '<td>' + day(o.d) + '</td>' +
                 '<td>' + (o.v ? fmt(o.v) : '—') + '</td>' +
-                '<td><div class="act"><a href="' + CREATE_URL + '">Modifier</a><button class="d" data-del="' + o.id +
+                '<td><div class="act"><a href="' + esc(o.u) + '">Modifier</a><button class="d" data-del="' + o.id +
                 '">Supprimer</button></div></td></tr>'
             ).join('');
             $('#none').hidden = list.length > 0;

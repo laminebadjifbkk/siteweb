@@ -1,13 +1,13 @@
 @extends('layout.admin')
 
-@section('title', 'Administration-Nouvel article')
-@section('heading', 'Nouvel article')
-@section('subtitle')<span id="saved">Non enregistré</span>@endsection
+@section('title', $article->exists ? 'Administration-Modifier un article' : 'Administration-Nouvel article')
+@section('heading', $article->exists ? 'Modifier l\'article' : 'Nouvel article')
+@section('subtitle')<span id="saved">{{ $article->exists ? 'Dernière modification : ' . $article->updated_at->format('d/m/Y H:i') : 'Non enregistré' }}</span>@endsection
 
 {{-- Les boutons restent dans le header du layout et pilotent le formulaire via l'attribut form="form" --}}
 @section('actions')
     <button type="button" class="btn" id="preview">Aperçu</button>
-    <button type="button" class="btn" id="draft">Enregistrer le brouillon</button>
+    <button type="button" class="btn" id="draft">{{ $article->exists && $article->status !== 'draft' ? 'Repasser en brouillon' : 'Enregistrer le brouillon' }}</button>
     <button type="submit" class="btn p" id="pub" form="form">Publier</button>
 @endsection
 
@@ -490,19 +490,36 @@
 @endpush
 
 @section('content')
-    <form id="form" method="POST" action="{{ route('admin.articles.store') }}" enctype="multipart/form-data"
+    <form id="form" method="POST" action="{{ $article->exists ? route('admin.articles.update', $article) : route('admin.articles.store') }}" enctype="multipart/form-data"
         novalidate>
         @csrf
+        @if ($article->exists)
+            @method('PUT')
+        @endif
+        <input type="hidden" name="remove_image" id="rmimg" value="0">
+        @if ($errors->any())
+            <div class="card" role="alert" style="color:var(--bad);margin-bottom:16px">
+                @foreach ($errors->all() as $erreur)
+                    <div>{{ $erreur }}</div>
+                @endforeach
+            </div>
+        @endif
+        @php
+            $statut = old('status', $article->status ?: 'draft');
+            $visibilite = old('visibility', $article->visibility ?: 'public');
+            $coche = fn ($champ, $valeur) => session()->hasOldInput() ? (bool) old($champ) : (bool) $valeur;
+            $prevue = $statut === 'scheduled' ? $article->published_at : null;
+        @endphp
         <div class="layout">
             <div class="col">
                 <div class="card">
                     <div class="f" data-f="title"><label for="title">Titre de l'article</label>
                         <input class="title" id="title" name="title" type="text"
-                            placeholder="Un titre clair et accrocheur" maxlength="120" autocomplete="off">
+                            value="{{ old('title', $article->title) }}" placeholder="Un titre clair et accrocheur" maxlength="120" autocomplete="off">
                         <span class="err">Le titre est obligatoire.</span>
                     </div>
                     <div class="f"><label for="slug">Adresse de l'article (slug)</label>
-                        <div class="slug">/blog/<input id="slug" name="slug" type="text" aria-label="Slug">
+                        <div class="slug">/blog/<input id="slug" name="slug" type="text" aria-label="Slug" value="{{ old('slug', $article->slug) }}">
                         </div>
                     </div>
                     <div class="f" data-f="body"><span class="lb">Contenu</span>
@@ -538,7 +555,7 @@
                         <div class="row"><label for="exc">Extrait</label><span class="hint" id="excn">0 /
                                 200</span></div>
                         <textarea id="exc" name="excerpt" maxlength="200"
-                            placeholder="Un résumé court affiché dans la liste des articles"></textarea>
+                            placeholder="Un résumé court affiché dans la liste des articles">{{ old('excerpt', $article->excerpt) }}</textarea>
                     </div>
                 </div>
 
@@ -552,7 +569,7 @@
                         <div class="row"><label for="mt">Titre SEO</label><span class="hint" id="mtn">0
                                 / 60</span></div>
                         <input id="mt" name="meta_title" type="text"
-                            placeholder="Laissez vide pour reprendre le titre">
+                            value="{{ old('meta_title', $article->meta_title) }}" placeholder="Laissez vide pour reprendre le titre">
                         <div class="meter" id="mtm">
                             <div></div>
                         </div>
@@ -561,18 +578,14 @@
                         <div class="row"><label for="md">Description SEO</label><span class="hint"
                                 id="mdn">0 / 160</span></div>
                         <textarea id="md" name="meta_description" style="min-height:70px"
-                            placeholder="Laissez vide pour reprendre l'extrait"></textarea>
+                            placeholder="Laissez vide pour reprendre l'extrait">{{ old('meta_description', $article->meta_description) }}</textarea>
                         <div class="meter" id="mdm">
                             <div></div>
                         </div>
                     </div>
-                    <div class="f"><label for="can">URL canonique <span
-                                class="hint">(facultatif)</span></label>
-                        <input id="can" name="canonical" type="url" placeholder="https://">
-                    </div>
                     <div class="sw">
                         <div><b>Indexation par les moteurs de recherche</b><span>Désactivez pour masquer l'article
-                                de Google</span></div><input type="checkbox" name="index" checked
+                                de Google</span></div><input type="checkbox" name="index" @checked($coche('index', $article->exists ? $article->seo_index : true))
                             aria-label="Autoriser l'indexation">
                     </div>
                 </div>
@@ -583,37 +596,41 @@
                     <h2>Publication</h2>
                     <div class="f"><span class="lb">Statut</span>
                         <div class="seg" role="radiogroup">
-                            <label><input type="radio" name="status" value="draft" checked>Brouillon</label>
-                            <label><input type="radio" name="status" value="review">En relecture</label>
-                            <label><input type="radio" name="status" value="published">Publié</label>
-                            <label><input type="radio" name="status" value="scheduled">Planifié</label>
+                            <label><input type="radio" name="status" value="draft" @checked($statut === 'draft')>Brouillon</label>
+                            <label><input type="radio" name="status" value="review" @checked($statut === 'review')>En relecture</label>
+                            <label><input type="radio" name="status" value="published" @checked($statut === 'published')>Publié</label>
+                            <label><input type="radio" name="status" value="scheduled" @checked($statut === 'scheduled')>Planifié</label>
+                            @if ($article->status === 'archived')
+                                <label><input type="radio" name="status" value="archived" @checked($statut === 'archived')>Archivé</label>
+                            @endif
                         </div>
                     </div>
                     <div class="f" id="sched" hidden data-f="date"><span class="lb">Date et heure
                             de publication</span>
                         <div class="two"><input type="date" id="dt" name="date"
-                                aria-label="Date"><input type="time" id="tm" name="time"
-                                aria-label="Heure" value="09:00"></div>
+                                aria-label="Date" value="{{ old('date', $prevue?->format('Y-m-d')) }}"><input type="time" id="tm" name="time"
+                                aria-label="Heure" value="{{ old('time', $prevue?->format('H:i') ?? '09:00') }}"></div>
                         <span class="err">Choisissez une date future.</span>
                     </div>
                     <div class="f"><label for="vis">Visibilité</label>
                         <select id="vis" name="visibility">
-                            <option value="public">Publique</option>
-                            <option value="private">Privée (administrateurs)</option>
-                            <option value="password">Protégée par mot de passe</option>
+                            <option value="public" @selected($visibilite === 'public')>Publique</option>
+                            <option value="private" @selected($visibilite === 'private')>Privée (administrateurs)</option>
+                            <option value="password" @selected($visibilite === 'password')>Protégée par mot de passe</option>
                         </select>
                     </div>
                     <div class="f" id="pw" hidden data-f="pw"><label for="pwi">Mot de
                             passe</label><input type="password" id="pwi" name="password"
-                            autocomplete="new-password"><span class="err">Saisissez un mot de passe.</span>
+                            autocomplete="new-password"
+                            placeholder="{{ $article->password ? 'Laisser vide pour le conserver' : '' }}"><span class="err">Saisissez un mot de passe.</span>
                     </div>
                     <div class="sw">
                         <div><b>Article à la une</b><span>Mis en avant sur l'accueil</span></div><input type="checkbox"
-                            name="featured" aria-label="Article à la une">
+                            name="featured" @checked($coche('featured', $article->featured)) aria-label="Article à la une">
                     </div>
                     <div class="sw">
                         <div><b>Autoriser les commentaires</b><span>Les lecteurs peuvent réagir</span></div><input
-                            type="checkbox" name="comments" checked aria-label="Autoriser les commentaires">
+                            type="checkbox" name="comments" @checked($coche('comments', $article->exists ? $article->comments_enabled : true)) aria-label="Autoriser les commentaires">
                     </div>
                 </div>
 
@@ -627,7 +644,7 @@
                             type="button" id="rm">Retirer</button></div>
                     <div class="f" style="margin-top:14px"><label for="alt">Texte
                             alternatif</label><input id="alt" name="image_alt" type="text"
-                            placeholder="Décrivez l'image"></div>
+                            value="{{ old('image_alt', $article->image_alt) }}" placeholder="Décrivez l'image"></div>
                     <span class="err" id="imgerr" style="margin-top:6px"></span>
                 </div>
 
@@ -635,7 +652,8 @@
                     <h2>Document joint</h2>
                     <div class="f"><label for="doc">Fichier à télécharger <span
                                 class="hint">(facultatif)</span></label>
-                        <input type="file" id="doc" name="document" accept=".pdf,.doc,.docx,.xls,.xlsx">
+                        <input type="file" id="doc" name="document" accept=".pdf,.doc,.docx,.xls,.xlsx" disabled>
+                        <span class="hint">Pas encore pris en charge.</span>
                         <span class="hint">PDF, Word ou Excel, 10 Mo maximum. Idéal pour un rapport ou un
                             communiqué.</span>
                         <span class="err" id="docerr"></span>
@@ -645,14 +663,11 @@
                 <div class="card">
                     <h2>Classement</h2>
                     <div class="f"><label for="cat">Catégorie</label>
-                        <select id="cat" name="category">
+                        <select id="cat" name="domaine_id">
                             <option value="">Choisir…</option>
-                            <option>Actualités</option>
-                            <option>Communiqués</option>
-                            <option>Événements</option>
-                            <option>Rapports et publications</option>
-                            <option>Discours et interviews</option>
-                            <option>Appels et recrutements</option>
+                            @foreach ($domaines as $domaine)
+                                <option value="{{ $domaine->id }}" @selected(old('domaine_id', $article->domaine_id) == $domaine->id)>{{ $domaine->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="f"><label for="tg">Mots-clés <span class="hint">Entrée ou virgule
@@ -661,11 +676,7 @@
                                 placeholder="Ajouter un mot-clé" autocomplete="off"></div>
                     </div>
                     <div class="f"><label for="au">Auteur</label>
-                        <select id="au" name="author">
-                            <option>{{ Auth::user()->name }}</option>
-                            <option>Awa Diallo</option>
-                            <option>Moussa Ndiaye</option>
-                        </select>
+                        <input id="au" type="text" value="{{ $article->user->name ?? Auth::user()->name }}" readonly>
                     </div>
                 </div>
             </div>
@@ -677,11 +688,15 @@
     <script>
         const ed = $('#ed');
         let tags = [],
-            slugEdited = false,
+            slugEdited = @json($article->exists),
             imgData = '';
+        const hasPassword = @json(filled($article->password));
         const slugify = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '');
         const status = () => document.querySelector('[name=status]:checked').value;
+
+        /* Contenu existant */
+        ed.innerHTML = {{ \Illuminate\Support\Js::from($body) }};
 
         /* Titre -> slug */
         $('#title').oninput = e => {
@@ -748,16 +763,21 @@
         seo();
 
         /* Statut et visibilité */
-        document.querySelectorAll('[name=status]').forEach(r => r.onchange = () => {
+        function statusUi() {
             $('#sched').hidden = status() !== 'scheduled';
             $('#pub').textContent = {
                 draft: 'Publier',
                 review: 'Soumettre à la relecture',
                 published: 'Publier',
-                scheduled: 'Planifier'
-            } [status()]
-        });
+                scheduled: 'Planifier',
+                archived: 'Enregistrer'
+            } [status()];
+            if (status() === 'published' && @json($article->status === 'published')) $('#pub').textContent = 'Mettre à jour';
+        }
+        document.querySelectorAll('[name=status]').forEach(r => r.onchange = statusUi);
+        statusUi();
         $('#vis').onchange = e => $('#pw').hidden = e.target.value !== 'password';
+        $('#pw').hidden = $('#vis').value !== 'password';
         $('#dt').min = new Date().toISOString().slice(0, 10);
 
         /* Image */
@@ -779,6 +799,7 @@
             }
             const r = new FileReader();
             r.onload = () => {
+                $('#rmimg').value = '0';
                 imgData = r.result;
                 $('#pi').src = imgData;
                 $('#prev').style.display = 'block';
@@ -788,6 +809,7 @@
         }
         $('#img').onchange = e => setImg(e.target.files[0]);
         $('#rm').onclick = () => {
+            $('#rmimg').value = '1';
             imgData = '';
             $('#img').value = '';
             $('#prev').style.display = 'none';
@@ -810,6 +832,16 @@
                 setImg(f)
             }
         });
+
+        /* Image existante, compteurs */
+        const current = @json($article->featured_image ? asset('storage/' . $article->featured_image) : null);
+        if (current) {
+            imgData = current;
+            $('#pi').src = current;
+            $('#prev').style.display = 'block';
+            $('#drop').style.display = 'none';
+        }
+        count();
 
         /* Document joint */
         $('#doc').onchange = e => {
@@ -873,7 +905,7 @@
             flag('body', !draft && !ed.innerText.trim());
             flag('date', status() === 'scheduled' && !draft && (!$('#dt').value || new Date($('#dt').value + 'T' + ($('#tm')
                 .value || '00:00')) <= new Date()));
-            flag('pw', $('#vis').value === 'password' && !$('#pwi').value);
+            flag('pw', $('#vis').value === 'password' && !hasPassword && !$('#pwi').value);
             if (!ok) {
                 const f = document.querySelector('.bad');
                 f.scrollIntoView({

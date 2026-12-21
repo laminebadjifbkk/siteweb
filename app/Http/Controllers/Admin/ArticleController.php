@@ -8,13 +8,15 @@ use App\Models\Domaine;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ArticleController extends Controller
 {
     /** Balises autorisées dans le contenu de l'éditeur (le reste est retiré). */
-    private const ALLOWED_TAGS = '<p><br><h2><h3><ul><ol><li><blockquote><a><b><strong><i><em><u>';
+    private const ALLOWED_TAGS = '<p><div><br><h2><h3><ul><ol><li><blockquote><a><b><strong><i><em><u>';
 
     public function index(): View
     {
@@ -39,6 +41,7 @@ class ArticleController extends Controller
                 's'  => $statuses[$a->status] ?? 'dra',
                 'd'  => Carbon::parse($a->published_at ?? $a->created_at)->format('Y-m-d'),
                 'v'  => (int) ($a->views ?? 0),
+                'u'  => route('admin.articles.edit', $a),
             ]);
 
         return view('admin.articles.index', compact('articles'));
@@ -46,72 +49,149 @@ class ArticleController extends Controller
 
     public function create(): View
     {
-        return view('admin.articles.create');
+        return $this->formulaire(new Article());
+    }
+
+    public function edit(Article $article): View
+    {
+        return $this->formulaire($article);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        return $this->enregistrer($request, new Article());
+    }
+
+    public function update(Request $request, Article $article): RedirectResponse
+    {
+        return $this->enregistrer($request, $article);
+    }
+
+    private function formulaire(Article $article): View
+    {
+        return view('admin.articles.create', [
+            'article'  => $article,
+            'domaines' => Domaine::all(),
+            'body'     => $this->nettoyer(old('body', $article->body)),
+        ]);
+    }
+
+    private function enregistrer(Request $request, Article $article): RedirectResponse
+    {
+        $dejaProtege = $article->visibility === 'password' && filled($article->password);
+
         $data = $request->validate([
             'title'            => ['required', 'string', 'max:120'],
             'slug'             => ['nullable', 'string', 'max:140'],
             'body'             => ['required_unless:status,draft', 'nullable', 'string'],
             'excerpt'          => ['nullable', 'string', 'max:200'],
-            'status'           => ['required', 'in:draft,review,published,scheduled'],
+            'status'           => ['required', 'in:draft,review,published,scheduled,archived'],
             'date'             => ['required_if:status,scheduled', 'nullable', 'date', 'after_or_equal:today'],
             'time'             => ['nullable', 'date_format:H:i'],
             'visibility'       => ['required', 'in:public,private,password'],
-            'password'         => ['required_if:visibility,password', 'nullable', 'string', 'max:100'],
-            'category'         => ['nullable', 'string', 'max:100'],
-            'tags'             => ['nullable', 'array', 'max:10'],
-            'tags.*'           => ['string', 'max:40'],
+            'password'         => [Rule::requiredIf($request->input('visibility') === 'password' && ! $dejaProtege), 'nullable', 'string', 'max:100'],
+            'domaine_id'       => ['nullable', Rule::exists(Domaine::class, 'id')],
             'image'            => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'image_alt'        => ['nullable', 'string', 'max:255'],
-            'document'         => ['nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx', 'max:10240'],
             'meta_title'       => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:170'],
-            'canonical'        => ['nullable', 'url', 'max:255'],
         ]);
 
-        $publishAt = null;
+        // Un article déjà publié garde sa date d'origine.
+        $publishedAt = $article->published_at;
         if ($data['status'] === 'scheduled') {
-            $publishAt = Carbon::parse($data['date'] . ' ' . ($data['time'] ?? '09:00'));
-            if ($publishAt->isPast()) {
+            $publishedAt = Carbon::parse($data['date'] . ' ' . ($data['time'] ?? '09:00'));
+            if ($publishedAt->isPast()) {
                 return back()->withInput()->withErrors(['date' => 'Choisissez une date future.']);
             }
         } elseif ($data['status'] === 'published') {
-            $publishAt = now();
+            if (! $publishedAt || $publishedAt->isFuture()) {
+                $publishedAt = now();
+            }
+        } elseif ($data['status'] !== 'archived') {
+            $publishedAt = null;
         }
 
-        $article = Article::create([
-            'user_id'          => $request->user()->id,
+        $password = null;
+        if ($data['visibility'] === 'password') {
+            $password = filled($data['password'] ?? null) ? bcrypt($data['password']) : $article->password;
+        }
+
+        $ancienneImage = $article->featured_image;
+        $image = $ancienneImage;
+        if ($request->hasFile('image')) {
+            $image = $request->file('image')->store('articles/images', 'public');
+        } elseif ($request->boolean('remove_image')) {
+            $image = null;
+        }
+
+        $article->fill([
+            'user_id'          => $article->user_id ?? $request->user()->id,
+            'domaine_id'       => $data['domaine_id'] ?? null,
             'title'            => $data['title'],
-            'slug'             => $this->uniqueSlug($data['slug'] ?: $data['title']),
-            'body'             => strip_tags($data['body'] ?? '', self::ALLOWED_TAGS),
+            'slug'             => $this->uniqueSlug(($data['slug'] ?? null) ?: $data['title'], $article->id),
+            'body'             => $this->nettoyer($data['body'] ?? ''),
             'excerpt'          => $data['excerpt'] ?? null,
             'status'           => $data['status'],
-            'published_at'     => $publishAt,
-            'domaine_id'       => Domaine::where('name', $data['category'] ?? null)->value('id'),
+            'published_at'     => $publishedAt,
             'visibility'       => $data['visibility'],
-            'password'         => $data['visibility'] === 'password' ? bcrypt($data['password']) : null,
+            'password'         => $password,
             'featured'         => $request->boolean('featured'),
             'comments_enabled' => $request->boolean('comments'),
             'seo_index'        => $request->boolean('index'),
-            'featured_image'   => $request->file('image')?->store('articles/images', 'public'),
+            'featured_image'   => $image,
             'image_alt'        => $data['image_alt'] ?? null,
             'meta_title'       => $data['meta_title'] ?? null,
             'meta_description' => $data['meta_description'] ?? null,
-        ]);
+        ])->save();
 
-        // Mots-clés : à brancher sur ta table de tags si elle existe.
-        // Ex. $article->tags()->sync(collect($data['tags'] ?? [])->map(fn ($t) => Tag::firstOrCreate(['name' => $t])->id));
+        if ($ancienneImage && $ancienneImage !== $image) {
+            Storage::disk('public')->delete($ancienneImage);
+        }
 
         return redirect()
             ->route('admin.articles.index')
             ->with('success', 'Article « ' . $article->title . ' » enregistré.');
     }
 
+    /** Ne garde que les balises autorisées, sans attributs (sauf les liens sûrs). */
+    private function nettoyer(?string $html): string
+    {
+        $html = strip_tags($html ?? '', self::ALLOWED_TAGS);
+        if (trim($html) === '') {
+            return '';
+        }
+
+        $doc = new \DOMDocument();
+        $avant = libxml_use_internal_errors(true);
+        $doc->loadHTML('<?xml encoding="UTF-8"><body>' . $html . '</body>');
+        libxml_clear_errors();
+        libxml_use_internal_errors($avant);
+
+        $body = $doc->getElementsByTagName('body')->item(0);
+
+        foreach ($body->getElementsByTagName('*') as $element) {
+            foreach (iterator_to_array($element->attributes) as $attribut) {
+                $lienSur = $element->nodeName === 'a'
+                    && $attribut->nodeName === 'href'
+                    && preg_match('#^(https?://|mailto:)#i', $attribut->nodeValue);
+
+                if (! $lienSur) {
+                    $element->removeAttribute($attribut->nodeName);
+                }
+            }
+        }
+
+        $propre = '';
+        foreach ($body->childNodes as $noeud) {
+            $propre .= $doc->saveHTML($noeud);
+        }
+
+        return $propre;
+    }
+
     /** Slug unique : mon-titre, mon-titre-2, mon-titre-3… */
-    private function uniqueSlug(string $source): string
+    private function uniqueSlug(string $source, ?int $ignorer = null): string
     {
         $base = Str::slug($source) ?: 'article';
         $slug = $base;
@@ -119,7 +199,8 @@ class ArticleController extends Controller
 
         $locale = app()->getLocale();
 
-        while (Article::withTrashed()->where("slug->{$locale}", $slug)->exists()) {
+        while (Article::withTrashed()->where("slug->{$locale}", $slug)
+            ->when($ignorer, fn ($q) => $q->where('id', '!=', $ignorer))->exists()) {
             $slug = $base . '-' . $i++;
         }
 
