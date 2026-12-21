@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ $title }} — Administration</title>
+<title>{{ $title }}-Administration</title>
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--bg:#f2f4f6;--surface:#fff;--ink:#14212b;--muted:#6a7885;--line:#e2e7ec;--side:#10262c;--accent:#ff2d20;--accent-soft:#ffe9e7;--ok:#12805c;--ok-bg:#dff5ec;--warn:#9a5b00;--bad:#b3261e}

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ONFP — Scripts communs (sans dépendance)
+   ONFP-Scripts communs (sans dépendance)
    Menu mobile, recherche, carrousel, onglets, filtres du catalogue,
    carte des pôles, validation des formulaires, retour en haut, cookies.
    ========================================================================== */

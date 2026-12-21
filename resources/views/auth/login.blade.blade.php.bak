@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Connexion — Administration</title>
+    <title>Connexion-Administration</title>
     <script>
         /* Applique le thème choisi dans l'admin avant l'affichage, pour éviter un flash */
         try {

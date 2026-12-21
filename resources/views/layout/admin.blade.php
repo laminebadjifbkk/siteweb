@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Administration — Tableau de bord')</title>
+    <title>@yield('title', 'Administration-Tableau de bord')</title>
     <style>
         :root {
             --bg: #f2f4f6;

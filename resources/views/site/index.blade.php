@@ -9,8 +9,8 @@
         content="L'Office national de Formation professionnelle du Sénégal : formations qualifiantes et certifiantes, certification, études, opérateurs et pôles régionaux.">
     <meta name="theme-color" content="#00853F">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ONFP — Office National de Formation Professionnelle">
-    <meta property="og:title" content="ONFP — Office National de Formation Professionnelle">
+    <meta property="og:site_name" content="ONFP-Office National de Formation Professionnelle">
+    <meta property="og:title" content="ONFP-Office National de Formation Professionnelle">
     <meta property="og:description"
         content="L'Office national de Formation professionnelle du Sénégal : formations qualifiantes et certifiantes, certification, études, opérateurs et pôles régionaux.">
     <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
@@ -46,7 +46,7 @@
                         <div class="hero-ctas"><a href="{{ url('formations') }}" class="btn btn-solid">Découvrir nos
                                 formations</a><a href="{{ url('missions') }}" class="btn btn-outline">Nos missions</a></div>
                     </div>
-                    <div class="hero-slide">
+                    {{-- <div class="hero-slide">
                         <div class="hero-tag"><span class="dot" style="background:var(--onfp-orange)"></span>
                             Événement · Mi-novembre 2026</div>
                         <h1>Forum national des compétences et de l'emploi au CICES.</h1>
@@ -65,7 +65,7 @@
                         <div class="hero-ctas"><a href="{{ url('inscription') }}" class="btn btn-solid">Je me
                                 pré-inscris</a><a href="{{ url('formations') }}" class="btn btn-outline">Voir le catalogue</a>
                         </div>
-                    </div>
+                    </div> --}}
                     <div class="slide-dots" role="tablist" aria-label="Choisir une annonce"></div>
                 </div>
                 <div class="hero-art"><img src="{{ asset('assets/img/logo-onfp.webp') }}" alt="Logo officiel de l'ONFP"
@@ -90,7 +90,7 @@
                 </div>
                 {{-- <div class="stat">
                     <div class="num"><em class="todo">[chiffre]</em></div>
-                    <div class="lbl">Personnes formées depuis la création — chiffre à fournir par la Direction</div>
+                    <div class="lbl">Personnes formées depuis la création-chiffre à fournir par la Direction</div>
                 </div> --}}
             </div>
         </div>
@@ -333,7 +333,7 @@
                 </div>
                 <div class="news-grid"><a class="news-card feature" href="article.html" data-item
                         data-cat="evenement">
-                        <div class="thumb t-orange" role="img" aria-label="Illustration — Événement"><span
+                        <div class="thumb t-orange" role="img" aria-label="Illustration-Événement"><span
                                 class="tag">Événement</span></div>
                         <div class="news-body"><time class="date">29 septembre 2026</time>
                             <h3>Forum national des compétences et de l'emploi : rendez-vous au CICES à la mi-novembre
@@ -342,7 +342,7 @@
                                 d'échanges, de démonstrations et de recrutements.</p>
                         </div>
                     </a><a class="news-card" href="article.html" data-item data-cat="institution">
-                        <div class="thumb t-green" role="img" aria-label="Illustration — Institution"><span
+                        <div class="thumb t-green" role="img" aria-label="Illustration-Institution"><span
                                 class="tag">Institution</span></div>
                         <div class="news-body"><time class="date">22 septembre 2026</time>
                             <h3>Le Conseil d'administration adopte la nouvelle identité visuelle de l'ONFP</h3>
@@ -350,7 +350,7 @@
                                 déploiement sur l'ensemble des supports est engagé.</p>
                         </div>
                     </a><a class="news-card" href="article.html" data-item data-cat="etude">
-                        <div class="thumb t-grey" role="img" aria-label="Illustration — Étude"><span
+                        <div class="thumb t-grey" role="img" aria-label="Illustration-Étude"><span
                                 class="tag">Étude</span></div>
                         <div class="news-body"><time class="date">24 novembre 2025</time>
                             <h3>Métiers, compétences et emplois dans les pôles : l'ONFP partage les résultats de sa
@@ -443,7 +443,7 @@
                                 <path d="M3 21h18M5 21V8l7-5 7 5v13" />
                                 <path d="M9 21v-6h6v6" />
                             </svg></span>
-                        <h3 style="font-family:var(--font-body);font-size:15.5px;font-weight:800">Siège — Direction
+                        <h3 style="font-family:var(--font-body);font-size:15.5px;font-weight:800">Siège-Direction
                             générale</h3>
                         <p>Dakar</p>
                     </a></div>

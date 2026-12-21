@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Documentation — ONFP</title>
+    <title>Documentation-ONFP</title>
     <meta name="description"
         content="Textes juridiques, rapports, études, référentiels, guides et formulaires de l'ONFP à télécharger.">
     <meta name="theme-color" content="#00853F">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ONFP — Office National de Formation Professionnelle">
-    <meta property="og:title" content="Documentation — ONFP">
+    <meta property="og:site_name" content="ONFP-Office National de Formation Professionnelle">
+    <meta property="og:title" content="Documentation-ONFP">
     <meta property="og:description"
         content="Textes juridiques, rapports, études, référentiels, guides et formulaires de l'ONFP à télécharger.">
     <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
@@ -33,20 +33,20 @@
 <div class="badge-bar">
   <div class="container">
     <div class="flagdots"><i style="background:#00853F"></i><i style="background:#FDB913"></i><i style="background:#E4032E"></i>
-      <span style="margin-left:6px">République du Sénégal<span class="ministry"> — Ministère de l'Emploi et de la Formation professionnelle et technique</span></span></div>
+      <span style="margin-left:6px">République du Sénégal<span class="ministry">-Ministère de l'Emploi et de la Formation professionnelle et technique</span></span></div>
     <div class="links">
       <a class="hide-sm" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
       <a class="hide-sm" href="tel:+221338279251">+221 33 827 92 51</a>
       <a href="https://sigof.onfp.sn" rel="noopener">Espace SIGOF</a>
-      <span class="lang"><a href="#" aria-current="true" lang="fr">FR</a> <a href="#" lang="en" title="Version anglaise — à développer">EN</a></span>
+      <span class="lang"><a href="#" aria-current="true" lang="fr">FR</a> <a href="#" lang="en" title="Version anglaise-à développer">EN</a></span>
     </div>
   </div>
 </div>
 
 <header class="site">
   <div class="container nav-wrap">
-    <a class="brand" href="index.html" aria-label="ONFP — Accueil">
-      <img src="assets/img/logo-onfp-240.webp" alt="Logo ONFP — Office National de Formation Professionnelle" width="64" height="67">
+    <a class="brand" href="index.html" aria-label="ONFP-Accueil">
+      <img src="assets/img/logo-onfp-240.webp" alt="Logo ONFP-Office National de Formation Professionnelle" width="64" height="67">
     </a>
     <nav class="main" aria-label="Navigation principale"><ul><li><a href="index.html">Accueil</a></li><li class="has-sub"><a href="{{ url('/a-propos') }}" aria-current="page">L'ONFP</a><ul class="submenu"><li><a href="{{ url('/a-propos') }}">Présentation & gouvernance</a></li><li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li><li><a href="{{ url('missions') }}">Nos missions</a></li><li><a href="{{ route('poles-regionaux') }}">Pôles régionaux</a></li><li><a href="{{ url('documentation') }}">Documentation</a></li></ul></li><li class="has-sub"><a href="{{ url('formations') }}">Formations</a><ul class="submenu"><li><a href="{{ url('formations') }}">Catalogue des formations</a></li><li><a href="{{ url('certification') }}">Certification & VAE</a></li><li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li><li><a href="{{ url('inscription') }}">Pré-inscription en ligne</a></li></ul></li><li><a href="operateurs.html">Opérateurs</a></li><li><a href="actualites.html">Actualités</a></li><li><a href="{{ url('marches-publics') }}">Marchés publics</a></li><li><a href="{{ url('contact') }}">Contact</a></li></ul></nav>
     <div class="nav-actions">
@@ -134,7 +134,7 @@
                             class="ftype pdf">PDF</span>
                         <div>
                             <h3>Métiers, compétences et emplois durables pour les jeunes et les femmes à l'horizon 2035
-                                — synthèse</h3><small>Étude · 2025 · <em class="todo">[taille]</em></small>
+                               -synthèse</h3><small>Étude · 2025 · <em class="todo">[taille]</em></small>
                         </div><span class="dl">Télécharger</span>
                     </a><a class="doc" href="#" data-item data-cat="guides"><span
                             class="ftype pdf">PDF</span>
@@ -151,7 +151,7 @@
                     </a><a class="doc" href="#" data-item data-cat="referentiels"><span
                             class="ftype pdf">PDF</span>
                         <div>
-                            <h3>Référentiel métier — Électricité du bâtiment <em class="todo">[exemple]</em></h3>
+                            <h3>Référentiel métier-Électricité du bâtiment <em class="todo">[exemple]</em></h3>
                             <small>Référentiel · <em class="todo">[taille]</em></small>
                         </div><span class="dl">Télécharger</span>
                     </a><a class="doc" href="#" data-item data-cat="formulaires"><span
@@ -181,17 +181,17 @@
                 <p>Établissement public créé par la loi n°86-44 du 11 août 1986, l'Office National de Formation
                     Professionnelle est la référence de la formation professionnelle au Sénégal.</p>
                 <div class="socials"><a href="#" aria-label="Facebook"
-                        title="Facebook — lien à renseigner"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        title="Facebook-lien à renseigner"><svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.8c0-.5.3-.8 1-.8Z" />
-                        </svg></a><a href="#" aria-label="LinkedIn" title="LinkedIn — lien à renseigner"><svg
+                        </svg></a><a href="#" aria-label="LinkedIn" title="LinkedIn-lien à renseigner"><svg
                             viewBox="0 0 24 24" aria-hidden="true">
                             <path
                                 d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm4 6h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21h-4Z" />
-                        </svg></a><a href="#" aria-label="X" title="X — lien à renseigner"><svg
+                        </svg></a><a href="#" aria-label="X" title="X-lien à renseigner"><svg
                             viewBox="0 0 24 24" aria-hidden="true">
                             <path
                                 d="M17.5 3h3.3l-7.2 8.3L22 21h-6.6l-5.2-6.8L4.3 21H1l7.7-8.8L.8 3h6.8l4.7 6.2Zm-1.2 16h1.8L6.8 4.9H4.9Z" />
-                        </svg></a><a href="#" aria-label="YouTube" title="YouTube — lien à renseigner"><svg
+                        </svg></a><a href="#" aria-label="YouTube" title="YouTube-lien à renseigner"><svg
                             viewBox="0 0 24 24" aria-hidden="true">
                             <path
                                 d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1Z" />
@@ -230,7 +230,7 @@
         </div>
         <div class="foot-bottom">
             <div class="container">
-                <span>© <span data-year>2026</span> Office National de Formation Professionnelle — Tous droits
+                <span>© <span data-year>2026</span> Office National de Formation Professionnelle-Tous droits
                     réservés</span>
                 <span><a href="{{ url('mentions-legales') }}">Mentions légales</a><a
                         href="{{ url('mentions-legales') }}#donnees">Données personnelles</a><a href="{{ url('plan-du-site') }}">Plan

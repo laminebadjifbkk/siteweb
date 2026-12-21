@@ -1,6 +1,6 @@
 @extends('layout.admin')
 
-@section('title', 'Administration — Nouvel article')
+@section('title', 'Administration-Nouvel article')
 @section('heading', 'Nouvel article')
 @section('subtitle')<span id="saved">Non enregistré</span>@endsection
 

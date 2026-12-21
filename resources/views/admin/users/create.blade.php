@@ -1,6 +1,6 @@
 @extends('layout.admin')
 
-@section('title', 'Administration — Nouvel utilisateur')
+@section('title', 'Administration-Nouvel utilisateur')
 @section('heading', 'Nouvel utilisateur')
 @section('subtitle')Création d'un compte d'accès @endsection
 

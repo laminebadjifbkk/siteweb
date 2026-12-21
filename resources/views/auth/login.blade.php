@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Connexion — Administration</title>
+    <title>Connexion-Administration</title>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script>
         /* Applique le thème choisi dans l'admin avant l'affichage, pour éviter un flash */
@@ -410,7 +410,7 @@
                 transition: none !important
             }
         }
-    
+
         /* Google reCAPTCHA */
         .captcha-wrap {
             display: flex;

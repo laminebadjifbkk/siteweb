@@ -1,6 +1,6 @@
 @extends('layout.admin')
 
-@section('title', 'Administration — Utilisateurs')
+@section('title', 'Administration-Utilisateurs')
 @section('heading', 'Utilisateurs')
 @section('subtitle')
     {{ $users->total() }} {{ $users->total() > 1 ? 'comptes enregistrés' : 'compte enregistré' }}

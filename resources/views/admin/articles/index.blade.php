@@ -1,6 +1,6 @@
 @extends('layout.admin')
 
-@section('title', 'Administration — Articles')
+@section('title', 'Administration-Articles')
 @section('heading', 'Articles')
 @section('subtitle')<span id="sub"></span>@endsection
 

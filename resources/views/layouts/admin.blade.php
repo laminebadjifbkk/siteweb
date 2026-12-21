@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Administration — Tableau de bord')
+@section('title', 'Administration-Tableau de bord')
 @section('heading', 'Tableau de bord')
 
 @section('content')

@@ -1,6 +1,6 @@
 @extends('layout.admin')
 
-@section('title', 'Administration — Modifier un utilisateur')
+@section('title', 'Administration-Modifier un utilisateur')
 @section('heading', 'Modifier un utilisateur')
 @section('subtitle')Compte #{{ $user->id }}@endsection
 

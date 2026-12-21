@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Actualités — ONFP</title>
+    <title>Actualités-ONFP</title>
     <meta name="description"
         content="Toute l'actualité de l'Office National de Formation Professionnelle : événements, formations, études et partenariats.">
     <meta name="theme-color" content="#00853F">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ONFP — Office National de Formation Professionnelle">
-    <meta property="og:title" content="Actualités — ONFP">
+    <meta property="og:site_name" content="ONFP-Office National de Formation Professionnelle">
+    <meta property="og:title" content="Actualités-ONFP">
     <meta property="og:description"
         content="Toute l'actualité de l'Office National de Formation Professionnelle : événements, formations, études et partenariats.">
     <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
@@ -69,7 +69,7 @@
                 <p class="results-count" data-results-count aria-live="polite"></p>
                 <div class="grid grid-3" data-filter-list>
                     <a class="news-card" href="article.html" data-item data-cat="evenement">
-                        <div class="thumb t-orange" role="img" aria-label="Illustration — Événement"><span
+                        <div class="thumb t-orange" role="img" aria-label="Illustration-Événement"><span
                                 class="tag">Événement</span></div>
                         <div class="news-body"><time class="date">29 septembre 2026</time>
                             <h3>Forum national des compétences et de l'emploi : rendez-vous au CICES à la mi-novembre</h3>
@@ -78,7 +78,7 @@
                         </div>
                     </a>
                     <a class="news-card" href="article.html" data-item data-cat="institution">
-                        <div class="thumb t-green" role="img" aria-label="Illustration — Institution"><span
+                        <div class="thumb t-green" role="img" aria-label="Illustration-Institution"><span
                                 class="tag">Institution</span></div>
                         <div class="news-body"><time class="date">22 septembre 2026</time>
                             <h3>Le Conseil d'administration adopte la nouvelle identité visuelle de l'ONFP</h3>
@@ -87,7 +87,7 @@
                         </div>
                     </a>
                     <a class="news-card" href="article.html" data-item data-cat="etude">
-                        <div class="thumb t-grey" role="img" aria-label="Illustration — Étude"><span
+                        <div class="thumb t-grey" role="img" aria-label="Illustration-Étude"><span
                                 class="tag">Étude</span></div>
                         <div class="news-body"><time class="date">24 novembre 2025</time>
                             <h3>Métiers, compétences et emplois dans les pôles : l'ONFP partage les résultats de sa
@@ -97,7 +97,7 @@
                         </div>
                     </a>
                     <a class="news-card" href="article.html" data-item data-cat="formation">
-                        <div class="thumb t-red" role="img" aria-label="Illustration — Formation"><span
+                        <div class="thumb t-red" role="img" aria-label="Illustration-Formation"><span
                                 class="tag">Formation</span></div>
                         <div class="news-body"><time class="date">18 février 2026</time>
                             <h3>Programme 2026 : ouverture des filières coupe-couture et stylisme-modélisme</h3>
@@ -105,7 +105,7 @@
                         </div>
                     </a>
                     <a class="news-card" href="article.html" data-item data-cat="partenariat">
-                        <div class="thumb t-yellow" role="img" aria-label="Illustration — Partenariat"><span
+                        <div class="thumb t-yellow" role="img" aria-label="Illustration-Partenariat"><span
                                 class="tag">Partenariat</span></div>
                         <div class="news-body"><time class="date">13 juillet 2025</time>
                             <h3>La formation professionnelle, réponse au défi de l'emploi au Sénégal</h3>
@@ -113,7 +113,7 @@
                         </div>
                     </a>
                     <a class="news-card" href="article.html" data-item data-cat="numerique">
-                        <div class="thumb t-green" role="img" aria-label="Illustration — Numérique"><span
+                        <div class="thumb t-green" role="img" aria-label="Illustration-Numérique"><span
                                 class="tag">Numérique</span></div>
                         <div class="news-body"><time class="date">8 septembre 2026</time>
                             <h3>SIGOF : une plateforme modernisée pour la gestion des opérations de formation</h3>

@@ -9,7 +9,7 @@
     <div class="container">
         <div class="flagdots"><i style="background:#00853F"></i><i style="background:#FDB913"></i><i
                 style="background:#E4032E"></i>
-            <span style="margin-left:6px">République du Sénégal<span class="ministry"> — Ministère de l'Emploi et de
+            <span style="margin-left:6px">République du Sénégal<span class="ministry">-Ministère de l'Emploi et de
                     la Formation professionnelle et technique</span></span>
         </div>
         <div class="links">
@@ -23,16 +23,16 @@
                 <a href="{{ route('dashboard') }}">Mon espace</a>
             @endauth
             <span class="lang"><a href="#" aria-current="true" lang="fr">FR</a> <a href="#"
-                    lang="en" title="Version anglaise — à développer">EN</a></span>
+                    lang="en" title="Version anglaise-à développer">EN</a></span>
         </div>
     </div>
 </div>
 
 <header class="site">
     <div class="container nav-wrap">
-        <a class="brand" href="{{ route('home') }}" aria-label="ONFP — Accueil">
+        <a class="brand" href="{{ route('home') }}" aria-label="ONFP-Accueil">
             <img src="{{ asset('assets/img/ONFP_logo_header.svg') }}"
-                alt="Logo ONFP — Office National de Formation Professionnelle" width="64" height="67">
+                alt="Logo ONFP-Office National de Formation Professionnelle" width="64" height="67">
         </a>
         <nav class="main" aria-label="Navigation principale">
             <ul>
