@@ -26,17 +26,118 @@
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <style>
-        a.chip-btn { text-decoration: none; display: inline-block; }
-        a.chip-btn[aria-current="true"] { background: #00853F; border-color: #00853F; color: #fff; }
-        .carte { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-        .carte .news-card { flex: 1; }
-        .album-btn { font: inherit; font-weight: 700; min-height: 44px; border: 1px solid #00853F; border-radius: 8px; background: #fff; color: #05603a; cursor: pointer; }
-        .album-btn:hover { background: #00853F; color: #fff; }
-        #album { width: min(960px, 94vw); max-height: 94vh; border: 0; border-radius: 14px; padding: 14px; background: #10201a; color: #fff; }
-        #album::backdrop { background: rgba(0, 0, 0, .8); }
-        #album img { display: block; width: 100%; height: min(70vh, 640px); object-fit: contain; }
-        #album .barre { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 0; }
-        #album button { font: inherit; min-width: 44px; min-height: 44px; border: 1px solid #ffffff66; border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
+        a.chip-btn {
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        a.chip-btn[aria-current="true"] {
+            background: #00853F;
+            border-color: #00853F;
+            color: #fff;
+        }
+
+        .carte {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .carte .news-card {
+            flex: 1;
+        }
+
+        .album-btn {
+            font: inherit;
+            font-weight: 700;
+            min-height: 44px;
+            border: 1px solid #00853F;
+            border-radius: 8px;
+            background: #fff;
+            color: #05603a;
+            cursor: pointer;
+        }
+
+        .album-btn:hover {
+            background: #00853F;
+            color: #fff;
+        }
+
+        #album {
+            width: min(960px, 94vw);
+            max-height: 94vh;
+            border: 0;
+            border-radius: 14px;
+            padding: 14px;
+            background: #10201a;
+            color: #fff;
+        }
+
+        #album::backdrop {
+            background: rgba(0, 0, 0, .8);
+        }
+
+        #album img {
+            display: block;
+            width: 100%;
+            height: min(70vh, 640px);
+            object-fit: contain;
+        }
+
+        #album .barre {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+        }
+
+        #album button {
+            font: inherit;
+            min-width: 44px;
+            min-height: 44px;
+            border: 1px solid #ffffff66;
+            border-radius: 8px;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .article-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #00853F;
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .article-view-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 16px;
+            border: 1px solid #00853F;
+            border-radius: 8px;
+            background: #00853F;
+            color: #fff;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .article-view-btn:hover {
+            background: #05603a;
+            transform: translateY(-2px);
+        }
+
+        .article-view-btn:focus-visible {
+            outline: 3px solid #F28500;
+            outline-offset: 3px;
+        }
     </style>
 </head>
 
@@ -59,18 +160,23 @@
         </div>
         <section class="section">
             <div class="container">
-                <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+                <div
+                    style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
                     <nav class="chips" aria-label="Catégories" style="margin:0">
-                        <a class="chip-btn" href="{{ url()->current() . (request('q') ? '?' . http_build_query(['q' => request('q')]) : '') }}"
-                            @if (! request('domaine')) aria-current="true" @endif>Toutes</a>
+                        <a class="chip-btn"
+                            href="{{ url()->current() . (request('q') ? '?' . http_build_query(['q' => request('q')]) : '') }}"
+                            @if (!request('domaine')) aria-current="true" @endif>Toutes</a>
                         @foreach ($domaines as $domaine)
-                            <a class="chip-btn" href="{{ url()->current() . '?' . http_build_query(array_filter(['domaine' => $domaine->id, 'q' => request('q')])) }}"
+                            <a class="chip-btn"
+                                href="{{ url()->current() . '?' . http_build_query(array_filter(['domaine' => $domaine->id, 'q' => request('q')])) }}"
                                 @if (request('domaine') == $domaine->id) aria-current="true" @endif>{{ $domaine->name }}</a>
                         @endforeach
                     </nav>
-                    <form class="field" style="min-width:260px" action="{{ url()->current() }}" method="get" role="search">
+                    <form class="field" style="min-width:260px" action="{{ url()->current() }}" method="get"
+                        role="search">
                         <label class="sr-only" for="a-q">Rechercher</label>
-                        <input id="a-q" type="search" name="q" value="{{ request('q') }}" placeholder="Rechercher puis Entrée…">
+                        <input id="a-q" type="search" name="q" value="{{ request('q') }}"
+                            placeholder="Rechercher puis Entrée…">
                         @if (request('domaine'))
                             <input type="hidden" name="domaine" value="{{ request('domaine') }}">
                         @endif
@@ -80,55 +186,73 @@
 
                 <div class="grid grid-3">
                     @foreach ($articles as $article)
-                        @php
-                            // Album : image à la une puis photos de la galerie
-                            $album = $article->images->pluck('path')
-                                ->when($article->images->isNotEmpty(), fn ($c) => $c->prepend($article->featured_image))
-                                ->filter()->map(fn ($p) => asset('storage/' . $p))->values();
-                        @endphp
-                        <div class="carte">
-                        <a class="news-card"
-                            href="{{ Route::has('articles.show') ? route('articles.show', $article->slug) : '#' }}">
-                            <div class="thumb {{ ['t-orange', 't-green', 't-grey', 't-red', 't-yellow'][$loop->index % 5] }}"
-                                @if ($article->featured_image)
-                                    style="background-image:url('{{ asset('storage/' . $article->featured_image) }}');background-size:cover;background-position:center"
-                                    role="img" aria-label="{{ $article->image_alt ?: $article->title }}"
-                                @endif>
-                                <span class="tag">{{ $article->domaine->name ?? 'Actualité' }}</span>
+                            @php
+                                // Album : image à la une puis photos de la galerie
+                                $album = $article->images->pluck('path')
+                                    ->when($article->images->isNotEmpty(), fn($c) => $c->prepend($article->featured_image))
+                                    ->filter()->map(fn($p) => asset('storage/' . $p))->values();
+                            @endphp
+                            <div class="carte">
+                                <a class="news-card"
+                                    href="{{ Route::has('articles.show') ? route('articles.show', $article->slug) : '#' }}">
+                                    <div class="thumb {{ ['t-orange', 't-green', 't-grey', 't-red', 't-yellow'][$loop->index % 5] }}"
+                                        @if ($article->featured_image)
+                                            style="background-image:url('{{ asset('storage/' . $article->featured_image) }}');background-size:cover;background-position:center"
+                                        role="img" aria-label="{{ $article->image_alt ?: $article->title }}" @endif>
+                                        <span class="tag">{{ $article->domaine->name ?? 'Actualité' }}</span>
+                                    </div>
+                                    <div class="news-body">
+                                        <time class="date" datetime="{{ $article->published_at->toDateString() }}">
+                                            {{ $article->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}
+                                        </time>
+
+                                        <h3>{{ $article->title }}</h3>
+
+                                        <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->body), 150) }}
+                                        </p>
+
+                                </a>
+
+                                @if ($album->isNotEmpty())
+                                    {{-- <button type="button" class="album-btn" data-album="{{ $album->toJson() }}"
+                                        data-titre="{{ $article->title }}">
+                                        📷 Voir l\'album ({{ $album->count() }} photos)
+                                    </button> --}}
+                                    <a class="article-view-btn" href="{{ route('articles.show', $article->slug) }}">
+                                        <span>Voir l'article</span>
+                                        <span aria-hidden="true">→</span>
+                                    </a>
+                                @endif
                             </div>
-                            <div class="news-body">
-                                <time class="date" datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}</time>
-                                <h3>{{ $article->title }}</h3>
-                                <p>{{ \Illuminate\Support\Str::limit(strip_tags($article->excerpt ?: $article->body), 150) }}</p>
-                            </div>
-                        </a>
+                            </a>
                             @if ($album->isNotEmpty())
                                 <button type="button" class="album-btn" data-album="{{ $album->toJson() }}"
                                     data-titre="{{ $article->title }}">📷 Voir l'album ({{ $album->count() }} photos)</button>
                             @endif
                         </div>
                     @endforeach
-                </div>
+            </div>
 
-                @if ($articles->isEmpty())
-                    <p>Aucune actualité ne correspond à votre recherche.</p>
-                @endif
+            @if ($articles->isEmpty())
+                <p>Aucune actualité ne correspond à votre recherche.</p>
+            @endif
 
-                @if ($articles->hasPages())
-                    <nav aria-label="Pagination">
-                        <ul class="pagination">
-                            @if (! $articles->onFirstPage())
-                                <li><a href="{{ $articles->previousPageUrl() }}" aria-label="Page précédente">←</a></li>
-                            @endif
-                            @foreach ($articles->getUrlRange(max(1, $articles->currentPage() - 2), min($articles->lastPage(), $articles->currentPage() + 2)) as $page => $lien)
-                                <li><a href="{{ $lien }}" @if ($page === $articles->currentPage()) aria-current="page" @endif>{{ $page }}</a></li>
-                            @endforeach
-                            @if ($articles->hasMorePages())
-                                <li><a href="{{ $articles->nextPageUrl() }}" aria-label="Page suivante">→</a></li>
-                            @endif
-                        </ul>
-                    </nav>
-                @endif
+            @if ($articles->hasPages())
+                <nav aria-label="Pagination">
+                    <ul class="pagination">
+                        @if (!$articles->onFirstPage())
+                            <li><a href="{{ $articles->previousPageUrl() }}" aria-label="Page précédente">←</a></li>
+                        @endif
+                        @foreach ($articles->getUrlRange(max(1, $articles->currentPage() - 2), min($articles->lastPage(), $articles->currentPage() + 2)) as $page => $lien)
+                            <li><a href="{{ $lien }}" @if ($page === $articles->currentPage()) aria-current="page"
+                            @endif>{{ $page }}</a></li>
+                        @endforeach
+                        @if ($articles->hasMorePages())
+                            <li><a href="{{ $articles->nextPageUrl() }}" aria-label="Page suivante">→</a></li>
+                        @endif
+                    </ul>
+                </nav>
+            @endif
             </div>
         </section>
         <section class="section alt">
