@@ -65,8 +65,10 @@
                         <h1>Sessions 2026-2027 : pré-inscrivez-vous en ligne.</h1>
                         <p class="lead">Choisissez votre filière, votre pôle régional et déposez votre candidature en
                             quelques minutes. Un conseiller vous recontacte.</p>
-                        {{-- <div class="hero-ctas"><a href="{{ url('inscription') }}" class="btn btn-solid">Je me
-                                pré-inscris</a><a href="{{ url('formations') }}" class="btn btn-outline">Voir le catalogue</a> --}}
+                        <div class="hero-ctas">
+                            {{-- <a href="{{ url('inscription') }}" class="btn btn-solid">Je me
+                                pré-inscris</a>
+                                <a href="{{ url('formations') }}" class="btn btn-outline">Voir le catalogue</a> --}}
                         </div>
                     </div>
                     <div class="slide-dots" role="tablist" aria-label="Choisir une annonce"></div>
