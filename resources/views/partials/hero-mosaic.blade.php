@@ -9,24 +9,54 @@
             <p>Aucun article publié pour le moment.</p>
         @else
             <div class="une-grid n{{ $une->count() }}">
-                @foreach ($une as $article)
-                    <a class="une-item"
-                        href="{{ Route::has('articles.show') ? route('articles.show', $article->slug) : url('actualites') }}">
-                        @if ($article->featured_image)
-                            <img src="{{ asset('storage/' . $article->featured_image) }}"
-                                alt="{{ $article->image_alt ?: '' }}"
-                                loading="{{ $loop->first ? 'eager' : 'lazy' }}" onerror="this.remove()">
-                        @endif
-                        <span class="une-texte">
-                            <span class="une-meta">
-                                <span class="une-domaine">{{ $article->domaine->name ?? 'Actualité' }}</span>
-                                <time datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}</time>
-                            </span>
-                            <span class="une-titre">{{ $article->title }}</span>
-                        </span>
-                    </a>
+                <div class="une-carrousel" role="region" aria-roledescription="carrousel" aria-label="Derniers articles">
+                    <div class="une-piste">
+                        @foreach ($une as $article)
+                            @include('partials.hero-article')
+                        @endforeach
+                    </div>
+                    @if ($une->count() > 1)
+                        <div class="une-commandes">
+                            @foreach ($une as $article)
+                                <button type="button" class="une-point" aria-label="Article {{ $loop->iteration }}"></button>
+                            @endforeach
+                            <button type="button" class="une-pause">Pause</button>
+                        </div>
+                    @endif
+                </div>
+
+                @foreach ($une->skip(1) as $article)
+                    @include('partials.hero-article')
                 @endforeach
             </div>
         @endif
     </div>
 </section>
+
+<script>
+    document.querySelectorAll('.une-carrousel').forEach(function (bloc) {
+        const piste = bloc.querySelector('.une-piste');
+        const points = bloc.querySelectorAll('.une-point');
+        const pause = bloc.querySelector('.une-pause');
+        if (!pause) return;
+
+        let arret = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const courant = () => Math.round(piste.scrollLeft / piste.clientWidth);
+        const aller = i => piste.scrollTo({ left: i * piste.clientWidth, behavior: 'smooth' });
+        const marquer = () => points.forEach((p, i) => p.setAttribute('aria-current', i === courant()));
+        const libelle = () => pause.textContent = arret ? 'Lecture' : 'Pause';
+
+        points.forEach((p, i) => p.addEventListener('click', () => aller(i)));
+        pause.addEventListener('click', () => { arret = !arret; libelle(); });
+        piste.addEventListener('scroll', marquer);
+
+        setInterval(() => {
+            // en pause aussi pendant le survol ou la navigation au clavier
+            if (arret || piste.matches(':hover') || piste.contains(document.activeElement)) return;
+            aller((courant() + 1) % points.length);
+        }, 5000);
+
+        marquer();
+        libelle();
+    });
+</script>
