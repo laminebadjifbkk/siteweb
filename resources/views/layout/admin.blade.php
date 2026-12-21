@@ -741,9 +741,16 @@
             @endcan
             <a href="#">Paramètres</a>
         </nav>
-        <div class="me">
+        {{-- <div class="me">
             <div class="av">AD</div>
             <div><b>{{ Auth::user()->name }}</b><span>Rédacteur en chef</span></div>
+        </div> --}}
+        <div class="me">
+        <div class="av">{{ mb_strtoupper(mb_substr(Auth::user()->name, 0, 2)) }}</div>
+            <div>
+                <b>{{ Auth::user()->name }}</b>
+                <span>{{ Auth::user()->getRoleNames()->implode(', ') ?: 'Aucun rôle' }}</span>
+            </div>
         </div>
         <form class="lo" method="POST" action="{{ route('logout') }}">
             @csrf
