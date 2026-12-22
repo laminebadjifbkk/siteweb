@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CommentController;
 use App\Http\Controllers\ArticlePublicController;
+use App\Http\Controllers\RechercheController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -27,6 +28,10 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/mentions-legales', 'mentionslegales')->name('mentions-legales');
     Route::get('/plan-du-site', 'plandusite')->name('plan-du-site');
 });
+
+/* Recherche globale */
+Route::get('/recherche', [RechercheController::class, 'index'])
+    ->name('recherche');
 
 /* Tableau de bord */
 Route::middleware(['auth', 'verified', 'can:articles.view'])->group(function () {

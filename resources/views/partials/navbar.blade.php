@@ -145,7 +145,7 @@
     </form>
 </div> --}}
 
-<div class="search-overlay" id="search-overlay" role="dialog" aria-label="Recherche">
+{{-- <div class="search-overlay" id="search-overlay" role="dialog" aria-label="Recherche">
     <button class="close" type="button" aria-label="Fermer la recherche">×</button>
 
     <form action="{{ url()->current() }}" method="get" role="search">
@@ -155,8 +155,21 @@
             placeholder="Rechercher une formation, un document, une actualité…">
 
         @if (request('domaine'))
-            <input type="hidden" name="domaine" value="{{ request('domaine') }}">
+        <input type="hidden" name="domaine" value="{{ request('domaine') }}">
         @endif
+
+        <button class="btn btn-solid" type="submit">Rechercher</button>
+    </form>
+</div> --}}
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-label="Recherche">
+    <button class="close" type="button" aria-label="Fermer la recherche">×</button>
+
+    <form action="{{ route('recherche') }}" method="get" role="search">
+        <label class="sr-only" for="q-global">Rechercher sur le site</label>
+
+        <input id="q-global" type="search" name="q" value="{{ request('q') }}"
+            placeholder="Rechercher une formation, un document, une actualité…" required minlength="2">
 
         <button class="btn btn-solid" type="submit">Rechercher</button>
     </form>
