@@ -39,7 +39,7 @@
         </div>
         <div class="fcol">
             <h4>Services</h4>
-            <a href="<a href="https://sigof.onfp.sn/login">Formations</a>">Catalogue des formations</a>
+            <a href="https://sigof.onfp.sn/login">Formations</a>Catalogue des formations</a>
             <a href="{{ url('inscription') }}">Pré-inscription</a>
             <a href="{{ url('certification') }}">Certification & VAE</a>
             <a href="{{ url('operateurs') }}">Opérateurs de formation</a>

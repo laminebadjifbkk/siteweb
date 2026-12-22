@@ -52,7 +52,7 @@
                 <li class="has-sub"><a href="<a href="https://sigof.onfp.sn/login">Formations</a>"
                         @if ($active === 'formations') aria-current="page" @endif>Formations</a>
                     <ul class="submenu">
-                        <li><a href="<a href="https://sigof.onfp.sn/login">Formations</a>">Catalogue des formations</a></li>
+                        <li><a href="https://sigof.onfp.sn/login">Formations</a>Catalogue des formations</a></li>
                         <li><a href="{{ url('certification') }}">Certification & VAE</a></li>
                         <li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li>
                         <li><a href="{{ url('inscription') }}">Pré-inscription en ligne</a></li>
@@ -109,7 +109,7 @@
                     <li><a href="{{ url('documentation') }}">Documentation</a></li>
                 </ul>
             </li>
-            <li><a href="<a href="https://sigof.onfp.sn/login">Formations</a>">Formations</a>
+            <li><a href="https://sigof.onfp.sn/login">Formations</a>Formations</a>
                 <ul>
                     <li><a href="{{ url('certification') }}">Certification & VAE</a></li>
                     <li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li>
