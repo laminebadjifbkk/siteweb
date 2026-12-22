@@ -15,7 +15,7 @@ class Article extends Model
         'user_id', 'domaine_id', 'title', 'slug', 'excerpt', 'body',
         'meta_title', 'meta_description', 'image_alt', 'featured_image',
         'status', 'published_at', 'visibility', 'password',
-        'featured', 'comments_enabled', 'seo_index', 'source_url',
+        'featured', 'comments_enabled', 'seo_index', 'source_url', 'video_url',
     ];
 
     public array $translatable = [
@@ -69,5 +69,13 @@ public function images(): HasMany
 public function comments(): HasMany
 {
     return $this->hasMany(ArticleComment::class);
+}
+
+public function youtubeId(): ?string
+{
+    preg_match('~(?:youtu\.be/|youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/))([\w-]{11})~',
+        (string) $this->video_url, $m);
+
+    return $m[1] ?? null;
 }
 }

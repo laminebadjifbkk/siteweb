@@ -2,12 +2,14 @@
 
 @section('title', $article->exists ? 'Administration-Modifier un article' : 'Administration-Nouvel article')
 @section('heading', $article->exists ? 'Modifier l\'article' : 'Nouvel article')
-@section('subtitle')<span id="saved">{{ $article->exists ? 'Dernière modification : ' . $article->updated_at->format('d/m/Y H:i') : 'Non enregistré' }}</span>@endsection
+@section('subtitle')<span
+id="saved">{{ $article->exists ? 'Dernière modification : ' . $article->updated_at->format('d/m/Y H:i') : 'Non enregistré' }}</span>@endsection
 
 {{-- Les boutons restent dans le header du layout et pilotent le formulaire via l'attribut form="form" --}}
 @section('actions')
     <button type="button" class="btn" id="preview">Aperçu</button>
-    <button type="button" class="btn" id="draft">{{ $article->exists && $article->status !== 'draft' ? 'Repasser en brouillon' : 'Enregistrer le brouillon' }}</button>
+    <button type="button" class="btn"
+        id="draft">{{ $article->exists && $article->status !== 'draft' ? 'Repasser en brouillon' : 'Enregistrer le brouillon' }}</button>
     <button type="submit" class="btn p" id="pub" form="form">Publier</button>
 @endsection
 
@@ -490,8 +492,9 @@
 @endpush
 
 @section('content')
-    <form id="form" method="POST" action="{{ $article->exists ? route('admin.articles.update', $article) : route('admin.articles.store') }}" enctype="multipart/form-data"
-        novalidate>
+    <form id="form" method="POST"
+        action="{{ $article->exists ? route('admin.articles.update', $article) : route('admin.articles.store') }}"
+        enctype="multipart/form-data" novalidate>
         @csrf
         @if ($article->exists)
             @method('PUT')
@@ -507,19 +510,20 @@
         @php
             $statut = old('status', $article->status ?: 'draft');
             $visibilite = old('visibility', $article->visibility ?: 'public');
-            $coche = fn ($champ, $valeur) => session()->hasOldInput() ? (bool) old($champ) : (bool) $valeur;
+            $coche = fn($champ, $valeur) => session()->hasOldInput() ? (bool) old($champ) : (bool) $valeur;
             $prevue = $statut === 'scheduled' ? $article->published_at : null;
         @endphp
         <div class="layout">
             <div class="col">
                 <div class="card">
                     <div class="f" data-f="title"><label for="title">Titre de l'article</label>
-                        <input class="title" id="title" name="title" type="text"
-                            value="{{ old('title', $article->title) }}" placeholder="Un titre clair et accrocheur" maxlength="120" autocomplete="off">
+                        <input class="title" id="title" name="title" type="text" value="{{ old('title', $article->title) }}"
+                            placeholder="Un titre clair et accrocheur" maxlength="120" autocomplete="off">
                         <span class="err">Le titre est obligatoire.</span>
                     </div>
                     <div class="f"><label for="slug">Adresse de l'article (slug)</label>
-                        <div class="slug">/blog/<input id="slug" name="slug" type="text" aria-label="Slug" value="{{ old('slug', $article->slug) }}">
+                        <div class="slug">/blog/<input id="slug" name="slug" type="text" aria-label="Slug"
+                                value="{{ old('slug', $article->slug) }}">
                         </div>
                     </div>
                     <div class="f" data-f="body"><span class="lb">Contenu</span>
@@ -568,15 +572,15 @@
                     <div class="f">
                         <div class="row"><label for="mt">Titre SEO</label><span class="hint" id="mtn">0
                                 / 60</span></div>
-                        <input id="mt" name="meta_title" type="text"
-                            value="{{ old('meta_title', $article->meta_title) }}" placeholder="Laissez vide pour reprendre le titre">
+                        <input id="mt" name="meta_title" type="text" value="{{ old('meta_title', $article->meta_title) }}"
+                            placeholder="Laissez vide pour reprendre le titre">
                         <div class="meter" id="mtm">
                             <div></div>
                         </div>
                     </div>
                     <div class="f">
-                        <div class="row"><label for="md">Description SEO</label><span class="hint"
-                                id="mdn">0 / 160</span></div>
+                        <div class="row"><label for="md">Description SEO</label><span class="hint" id="mdn">0 / 160</span>
+                        </div>
                         <textarea id="md" name="meta_description" style="min-height:70px"
                             placeholder="Laissez vide pour reprendre l'extrait">{{ old('meta_description', $article->meta_description) }}</textarea>
                         <div class="meter" id="mdm">
@@ -585,8 +589,7 @@
                     </div>
                     <div class="sw">
                         <div><b>Indexation par les moteurs de recherche</b><span>Désactivez pour masquer l'article
-                                de Google</span></div><input type="checkbox" name="index" @checked($coche('index', $article->exists ? $article->seo_index : true))
-                            aria-label="Autoriser l'indexation">
+                                de Google</span></div><input type="checkbox" name="index" @checked($coche('index', $article->exists ? $article->seo_index : true)) aria-label="Autoriser l'indexation">
                     </div>
                 </div>
             </div>
@@ -596,19 +599,24 @@
                     <h2>Publication</h2>
                     <div class="f"><span class="lb">Statut</span>
                         <div class="seg" role="radiogroup">
-                            <label><input type="radio" name="status" value="draft" @checked($statut === 'draft')>Brouillon</label>
-                            <label><input type="radio" name="status" value="review" @checked($statut === 'review')>En relecture</label>
-                            <label><input type="radio" name="status" value="published" @checked($statut === 'published')>Publié</label>
-                            <label><input type="radio" name="status" value="scheduled" @checked($statut === 'scheduled')>Planifié</label>
+                            <label><input type="radio" name="status" value="draft"
+                                    @checked($statut === 'draft')>Brouillon</label>
+                            <label><input type="radio" name="status" value="review" @checked($statut === 'review')>En
+                                relecture</label>
+                            <label><input type="radio" name="status" value="published"
+                                    @checked($statut === 'published')>Publié</label>
+                            <label><input type="radio" name="status" value="scheduled"
+                                    @checked($statut === 'scheduled')>Planifié</label>
                             @if ($article->status === 'archived')
-                                <label><input type="radio" name="status" value="archived" @checked($statut === 'archived')>Archivé</label>
+                                <label><input type="radio" name="status" value="archived"
+                                        @checked($statut === 'archived')>Archivé</label>
                             @endif
                         </div>
                     </div>
                     <div class="f" id="sched" hidden data-f="date"><span class="lb">Date et heure
                             de publication</span>
-                        <div class="two"><input type="date" id="dt" name="date"
-                                aria-label="Date" value="{{ old('date', $prevue?->format('Y-m-d')) }}"><input type="time" id="tm" name="time"
+                        <div class="two"><input type="date" id="dt" name="date" aria-label="Date"
+                                value="{{ old('date', $prevue?->format('Y-m-d')) }}"><input type="time" id="tm" name="time"
                                 aria-label="Heure" value="{{ old('time', $prevue?->format('H:i') ?? '09:00') }}"></div>
                         <span class="err">Choisissez une date future.</span>
                     </div>
@@ -620,9 +628,9 @@
                         </select>
                     </div>
                     <div class="f" id="pw" hidden data-f="pw"><label for="pwi">Mot de
-                            passe</label><input type="password" id="pwi" name="password"
-                            autocomplete="new-password"
-                            placeholder="{{ $article->password ? 'Laisser vide pour le conserver' : '' }}"><span class="err">Saisissez un mot de passe.</span>
+                            passe</label><input type="password" id="pwi" name="password" autocomplete="new-password"
+                            placeholder="{{ $article->password ? 'Laisser vide pour le conserver' : '' }}"><span
+                            class="err">Saisissez un mot de passe.</span>
                     </div>
                     <div class="sw">
                         <div><b>Article à la une</b><span>Mis en avant sur l'accueil</span></div><input type="checkbox"
@@ -638,10 +646,9 @@
                     <h2>Image à la une</h2>
                     <label class="drop" id="drop" for="img">Glissez une image ici<br>ou cliquez pour
                         parcourir<br><span class="hint">JPG, PNG ou WebP, 2 Mo maximum</span>
-                        <input type="file" id="img" name="image"
-                            accept="image/jpeg,image/png,image/webp"></label>
-                    <div class="prev" id="prev"><img id="pi" alt="Image à la une sélectionnée"><button
-                            type="button" id="rm">Retirer</button></div>
+                        <input type="file" id="img" name="image" accept="image/jpeg,image/png,image/webp"></label>
+                    <div class="prev" id="prev"><img id="pi" alt="Image à la une sélectionnée"><button type="button"
+                            id="rm">Retirer</button></div>
                     <div class="f" style="margin-top:14px"><label for="alt">Texte
                             alternatif</label><input id="alt" name="image_alt" type="text"
                             value="{{ old('image_alt', $article->image_alt) }}" placeholder="Décrivez l'image"></div>
@@ -662,8 +669,7 @@
                         </div>
                     @endif
                     <div class="f"><label for="photos">Ajouter des photos</label>
-                        <input type="file" id="photos" name="photos[]" multiple
-                            accept="image/jpeg,image/png,image/webp">
+                        <input type="file" id="photos" name="photos[]" multiple accept="image/jpeg,image/png,image/webp">
                         <span class="hint">10 photos maximum par envoi, 2 Mo chacune. Elles s'affichent en bas de
                             l'article.</span>
                     </div>
@@ -671,13 +677,22 @@
 
                 <div class="card">
                     <h2>Document joint</h2>
-                    <div class="f"><label for="doc">Fichier à télécharger <span
-                                class="hint">(facultatif)</span></label>
+                    <div class="f"><label for="doc">Fichier à télécharger <span class="hint">(facultatif)</span></label>
                         <input type="file" id="doc" name="document" accept=".pdf,.doc,.docx,.xls,.xlsx" disabled>
                         <span class="hint">Pas encore pris en charge.</span>
                         <span class="hint">PDF, Word ou Excel, 10 Mo maximum. Idéal pour un rapport ou un
                             communiqué.</span>
                         <span class="err" id="docerr"></span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Vidéo</h2>
+                    <div class="f">
+                        <label for="video_url">Lien YouTube <span class="hint">(facultatif)</span></label>
+                        <input type="url" id="video_url" name="video_url"
+                            value="{{ old('video_url', $article->video_url) }}"
+                            placeholder="https://www.youtube.com/watch?v=…">
+                        @error('video_url') <small>{{ $message }}</small> @enderror
                     </div>
                 </div>
 
@@ -693,8 +708,8 @@
                     </div>
                     <div class="f"><label for="tg">Mots-clés <span class="hint">Entrée ou virgule
                                 pour ajouter</span></label>
-                        <div class="chips" id="chips"><input id="tg" type="text"
-                                placeholder="Ajouter un mot-clé" autocomplete="off"></div>
+                        <div class="chips" id="chips"><input id="tg" type="text" placeholder="Ajouter un mot-clé"
+                                autocomplete="off"></div>
                     </div>
                     <div class="f"><label for="au">Auteur</label>
                         <input id="au" type="text" value="{{ $article->user->name ?? Auth::user()->name }}" readonly>
@@ -792,7 +807,7 @@
                 published: 'Publier',
                 scheduled: 'Planifier',
                 archived: 'Enregistrer'
-            } [status()];
+            }[status()];
             if (status() === 'published' && @json($article->status === 'published')) $('#pub').textContent = 'Mettre à jour';
         }
         document.querySelectorAll('[name=status]').forEach(r => r.onchange = statusUi);
@@ -849,7 +864,7 @@
             const f = e.dataTransfer.files[0];
             if (f) {
                 $('#img').files = e.dataTransfer
-                .files; /* le fichier déposé doit être dans l'input pour partir avec le formulaire */
+                    .files; /* le fichier déposé doit être dans l'input pour partir avec le formulaire */
                 setImg(f)
             }
         });
@@ -967,9 +982,9 @@
                 '&': '&amp;',
                 '<': '&lt;',
                 '>': '&gt;'
-            } [c]));
+            }[c]));
             w.document.write(
-                `<meta charset=utf-8><title>Aperçu</title><body style="font:18px/1.7 Georgia,serif;max-width:700px;margin:40px auto;padding:0 18px">${imgData?`<img src="${imgData}" style="width:100%;border-radius:8px" alt="">`:''}<h1>${esc($('#title').value||'Sans titre')}</h1>${ed.innerHTML}`
+                `<meta charset=utf-8><title>Aperçu</title><body style="font:18px/1.7 Georgia,serif;max-width:700px;margin:40px auto;padding:0 18px">${imgData ? `<img src="${imgData}" style="width:100%;border-radius:8px" alt="">` : ''}<h1>${esc($('#title').value || 'Sans titre')}</h1>${ed.innerHTML}`
             );
             w.document.close()
         };

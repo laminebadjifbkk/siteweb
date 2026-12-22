@@ -103,6 +103,7 @@ class ArticleController extends Controller
             'supprimer.*'      => ['integer'],
             'meta_title'       => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:170'],
+            'video_url' => ['nullable', 'url', 'max:255', 'regex:~^https://(www\.|m\.)?(youtube\.com|youtu\.be)/~'],
         ]);
 
         // Un article déjà publié garde sa date d'origine.
@@ -151,6 +152,7 @@ class ArticleController extends Controller
             'image_alt'        => $data['image_alt'] ?? null,
             'meta_title'       => $data['meta_title'] ?? null,
             'meta_description' => $data['meta_description'] ?? null,
+            'video_url'        => $data['video_url'] ?? null,
         ])->save();
 
         if ($ancienneImage && $ancienneImage !== $image) {
