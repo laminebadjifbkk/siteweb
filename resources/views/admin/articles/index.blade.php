@@ -286,17 +286,18 @@
         <div class="pg" id="pg"></div>
     </div>
 
+    <form id="del-form" method="POST" action="{{ route('admin.articles.destroy-many') }}" hidden>
+        @csrf
+        @method('DELETE')
+    </form>
+
     <dialog id="dlg">
-        {{-- <h2 style="font-size:17px">Supprimer définitivement ?</h2>
+        <h2 style="font-size:17px">Supprimer ?</h2>
         <p id="dmsg"></p>
         <div>
-            <button class="btn gh" id="no" type="button">Annuler</button><button class="btn dg" id="yes"
-                type="button">Supprimer</button>
-        </div> --}}
-        <form id="del-form" method="POST" action="{{ route('admin.articles.destroy-many') }}" hidden>
-            @csrf
-            @method('DELETE')
-        </form>
+            <button class="btn gh" id="no" type="button">Annuler</button>
+            <button class="btn dg" id="yes" type="button">Supprimer</button>
+        </div>
     </dialog>
 @endsection
 
@@ -473,8 +474,8 @@
         function ask(ids) {
             pending = ids;
             $('#dmsg').textContent = ids.length > 1 ?
-                'Les ' + ids.length + ' articles sélectionnés seront supprimés. Cette action est irréversible.' :
-                'Cet article sera supprimé. Cette action est irréversible.';
+                'Les ' + ids.length + ' articles sélectionnés seront placés dans la corbeille.' :
+                'Cet article sera placé dans la corbeille.';
             $('#dlg').showModal()
         }
         $('#no').onclick = () => $('#dlg').close();
