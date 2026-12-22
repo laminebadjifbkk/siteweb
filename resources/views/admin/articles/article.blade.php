@@ -1330,7 +1330,19 @@
 
                     </div>
 
-                    @if ($article->featured_image)
+                    {{-- VIDEO --}}
+                    @if ($article->youtubeId())
+                        <section class="video-section">
+                            <h2>Vidéo</h2>
+
+                            <iframe class="video" src="https://www.youtube-nocookie.com/embed/{{ $article->youtubeId() }}"
+                                title="Vidéo : {{ $article->title }}" allow="encrypted-media; picture-in-picture"
+                                allowfullscreen loading="lazy">
+                            </iframe>
+                        </section>
+
+                        {{-- IMAGE --}}
+                    @elseif ($article->featured_image)
                         <img class="article-cover" src="{{ asset('storage/' . $article->featured_image) }}"
                             alt="{{ $article->image_alt ?: $article->title }}" fetchpriority="high">
                     @endif
@@ -1360,18 +1372,6 @@
                             <span>{{ $article->comments->count() }}</span>
                         </span>
                     </div>
-
-                    {{-- VIDEO --}}
-                    @if ($article->youtubeId())
-                        <section class="video-section">
-                            <h2>Vidéo</h2>
-
-                            <iframe class="video" src="https://www.youtube-nocookie.com/embed/{{ $article->youtubeId() }}"
-                                title="Vidéo : {{ $article->title }}" allow="encrypted-media; picture-in-picture"
-                                allowfullscreen loading="lazy">
-                            </iframe>
-                        </section>
-                    @endif
 
                     {{-- GALERIE PHOTOS --}}
                     @if ($article->images->isNotEmpty())
