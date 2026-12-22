@@ -95,9 +95,9 @@
 
         <nav class="container raccourcis" aria-label="Accès rapides">
             <a href="#actualites">Actualités</a>
-            <a href="{{ url('formations') }}">Formations</a>
+            {{-- <a href="{{ url('formations') }}">Formations</a>
             <a href="{{ url('inscription') }}">Pré-inscription</a>
-            <a href="{{ url('certification') }}#verifier">Vérifier un titre</a>
+            <a href="{{ url('certification') }}#verifier">Vérifier un titre</a> --}}
             <a href="{{ route('poles-regionaux') }}">Pôles régionaux</a>
         </nav>
 
