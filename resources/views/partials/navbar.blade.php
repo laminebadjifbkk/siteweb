@@ -38,8 +38,7 @@
             <ul>
                 <li><a href="{{ route('home') }}" @if ($active === 'accueil') aria-current="page" @endif>Accueil</a>
                 </li>
-                <li class="has-sub"><a href="#" @if ($active === 'apropos') aria-current="page"
-                @endif>L'ONFP</a>
+                <li class="has-sub"><a href="#" @if ($active === 'apropos') aria-current="page" @endif>L'ONFP</a>
                     <ul class="submenu">
                         <li><a href="{{ url('/a-propos') }}">Présentation & gouvernance</a></li>
                         <li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li>
@@ -64,7 +63,7 @@
                         <li>
                             <a href="{{ url('entreprises') }}">Entreprises & employeurs</a>
                         </li>
-                       {{--  <li>
+                        {{-- <li>
                             <a href="{{ url('inscription') }}">Pré-inscription en ligne</a>
                         </li> --}}
                     </ul>
@@ -137,11 +136,28 @@
     </div>
 </div>
 
-<div class="search-overlay" id="search-overlay" role="dialog" aria-label="Recherche">
+{{-- <div class="search-overlay" id="search-overlay" role="dialog" aria-label="Recherche">
     <button class="close" type="button" aria-label="Fermer la recherche">×</button>
     <form action="recherche.html" method="get" role="search">
         <label class="sr-only" for="q-global">Rechercher sur le site</label>
         <input id="q-global" type="search" name="q" placeholder="Rechercher une formation, un document, une actualité…">
+        <button class="btn btn-solid" type="submit">Rechercher</button>
+    </form>
+</div> --}}
+
+<div class="search-overlay" id="search-overlay" role="dialog" aria-label="Recherche">
+    <button class="close" type="button" aria-label="Fermer la recherche">×</button>
+
+    <form action="{{ url()->current() }}" method="get" role="search">
+        <label class="sr-only" for="q-global">Rechercher sur le site</label>
+
+        <input id="q-global" type="search" name="q" value="{{ request('q') }}"
+            placeholder="Rechercher une formation, un document, une actualité…">
+
+        @if (request('domaine'))
+            <input type="hidden" name="domaine" value="{{ request('domaine') }}">
+        @endif
+
         <button class="btn btn-solid" type="submit">Rechercher</button>
     </form>
 </div>
