@@ -38,7 +38,7 @@
             <ul>
                 <li><a href="{{ route('home') }}" @if ($active === 'accueil') aria-current="page" @endif>Accueil</a>
                 </li>
-                <li class="has-sub"><a href="{{ url('/a-propos') }}" @if ($active === 'apropos') aria-current="page"
+                <li class="has-sub"><a href="#" @if ($active === 'apropos') aria-current="page"
                 @endif>L'ONFP</a>
                     <ul class="submenu">
                         <li><a href="{{ url('/a-propos') }}">Présentation & gouvernance</a></li>
