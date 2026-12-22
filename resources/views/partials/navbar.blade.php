@@ -49,7 +49,7 @@
                     </ul>
                 </li>
                 <li class="has-sub">
-                    <a href="https://sigof.onfp.sn/login" @if ($active === 'formations') aria-current="page" @endif>
+                    <a href="#" @if ($active === 'formations') aria-current="page" @endif>
                         Formations
                     </a>
                     <ul class="submenu">
@@ -64,9 +64,9 @@
                         <li>
                             <a href="{{ url('entreprises') }}">Entreprises & employeurs</a>
                         </li>
-                        <li>
+                       {{--  <li>
                             <a href="{{ url('inscription') }}">Pré-inscription en ligne</a>
-                        </li>
+                        </li> --}}
                     </ul>
                 </li>
                 <li><a href="{{ url('operateurs') }}" @if ($active === 'operateurs') aria-current="page"
