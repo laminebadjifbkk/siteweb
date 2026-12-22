@@ -52,7 +52,6 @@
                     <a href="https://sigof.onfp.sn/login" @if ($active === 'formations') aria-current="page" @endif>
                         Formations
                     </a>
-
                     <ul class="submenu">
                         <li>
                             <a href="https://sigof.onfp.sn/login">
