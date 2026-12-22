@@ -43,7 +43,7 @@ class RechercheController extends Controller
                 'url' => route('poles-regionaux'),
                 'keywords' => 'Saint-Louis Matam Tambacounda Ziguinchor Kaolack Thiès',
             ],
-            [
+            /* [
                 'title' => 'Catalogue des formations',
                 'description' => 'Rubrique consacrée aux formations professionnelles.',
                 'url' => route('formations'),
@@ -54,7 +54,7 @@ class RechercheController extends Controller
                 'description' => 'Rubrique documentaire de l’ONFP.',
                 'url' => route('documentation'),
                 'keywords' => 'documentation publications textes rapports études guides',
-            ],
+            ], */
             [
                 'title' => 'Certification et VAE',
                 'description' => 'Certification et validation des acquis de l’expérience.',
@@ -91,7 +91,9 @@ class RechercheController extends Controller
 
         $articlesQuery = Article::query()
             ->published()
-            ->where('visibility', 'public');
+            ->where('visibility', 'public')
+            ->whereNotNull("slug->{$locale}")
+            ->where("slug->{$locale}", '<>', '');
 
         if ($q !== '') {
             $terme = '%' . mb_strtolower($q) . '%';
