@@ -45,7 +45,7 @@
                         <p class="lead">L'Office national de Formation professionnelle qualifie les travailleurs et
                             les demandeurs d'emploi sur l'ensemble du territoire national, pour une insertion
                             professionnelle durable.</p> --}}
-                        {{-- <div class="hero-ctas"><a href="{{ url('formations') }}" class="btn btn-solid">Découvrir nos
+                        {{-- <div class="hero-ctas"><a href="<a href="https://sigof.onfp.sn/login">Formations</a>" class="btn btn-solid">Découvrir nos
                                 formations</a><a href="{{ url('missions') }}" class="btn btn-outline">Nos missions</a></div> --}}
                     {{-- </div>
                     @if (now()->lte('2026-11-30 23:59:59'))
@@ -69,7 +69,7 @@
                         <div class="hero-ctas"> --}}
                             {{-- <a href="{{ url('inscription') }}" class="btn btn-solid">Je me
                                 pré-inscris</a>
-                                <a href="{{ url('formations') }}" class="btn btn-outline">Voir le catalogue</a> --}}
+                                <a href="<a href="https://sigof.onfp.sn/login">Formations</a>" class="btn btn-outline">Voir le catalogue</a> --}}
                        {{--  </div>
                     </div>
                     <div class="slide-dots" role="tablist" aria-label="Choisir une annonce"></div>
@@ -193,9 +193,9 @@
                         <p>Filières qualifiantes, certifiantes, apprentissage et formation continue, près de chez vous.
                         </p>
                     </div>
-                    <a href="{{ url('formations') }}" class="link-more">Tout le catalogue →</a>
+                    <a href="<a href="https://sigof.onfp.sn/login">Formations</a>" class="link-more">Tout le catalogue →</a>
                 </div>
-                <form class="filters" action="{{ url('formations') }}" method="get" style="background:var(--card)">
+                <form class="filters" action="<a href="https://sigof.onfp.sn/login">Formations</a>" method="get" style="background:var(--card)">
                     <div class="field"><label for="h-q">Mot-clé</label><input id="h-q" name="q"
                             type="search" placeholder="ex. électricité, couture…"></div>
                     <div class="field"><label for="h-dom">Domaine</label><select id="h-dom" name="domaine">

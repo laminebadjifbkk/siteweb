@@ -65,9 +65,9 @@
                             <li><a href="{{ url('documentation') }}">Documentation</a></li>
                         </ul>
                     </li>
-                    <li class="has-sub"><a href="{{ url('formations') }}" aria-current="page">Formations</a>
+                    <li class="has-sub"><a href="<a href="https://sigof.onfp.sn/login">Formations</a>" aria-current="page">Formations</a>
                         <ul class="submenu">
-                            <li><a href="{{ url('formations') }}">Catalogue des formations</a></li>
+                            <li><a href="<a href="https://sigof.onfp.sn/login">Formations</a>">Catalogue des formations</a></li>
                             <li><a href="{{ url('certification') }}">Certification & VAE</a></li>
                             <li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li>
                             <li><a href="{{ url('inscription') }}">Pré-inscription en ligne</a></li>
@@ -119,7 +119,7 @@
                         <li><a href="{{ url('documentation') }}">Documentation</a></li>
                     </ul>
                 </li>
-                <li><a href="{{ url('formations') }}">Formations</a>
+                <li><a href="<a href="https://sigof.onfp.sn/login">Formations</a>">Formations</a>
                     <ul>
                         <li><a href="{{ url('certification') }}">Certification & VAE</a></li>
                         <li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li>
@@ -154,7 +154,7 @@
                 <nav class="breadcrumb" aria-label="Fil d'Ariane">
                     <ol>
                         <li><a href="{{ url('/') }}">Accueil</a></li>
-                        <li><a href="{{ url('formations') }}">Formations</a></li>
+                        <li><a href="<a href="https://sigof.onfp.sn/login">Formations</a>">Formations</a></li>
                         <li aria-current="page">Pré-inscription</li>
                     </ol>
                 </nav>
@@ -408,7 +408,7 @@
             </div>
             <div class="fcol">
                 <h4>Services</h4>
-                <a href="{{ url('formations') }}">Catalogue des formations</a>
+                <a href="<a href="https://sigof.onfp.sn/login">Formations</a>">Catalogue des formations</a>
                 <a href="{{ url('inscription') }}">Pré-inscription</a>
                 <a href="{{ url('certification') }}">Certification & VAE</a>
                 <a href="operateurs.html">Opérateurs de formation</a>
