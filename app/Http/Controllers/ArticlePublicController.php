@@ -32,7 +32,16 @@ class ArticlePublicController extends Controller
         $body = ArticleController::nettoyer($article->body);
         $minutes = max(1, (int) round(count(preg_split('/\s+/u', trim(strip_tags($body)))) / 220));
 
-        return view('admin.articles.article', compact('article', 'body', 'lies', 'minutes'));
+        $relatedArticles = Article::published()
+        ->where('visibility', 'public')
+        ->where('id', '<>', $article->id)
+        ->whereNotNull('featured_image')
+        ->where('featured_image', '<>', '')
+        ->latest('published_at')
+        ->limit(5)
+        ->get();
+
+        return view('admin.articles.article', compact('article', 'body', 'lies', 'minutes', 'relatedArticles'));
     }
 
     public function commenter(Request $request, string $slug): RedirectResponse
