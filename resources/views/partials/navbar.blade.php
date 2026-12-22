@@ -5,28 +5,201 @@
 
 {{-- <a class="skip-link" href="#contenu">Aller au contenu</a> --}}
 
-<div class="badge-bar">
-    <div class="container">
-        <div class="flagdots"><i style="background:#00853F"></i><i style="background:#FDB913"></i><i
-                style="background:#E4032E"></i>
-            <span style="margin-left:6px">République du Sénégal<span class="ministry">-Ministère de l'Emploi et de
-                    la Formation professionnelle et technique</span></span>
+@php
+    $today = now()->locale('fr');
+@endphp
+
+<div class="topbar">
+    <div class="container topbar__inner">
+
+        {{-- Identité institutionnelle --}}
+        <div class="topbar__brand">
+            <img class="topbar__flag" src="{{ asset('assets/img/drapeau-senegal.jpg') }}" alt="Drapeau du Sénégal"
+                width="30" height="20">
+            <p class="topbar__title">
+                <strong>République du Sénégal</strong>
+                <span class="topbar__ministry">Ministère de l'Emploi et de la Formation professionnelle et
+                    technique</span>
+            </p>
         </div>
-        <div class="links">
-            <a class="hide-sm" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
-            <a class="hide-sm" href="tel:+221338279251">+221 33 827 92 51</a>
-            <a href="https://sigof.onfp.sn" rel="noopener">Espace SIGOF</a>
-            @guest
-                <a href="{{ route('login') }}">Connexion</a>
-            @endguest
-            @auth
-                <a href="{{ route('dashboard') }}">Mon espace</a>
-            @endauth
-            <span class="lang"><a href="#" aria-current="true" lang="fr">FR</a> <a href="#" lang="en"
-                    title="Version anglaise-à développer">EN</a></span>
+
+        <div class="topbar__aside">
+            <time class="topbar__date" datetime="{{ $today->toDateString() }}">
+                {{ \Illuminate\Support\Str::ucfirst($today->isoFormat('dddd Do MMMM YYYY')) }}
+            </time>
+
+            <nav class="topbar__nav" aria-label="Liens rapides">
+                <a class="topbar__contact" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
+                <a class="topbar__contact" href="tel:+221338279251">+221 33 827 92 51</a>
+                <a href="https://sigof.onfp.sn">Espace SIGOF</a>
+
+                @auth
+                    <a class="topbar__cta" href="{{ route('dashboard') }}">Mon espace</a>
+                @else
+                    <a class="topbar__cta" href="{{ route('login') }}">Connexion</a>
+                @endauth
+
+                <span class="topbar__lang">
+                    <span class="is-active" lang="fr" aria-current="true">FR</span>
+                    <span class="is-disabled" lang="en" title="Version anglaise bientôt disponible">EN</span>
+                </span>
+            </nav>
         </div>
     </div>
 </div>
+
+<style>
+    .topbar {
+        --tb-bg: #0b3d24;
+        --tb-text: #fff;
+        --tb-muted: #c5d8cd;
+        --tb-accent: #FDB913;
+
+        background: var(--tb-bg);
+        color: var(--tb-text);
+        font-size: .8125rem;
+        line-height: 1.3;
+    }
+
+    .topbar__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem 1.5rem;
+        padding-top: .5rem;
+        padding-bottom: .5rem;
+    }
+
+    .topbar__brand,
+    .topbar__nav,
+    .topbar__lang {
+        display: flex;
+        align-items: center;
+    }
+
+    .topbar__brand {
+        gap: .75rem;
+        min-width: 0;
+    }
+
+    .topbar__flag {
+        display: flex;
+        flex-shrink: 0;
+        width: 30px;
+        height: 20px;
+        overflow: hidden;
+        border-radius: 3px;
+    }
+
+    .topbar__flag i {
+        flex: 1;
+    }
+
+    .topbar__flag i:nth-child(1) {
+        background: #00853F;
+    }
+
+    .topbar__flag i:nth-child(2) {
+        background: #FDB913;
+    }
+
+    .topbar__flag i:nth-child(3) {
+        background: #E4032E;
+    }
+
+    .topbar__title {
+        margin: 0;
+    }
+
+    .topbar__title strong {
+        display: block;
+    }
+
+    .topbar__ministry {
+        display: block;
+        color: var(--tb-muted);
+        font-size: .75rem;
+    }
+
+    .topbar__aside {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: .25rem;
+        margin-left: auto;
+    }
+
+    .topbar__date {
+        color: var(--tb-muted);
+        font-size: .75rem;
+    }
+
+    .topbar__nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: .375rem 1rem;
+    }
+
+    .topbar__nav a {
+        color: var(--tb-text);
+        text-decoration: none;
+    }
+
+    .topbar__nav a:hover {
+        color: var(--tb-accent);
+        text-decoration: underline;
+    }
+
+    .topbar__nav a:focus-visible {
+        outline: 2px solid var(--tb-accent);
+        outline-offset: 2px;
+    }
+
+    .topbar__nav a.topbar__cta {
+        padding: .2rem .75rem;
+        border-radius: 999px;
+        background: var(--tb-accent);
+        color: #1a1a1a;
+        font-weight: 600;
+    }
+
+    .topbar__nav a.topbar__cta:hover {
+        filter: brightness(1.08);
+        text-decoration: none;
+    }
+
+    .topbar__lang {
+        gap: .5rem;
+    }
+
+    .topbar__lang .is-active {
+        font-weight: 700;
+        border-bottom: 2px solid var(--tb-accent);
+    }
+
+    .topbar__lang .is-disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
+    @media (max-width: 767.98px) {
+
+        .topbar__date,
+        .topbar__contact,
+        .topbar__ministry {
+            display: none;
+        }
+    }
+
+    .topbar__flag {
+        flex-shrink: 0;
+        width: 30px;
+        height: 20px;
+        object-fit: cover;
+        border-radius: 3px;
+    }
+</style>
 
 <header class="site">
     <div class="container nav-wrap">
