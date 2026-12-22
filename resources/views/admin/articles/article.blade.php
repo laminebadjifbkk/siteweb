@@ -1333,7 +1333,7 @@
                     {{-- VIDEO --}}
                     @if ($article->youtubeId())
                         <section class="video-section">
-                            <h2>Vidéo</h2>
+                            {{-- <h2>Vidéo</h2> --}}
 
                             <iframe class="video" src="https://www.youtube-nocookie.com/embed/{{ $article->youtubeId() }}"
                                 title="Vidéo : {{ $article->title }}" allow="encrypted-media; picture-in-picture"
