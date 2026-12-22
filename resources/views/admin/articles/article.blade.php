@@ -462,28 +462,34 @@
         }
 
 
+
         /* =========================================
    BANDEAU HERO DES ARTICLES
 ========================================= */
 
         .art-hero {
             position: relative;
-            padding: 48px 20px 42px;
+            width: min(1240px, calc(100% - 40px));
+            margin: 28px auto 0;
+            padding: 38px 42px;
             background: linear-gradient(120deg, #172D3C 0%, #25485A 100%);
             color: #fff;
             overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(25, 40, 55, .10);
         }
 
         .art-hero::after {
             content: "";
             position: absolute;
-            width: 320px;
-            height: 320px;
+            width: 280px;
+            height: 280px;
             right: 5%;
-            top: -190px;
+            top: -180px;
             border: 1px solid rgba(255, 255, 255, .10);
             border-radius: 50%;
-            box-shadow: 0 0 0 35px rgba(255, 255, 255, .025),
+            box-shadow:
+                0 0 0 35px rgba(255, 255, 255, .025),
                 0 0 0 70px rgba(255, 255, 255, .02);
             pointer-events: none;
         }
@@ -491,12 +497,14 @@
         .art-hero .container {
             position: relative;
             z-index: 1;
-            max-width: 1240px;
+            width: 100%;
+            max-width: 100%;
             margin: 0 auto;
+            padding: 0;
         }
 
         .art-hero .breadcrumb {
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .art-hero .breadcrumb ol {
@@ -527,12 +535,12 @@
         }
 
         .art-hero h1 {
-            max-width: 900px;
-            margin: 0 0 24px;
+            max-width: 950px;
+            margin: 0 0 20px;
             color: #fff;
             font-family: 'Fraunces', Georgia, serif;
-            font-size: clamp(30px, 4vw, 46px);
-            line-height: 1.2;
+            font-size: clamp(28px, 3.5vw, 42px);
+            line-height: 1.25;
         }
 
         .art-meta {
@@ -562,9 +570,12 @@
             letter-spacing: .5px;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 760px) {
             .art-hero {
-                padding: 32px 16px;
+                width: calc(100% - 28px);
+                margin-top: 18px;
+                padding: 28px 22px;
+                border-radius: 12px;
             }
 
             .art-hero h1 {
@@ -576,6 +587,18 @@
                 font-size: 12px;
             }
         }
+
+        @media (max-width: 480px) {
+            .art-hero {
+                width: calc(100% - 20px);
+                padding: 24px 17px;
+            }
+
+            .art-hero h1 {
+                font-size: 25px;
+            }
+        }
+
 
         /* =========================================
    PARTAGE ARTICLE
@@ -672,6 +695,512 @@
 
             .share-btn {
                 padding: 10px 8px;
+            }
+        }
+
+
+        /* =========================================
+   AUTEUR ET STATISTIQUES DE L'ARTICLE
+========================================= */
+
+        .article-author-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 23px 32px;
+            border-top: 1px solid var(--article-border);
+            background: #fff;
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--article-muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .article-author-avatar {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #FFF3E4;
+            color: var(--article-orange);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .article-statistics {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: var(--article-muted);
+            font-size: 14px;
+        }
+
+        .article-statistics span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .article-statistics i {
+            color: #89939E;
+            font-size: 16px;
+        }
+
+        /* =========================================
+   COMMENTAIRES
+========================================= */
+
+        .article-comments {
+            margin-top: 30px;
+            background: #fff;
+            border: 1px solid var(--article-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comments-heading {
+            margin: 0;
+            padding: 20px 25px;
+            border-left: 5px solid #F28500;
+            border-bottom: 1px solid var(--article-border);
+            color: var(--article-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .comments-list {
+            padding: 25px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--article-border);
+        }
+
+        .comment-item:first-child {
+            padding-top: 0;
+        }
+
+        .comment-avatar {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #EEF2F6;
+            color: #435363;
+            font-weight: 800;
+        }
+
+        .comment-content {
+            min-width: 0;
+        }
+
+        .comment-name {
+            margin: 0 0 4px;
+            color: var(--article-dark);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .comment-date {
+            color: var(--article-muted);
+            font-size: 11px;
+        }
+
+        .comment-text {
+            margin: 10px 0 0;
+            color: #4D5864;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .comments-empty {
+            padding: 30px 20px;
+            color: var(--article-muted);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* =========================================
+   FORMULAIRE DE COMMENTAIRE
+========================================= */
+
+        .comment-form-section {
+            margin-top: 22px;
+            background: #fff;
+            border: 1px solid var(--article-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comment-form {
+            padding: 28px;
+        }
+
+        .comment-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 15px;
+        }
+
+        .comment-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .comment-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .comment-field label {
+            color: #77818D;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .comment-field input,
+        .comment-field textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #DDE2E7;
+            border-radius: 5px;
+            background: #fff;
+            color: var(--article-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .comment-field input {
+            min-height: 49px;
+        }
+
+        .comment-field textarea {
+            min-height: 155px;
+            resize: vertical;
+        }
+
+        .comment-field input:focus,
+        .comment-field textarea:focus {
+            border-color: var(--article-orange);
+            box-shadow: 0 0 0 3px rgba(242, 133, 0, .10);
+        }
+
+        .comment-submit {
+            margin-top: 22px;
+            padding: 13px 23px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--article-orange);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .comment-submit:hover {
+            background: #D87500;
+            transform: translateY(-2px);
+        }
+
+        .comment-notice {
+            margin: 20px 28px 0;
+            padding: 13px 16px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .comment-success {
+            background: #EAF7EF;
+            color: #207747;
+        }
+
+        .comment-error {
+            background: #FFF0EF;
+            color: #B42318;
+        }
+
+        .comment-moderation {
+            margin: 15px 0 0;
+            color: var(--article-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* Champ anti-robot invisible */
+        .comment-honeypot {
+            position: absolute !important;
+            left: -10000px !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+        }
+
+        @media (max-width: 600px) {
+            .article-author-bar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .article-statistics {
+                gap: 18px;
+            }
+
+            .comments-heading {
+                padding: 17px 18px;
+                font-size: 18px;
+            }
+
+            .comments-list,
+            .comment-form {
+                padding: 20px;
+            }
+
+            .comment-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comment-field.full {
+                grid-column: auto;
+            }
+        }
+
+
+        /* =========================================
+   ESPACE COMMENTAIRES
+========================================= */
+
+        .article-comments {
+            margin-top: 42px;
+        }
+
+        .comments-heading {
+            margin: 0 0 22px;
+            padding: 17px 20px;
+            background: #F7F8FA;
+            border-left: 4px solid #F28500;
+            border-radius: 5px;
+            color: #202B38;
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .comment-card {
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #E9EDF1;
+            border-radius: 10px;
+        }
+
+        .comment-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #FFF3E4;
+            color: #C66D00;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .comment-author strong {
+            display: block;
+            color: #202B38;
+            font-size: 14px;
+        }
+
+        .comment-author time {
+            display: block;
+            margin-top: 3px;
+            color: #929BA5;
+            font-size: 11px;
+        }
+
+        .comment-content {
+            margin: 0;
+            color: #515D69;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .comments-empty {
+            margin-bottom: 30px;
+            padding: 25px;
+            text-align: center;
+            background: #F7F8FA;
+            border: 1px dashed #DCE2E8;
+            border-radius: 10px;
+            color: #77818D;
+            font-size: 13px;
+        }
+
+        .comment-form-box {
+            padding: 25px;
+            background: #fff;
+            border: 1px solid #E9EDF1;
+            border-radius: 12px;
+        }
+
+        .comment-form-box h3 {
+            margin: 0 0 8px;
+            color: #202B38;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .comment-form-intro {
+            margin: 0 0 22px;
+            color: #77818D;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .comment-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .comment-field {
+            margin-bottom: 18px;
+        }
+
+        .comment-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #46515D;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .comment-field input,
+        .comment-field textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #DDE2E7;
+            border-radius: 7px;
+            background: #fff;
+            color: #202B38;
+            font: inherit;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .comment-field input:focus,
+        .comment-field textarea:focus {
+            outline: none;
+            border-color: #F28500;
+            box-shadow: 0 0 0 3px rgba(242, 133, 0, .10);
+        }
+
+        .comment-field textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .comment-field .field-error {
+            display: block;
+            margin-top: 6px;
+            color: #C0392B;
+            font-size: 12px;
+        }
+
+        .comment-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 46px;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 7px;
+            background: #F28500;
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .comment-submit:hover {
+            background: #D87500;
+            transform: translateY(-2px);
+        }
+
+        .comment-notice {
+            margin-bottom: 20px;
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .comment-notice.success {
+            background: #EAF7EF;
+            color: #217346;
+            border: 1px solid #C9EBD5;
+        }
+
+        .comment-notice.error {
+            background: #FCEDEC;
+            color: #B42318;
+            border: 1px solid #F5CECA;
+        }
+
+        @media (max-width: 600px) {
+            .comment-form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .comment-form-box {
+                padding: 19px;
+            }
+
+            .article-statistics {
+                gap: 14px;
+                padding: 13px;
             }
         }
     </style>
@@ -781,6 +1310,37 @@
                         {!! $body !!}
                     </div>
 
+
+                    {{-- AUTEUR ET STATISTIQUES --}}
+                    <div class="article-author-bar">
+
+                        <div class="article-author">
+                            {{-- <div class="article-author-avatar">
+                                <i class="fas fa-user" aria-hidden="true"></i>
+                            </div> --}}
+
+                            <span>
+                                {{ 'ONFP' }}
+                            </span>
+                        </div>
+
+                        <div class="article-statistics">
+
+                            <span title="Nombre de vues">
+                                <i class="far fa-eye" aria-hidden="true"></i>
+                                {{ number_format($article->views, 0, ',', ' ') }}
+                            </span>
+
+                            <span title="Commentaires publiés">
+                                <i class="far fa-comment" aria-hidden="true"></i>
+                                {{ $article->comments->count() }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
                     {{-- VIDEO --}}
                     @if ($article->youtubeId())
                         <section class="video-section">
@@ -809,6 +1369,159 @@
                             </div>
                         </section>
                     @endif
+
+
+                    {{-- =========================================
+                    COMMENTAIRES
+                    ========================================= --}}
+
+                    <section class="article-comments" id="commentaires">
+
+                        <h2 class="comments-heading">
+                            {{ $article->comments->count() }}
+                            commentaire(s)
+                        </h2>
+
+                        {{-- Messages de retour --}}
+                        @if (session('success'))
+                            <div class="comment-notice success" role="status">
+                                <i class="fas fa-check-circle"></i>
+                                {{ session('success') }}
+                            </div>
+                        @endif
+
+                        @if ($errors->any())
+                            <div class="comment-notice error" role="alert">
+                                <strong>Votre commentaire n'a pas pu être envoyé.</strong>
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        {{-- Liste des commentaires approuvés --}}
+                        @if ($article->comments->isNotEmpty())
+
+                            <div class="comments-list">
+
+                                @foreach ($article->comments as $comment)
+
+                                    <article class="comment-card">
+
+                                        <div class="comment-author">
+
+                                            <div class="comment-avatar">
+                                                {{ mb_strtoupper(mb_substr($comment->name, 0, 1)) }}
+                                            </div>
+
+                                            <div>
+                                                <strong>{{ $comment->name }}</strong>
+
+                                                <time datetime="{{ $comment->created_at->toIso8601String() }}">
+                                                    {{ $comment->created_at->locale('fr')->isoFormat('D MMMM YYYY') }}
+                                                </time>
+                                            </div>
+
+                                        </div>
+
+                                        <p class="comment-content">
+                                            {{ $comment->content }}
+                                        </p>
+
+                                    </article>
+
+                                @endforeach
+
+                            </div>
+
+                        @else
+
+                            <div class="comments-empty">
+                                <i class="far fa-comments"></i>
+                                <p>Aucun commentaire pour le moment.</p>
+                                <p>Soyez le premier à partager votre avis sur cette actualité.</p>
+                            </div>
+
+                        @endif
+
+                        {{-- Formulaire --}}
+                        @if ($article->comments_enabled)
+
+                            <div class="comment-form-box">
+
+                                <h3>Laissez un commentaire</h3>
+
+                                <p class="comment-form-intro">
+                                    Votre adresse e-mail ne sera pas publiée.
+                                    Votre commentaire sera soumis à validation avant sa publication.
+                                </p>
+
+                                <form
+                                    action="{{ route('articles.comment', $article->getTranslation('slug', app()->getLocale())) }}"
+                                    method="POST">
+
+                                    @csrf
+
+                                    {{-- Protection anti-spam : honeypot --}}
+                                    <div style="position:absolute;left:-10000px" aria-hidden="true">
+                                        <label for="website">Site web</label>
+                                        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+                                    </div>
+
+                                    <div class="comment-form-grid">
+
+                                        <div class="comment-field">
+                                            <label for="comment-name">Nom *</label>
+                                            <input type="text" id="comment-name" name="name" value="{{ old('name') }}"
+                                                maxlength="80" required autocomplete="name" placeholder="Votre nom">
+
+                                            @error('name')
+                                                <span class="field-error">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+
+                                        <div class="comment-field">
+                                            <label for="comment-email">Adresse e-mail *</label>
+                                            <input type="email" id="comment-email" name="email" value="{{ old('email') }}"
+                                                maxlength="150" required autocomplete="email" placeholder="votre@email.com">
+
+                                            @error('email')
+                                                <span class="field-error">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+
+                                    </div>
+
+                                    <div class="comment-field">
+                                        <label for="comment-content">Votre commentaire *</label>
+                                        <textarea id="comment-content" name="content" minlength="3" maxlength="2000"
+                                            required placeholder="Partagez votre avis...">{{ old('content') }}</textarea>
+
+                                        @error('content')
+                                            <span class="field-error">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+
+                                    <button type="submit" class="comment-submit">
+                                        <i class="far fa-paper-plane"></i>
+                                        Envoyer mon commentaire
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        @else
+
+                            <div class="comments-empty">
+                                Les commentaires sont actuellement fermés pour cette actualité.
+                            </div>
+
+                        @endif
+
+                    </section>
 
                     {{-- PARTAGE DE L'ARTICLE --}}
                     <section class="article-share" aria-label="Partager cet article">
