@@ -166,7 +166,7 @@
                 </ol>
             </div>
         </section>
-        <section class="section" data-filter-scope>
+        {{-- <section class="section" data-filter-scope>
             <div class="container">
                 <div class="section-head">
                     <div>
@@ -246,7 +246,7 @@
                 </div>
                 <div class="empty-state" style="margin-top:12px">Aucun opérateur trouvé.</div>
             </div>
-        </section>
+        </section> --}}
     </main>
 
     {{-- <footer class="site">
