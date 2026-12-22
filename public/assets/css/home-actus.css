@@ -88,3 +88,36 @@
     outline: 3px solid #F28C28;
     outline-offset: 2px
 }
+
+/* Indicateur vidéo sur les cartes d'actualités */
+.news-card .thumb {
+    position: relative;
+    overflow: hidden;
+}
+
+.news-card .video-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(220, 0, 0, 0.92);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 21px;
+    z-index: 2;
+    transition: transform .25s ease, background .25s ease;
+}
+
+.news-card:hover .video-indicator {
+    transform: translate(-50%, -50%) scale(1.12);
+    background: #b90000;
+}
+
+.news-card .video-indicator i {
+    margin-left: 4px;
+}
