@@ -32,7 +32,7 @@ class ArticlePublicController extends Controller
         $body = ArticleController::nettoyer($article->body);
         $minutes = max(1, (int) round(count(preg_split('/\s+/u', trim(strip_tags($body)))) / 220));
 
-        return view('site.article', compact('article', 'body', 'lies', 'minutes'));
+        return view('admin.articles.article', compact('article', 'body', 'lies', 'minutes'));
     }
 
     public function commenter(Request $request, string $slug): RedirectResponse
