@@ -140,7 +140,7 @@
                         <h3>Certification de vos salariés</h3>
                         <p>Faites reconnaître l'expérience de vos équipes par la VAE et les titres professionnels.</p>
                     </div>
-                    <div class="card accent-green"><span class="ico"><svg viewBox="0 0 24 24" width="22"
+                    {{-- <div class="card accent-green"><span class="ico"><svg viewBox="0 0 24 24" width="22"
                                 height="22" fill="none" stroke="currentColor" stroke-width="1.8"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="m11 17 2 2a1.5 1.5 0 0 0 2-2" />
@@ -159,11 +159,11 @@
                         <h3>Financement</h3>
                         <p>Informez-vous sur les dispositifs de financement de la formation professionnelle. <em
                                 class="todo">[Dispositifs et conditions]</em></p>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
         </section>
-        <section class="section alt">
+        {{-- <section class="section alt">
             <div class="container grid grid-2" style="align-items:start">
                 <div class="prose"><span class="eyebrow">Demande entreprise</span>
                     <h2 style="margin-top:0">Parlez-nous de votre projet</h2>
@@ -221,7 +221,7 @@
                         transmise. Un conseiller vous recontactera.</div>
                 </div>
             </div>
-        </section>
+        </section> --}}
     </main>
 
     {{-- <footer class="site">

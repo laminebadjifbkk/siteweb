@@ -185,7 +185,7 @@
             </div>
         </section>
 
-        <section class="section alt" data-filter-scope>
+        {{-- <section class="section alt" data-filter-scope>
             <div class="container">
                 <div class="section-head">
                     <div><span class="eyebrow">Se former</span>
@@ -296,9 +296,9 @@
                     </article>
                 </div>
             </div>
-        </section>
+        </section> --}}
 
-        <section class="section">
+        {{-- <section class="section">
             <div class="container">
                 <div class="section-head">
                     <div><span class="eyebrow">Services en ligne</span>
@@ -320,7 +320,7 @@
                                 agents.</p>
                         </div>
                     </a>
-                    {{-- <a class="platform" href="{{ url('inscription') }}"><span class="ico"><svg viewBox="0 0 24 24"
+                    <a class="platform" href="{{ url('inscription') }}"><span class="ico"><svg viewBox="0 0 24 24"
                                 width="22" height="22" fill="none" stroke="currentColor"
                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                                 aria-hidden="true">
@@ -333,8 +333,8 @@
                             <h3>Pré-inscription</h3>
                             <p>Déposez votre candidature à une session de formation en quelques minutes.</p>
                         </div>
-                    </a> --}}
-                    {{-- <a class="platform" href="{{ url('certification') }}#verifier"><span class="ico"><svg
+                    </a>
+                    <a class="platform" href="{{ url('certification') }}#verifier"><span class="ico"><svg
                                 viewBox="0 0 24 24" width="22" height="22" fill="none"
                                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                                 stroke-linejoin="round" aria-hidden="true">
@@ -345,10 +345,10 @@
                             <h3>Vérifier un titre</h3>
                             <p>Contrôlez l'authenticité d'une attestation ou d'un titre délivré par l'ONFP.</p>
                         </div>
-                    </a> --}}
+                    </a>
                 </div>
             </div>
-        </section>
+        </section> --}}
 
         <section class="section alt" id="actualites">
             <div class="container">
