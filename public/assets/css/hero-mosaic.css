@@ -266,3 +266,46 @@ div.container.stats {
         min-height: 220px;
     }
 }
+
+/* Lecteur vidéo dans le premier grand article */
+.une-item-video {
+    position: relative;
+    background: #000;
+}
+
+.une-item-video .une-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 1;
+}
+
+.une-item-video .une-texte {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 2;
+    display: block;
+}
+
+
+/* Marges latérales de la mosaïque À la une */
+section.une {
+    padding: 16px 24px 0 !important;
+    box-sizing: border-box;
+}
+
+section.une > .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 860px) {
+    section.une {
+        padding: 16px 12px 0 !important;
+    }
+}

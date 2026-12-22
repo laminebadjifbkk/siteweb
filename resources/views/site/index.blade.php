@@ -360,7 +360,7 @@
                     <a href="{{ url('/actualites') }}" class="link-more">Toutes les actualités →</a>
                 </div>
                 <div class="news-grid">
-                    {{-- @forelse ($une as $article)
+                    @forelse ($une as $article)
                         <a class="news-card {{ $loop->first ? 'feature' : '' }}" data-item
                             href="{{ Route::has('articles.show') ? route('articles.show', $article->slug) : url('actualites') }}">
                             <div class="thumb {{ ['t-orange', 't-green', 't-grey'][$loop->index % 3] }}"
@@ -378,60 +378,7 @@
                         </a>
                     @empty
                         <p>Aucun article publié pour le moment.</p>
-                    @endforelse --}}
-                    @forelse ($une as $article)
-                    <a class="news-card {{ $loop->first ? 'feature' : '' }}" data-item
-                        href="{{ Route::has('articles.show')
-                            ? route('articles.show', $article->getTranslation('slug', app()->getLocale()))
-                            : url('actualites') }}">
-
-                        @php
-                            $youtubeId = $article->youtubeId();
-                        @endphp
-
-                        <div class="thumb {{ ['t-orange', 't-green', 't-grey'][$loop->index % 3] }}"
-                            @if ($youtubeId)
-                                style="background-image:url('https://img.youtube.com/vi/{{ $youtubeId }}/hqdefault.jpg');background-size:cover;background-position:center"
-                                role="img"
-                                aria-label="Vidéo : {{ $article->title }}"
-                            @elseif ($article->featured_image)
-                                style="background-image:url('{{ asset('storage/' . $article->featured_image) }}');background-size:cover;background-position:center"
-                                role="img"
-                                aria-label="{{ $article->image_alt ?: $article->title }}"
-                            @endif>
-
-                            @if ($youtubeId)
-                                <span class="video-indicator" aria-label="Vidéo">
-                                    <i class="fas fa-play" aria-hidden="true"></i>
-                                </span>
-                            @endif
-
-                            <span class="tag">
-                                {{ $article->domaine->name ?? 'Actualité' }}
-                            </span>
-                        </div>
-
-                        <div class="news-body">
-
-                            <time class="date" datetime="{{ $article->published_at->toDateString() }}">
-                                {{ $article->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}
-                            </time>
-
-                            <h3>{{ $article->title }}</h3>
-
-                            <p>
-                                {{ \Illuminate\Support\Str::limit(
-                                    strip_tags($article->excerpt ?: $article->body),
-                                    150
-                                ) }}
-                            </p>
-
-                        </div>
-                    </a>
-
-                @empty
-                    <p>Aucun article publié pour le moment.</p>
-                @endforelse
+                    @endforelse
                 </div>
             </div>
         </section>

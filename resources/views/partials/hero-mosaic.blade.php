@@ -12,7 +12,7 @@
                 <div class="une-carrousel" role="region" aria-roledescription="carrousel" aria-label="Derniers articles">
                     <div class="une-piste">
                         @foreach ($une as $article)
-                            @include('partials.hero-article')
+                            @include('partials.hero-article', ['principal' => $loop->first])
                         @endforeach
                     </div>
                     @if ($une->count() > 1)
