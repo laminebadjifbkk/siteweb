@@ -195,7 +195,7 @@
                     </div>
                     <a href="<a href="https://sigof.onfp.sn/login">Formations</a>" class="link-more">Tout le catalogue →</a>
                 </div>
-                <form class="filters" action="<a href="https://sigof.onfp.sn/login">Formations</a>" method="get" style="background:var(--card)">
+                <form class="filters" action="https://sigof.onfp.sn/login" method="get" style="background:var(--card)">
                     <div class="field"><label for="h-q">Mot-clé</label><input id="h-q" name="q"
                             type="search" placeholder="ex. électricité, couture…"></div>
                     <div class="field"><label for="h-dom">Domaine</label><select id="h-dom" name="domaine">
