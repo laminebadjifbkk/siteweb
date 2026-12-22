@@ -109,7 +109,7 @@
                     <li><a href="{{ url('documentation') }}">Documentation</a></li>
                 </ul>
             </li>
-            <li><a href="https://sigof.onfp.sn/login">Formations</a>Formations</a>
+            <li><a href="https://sigof.onfp.sn/login">Formations</a>
                 <ul>
                     <li><a href="{{ url('certification') }}">Certification & VAE</a></li>
                     <li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li>
