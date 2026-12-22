@@ -46,6 +46,8 @@ Route::middleware(['auth', 'verified', 'can:articles.view'])
             Route::post('articles', [ArticleController::class, 'store'])->name('articles.store');
             Route::get('articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
             Route::put('articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
+            Route::delete('articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
+            Route::delete('articles', [ArticleController::class, 'destroyMany'])->name('articles.destroy-many');
         });
     });
 

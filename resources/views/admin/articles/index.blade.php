@@ -247,8 +247,7 @@
     <div class="card">
         <div class="tabs" id="tabs" role="tablist" aria-label="Filtrer par statut"></div>
         <div class="tools">
-            <input id="q" type="search" placeholder="Rechercher par titre ou auteur…"
-                aria-label="Rechercher un article">
+            <input id="q" type="search" placeholder="Rechercher par titre ou auteur…" aria-label="Rechercher un article">
             <select id="cat" aria-label="Rubrique">
                 <option value="">Toutes les rubriques</option>
             </select>
@@ -288,10 +287,16 @@
     </div>
 
     <dialog id="dlg">
-        <h2 style="font-size:17px">Supprimer définitivement ?</h2>
+        {{-- <h2 style="font-size:17px">Supprimer définitivement ?</h2>
         <p id="dmsg"></p>
-        <div><button class="btn gh" id="no" type="button">Annuler</button><button class="btn dg" id="yes"
-                type="button">Supprimer</button></div>
+        <div>
+            <button class="btn gh" id="no" type="button">Annuler</button><button class="btn dg" id="yes"
+                type="button">Supprimer</button>
+        </div> --}}
+        <form id="del-form" method="POST" action="{{ route('admin.articles.destroy-many') }}" hidden>
+            @csrf
+            @method('DELETE')
+        </form>
     </dialog>
 @endsection
 
@@ -303,12 +308,12 @@
         let articles = {{ \Illuminate\Support\Js::from($articles) }};
 
         const SL = {
-                pub: 'Publié',
-                rev: 'En relecture',
-                sch: 'Planifié',
-                dra: 'Brouillon',
-                arc: 'Archivé'
-            },
+            pub: 'Publié',
+            rev: 'En relecture',
+            sch: 'Planifié',
+            dra: 'Brouillon',
+            arc: 'Archivé'
+        },
             PER = 8;
         let st = 'all',
             page = 1,
@@ -322,7 +327,7 @@
             '>': '&gt;',
             '"': '&quot;',
             "'": '&#39;'
-        } [c]));
+        }[c]));
         const day = d => d ? new Date(d + 'T00:00').toLocaleDateString('fr-FR', {
             day: 'numeric',
             month: 'short',
@@ -344,7 +349,7 @@
                 old: (a, b) => (a.d || '9').localeCompare(b.d || '9'),
                 views: (a, b) => b.v - a.v,
                 title: (a, b) => a.t.localeCompare(b.t, 'fr')
-            } [so];
+            }[so];
             return r.sort(cmp)
         }
 
@@ -367,13 +372,13 @@
             /* onglets */
             const cnt = k => k === 'all' ? articles.length : articles.filter(o => o.s === k).length;
             $('#tabs').innerHTML = [
-                    ['all', 'Tous'],
-                    ['pub', 'Publiés'],
-                    ['rev', 'En relecture'],
-                    ['sch', 'Planifiés'],
-                    ['dra', 'Brouillons'],
-                    ['arc', 'Archivés']
-                ]
+                ['all', 'Tous'],
+                ['pub', 'Publiés'],
+                ['rev', 'En relecture'],
+                ['sch', 'Planifiés'],
+                ['dra', 'Brouillons'],
+                ['arc', 'Archivés']
+            ]
                 .map(([k, l]) =>
                     '<button role="tab" aria-selected="' + (k === st) + '" data-s="' + k + '" class="' + (k === st ? 'on' :
                         '') + '">' + l + '<b>' + cnt(k) + '</b></button>'
@@ -473,12 +478,19 @@
             $('#dlg').showModal()
         }
         $('#no').onclick = () => $('#dlg').close();
-        $('#yes').onclick = () => {
+        /* $('#yes').onclick = () => {
             articles = articles.filter(o => !pending.includes(o.id));
             pending.forEach(i => sel.delete(i));
             $('#dlg').close();
             toast('Suppression effectuée');
             render()
+        }; */
+        $('#yes').onclick = () => {
+            const f = $('#del-form');
+            pending.forEach(id => f.insertAdjacentHTML('beforeend',
+                '<input type="hidden" name="ids[]" value="' + Number(id) + '">'));
+            $('#yes').disabled = true;
+            f.submit();
         };
 
         render();

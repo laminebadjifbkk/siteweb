@@ -245,4 +245,29 @@ class ArticleController extends Controller
 
         return $slug;
     }
+
+    public function destroy(Article $article): RedirectResponse
+{
+    $titre = $article->title;
+    $article->delete();
+
+    return redirect()
+        ->route('admin.articles.index')
+        ->with('success', 'Article « ' . $titre . ' » supprimé.');
+}
+
+public function destroyMany(Request $request): RedirectResponse
+{
+    $data = $request->validate([
+        'ids'   => ['required', 'array'],
+        'ids.*' => ['integer'],
+    ]);
+
+    $articles = Article::whereIn('id', $data['ids'])->get();
+    $articles->each->delete();
+
+    return redirect()
+        ->route('admin.articles.index')
+        ->with('success', $articles->count() . ' article(s) supprimé(s).');
+}
 }
