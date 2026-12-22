@@ -22,8 +22,8 @@
             @auth
                 <a href="{{ route('dashboard') }}">Mon espace</a>
             @endauth
-            <span class="lang"><a href="#" aria-current="true" lang="fr">FR</a> <a href="#"
-                    lang="en" title="Version anglaise-à développer">EN</a></span>
+            <span class="lang"><a href="#" aria-current="true" lang="fr">FR</a> <a href="#" lang="en"
+                    title="Version anglaise-à développer">EN</a></span>
         </div>
     </div>
 </div>
@@ -36,11 +36,10 @@
         </a>
         <nav class="main" aria-label="Navigation principale">
             <ul>
-                <li><a href="{{ route('home') }}"
-                        @if ($active === 'accueil') aria-current="page" @endif>Accueil</a>
+                <li><a href="{{ route('home') }}" @if ($active === 'accueil') aria-current="page" @endif>Accueil</a>
                 </li>
-                <li class="has-sub"><a href="{{ url('/a-propos') }}"
-                        @if ($active === 'apropos') aria-current="page" @endif>L'ONFP</a>
+                <li class="has-sub"><a href="{{ url('/a-propos') }}" @if ($active === 'apropos') aria-current="page"
+                @endif>L'ONFP</a>
                     <ul class="submenu">
                         <li><a href="{{ url('/a-propos') }}">Présentation & gouvernance</a></li>
                         <li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li>
@@ -49,20 +48,33 @@
                         <li><a href="{{ url('documentation') }}">Documentation</a></li>
                     </ul>
                 </li>
-                <li class="has-sub"><a href="<a href="https://sigof.onfp.sn/login">Formations</a>"
-                        @if ($active === 'formations') aria-current="page" @endif>Formations</a>
+                <li class="has-sub">
+                    <a href="https://sigof.onfp.sn/login" @if ($active === 'formations') aria-current="page" @endif>
+                        Formations
+                    </a>
+
                     <ul class="submenu">
-                        <li><a href="https://sigof.onfp.sn/login">Formations</a>Catalogue des formations</a></li>
-                        <li><a href="{{ url('certification') }}">Certification & VAE</a></li>
-                        <li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li>
-                        <li><a href="{{ url('inscription') }}">Pré-inscription en ligne</a></li>
+                        <li>
+                            <a href="https://sigof.onfp.sn/login">
+                                Catalogue des formations
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url('certification') }}">Certification & VAE</a>
+                        </li>
+                        <li>
+                            <a href="{{ url('entreprises') }}">Entreprises & employeurs</a>
+                        </li>
+                        <li>
+                            <a href="{{ url('inscription') }}">Pré-inscription en ligne</a>
+                        </li>
                     </ul>
                 </li>
-                <li><a href="{{ url('operateurs') }}"
-                        @if ($active === 'operateurs') aria-current="page" @endif>Opérateurs</a>
+                <li><a href="{{ url('operateurs') }}" @if ($active === 'operateurs') aria-current="page"
+                @endif>Opérateurs</a>
                 </li>
-                <li><a href="{{ url('actualites') }}"
-                        @if ($active === 'actualites') aria-current="page" @endif>Actualités</a>
+                <li><a href="{{ url('actualites') }}" @if ($active === 'actualites') aria-current="page"
+                @endif>Actualités</a>
                 </li>
                 <li><a href="{{ url('marches-publics') }}" @if ($active === 'marches') aria-current="page" @endif>Marchés
                         publics</a></li>
@@ -71,16 +83,15 @@
         </nav>
         <div class="nav-actions">
             <button class="icon-btn" type="button" data-open-search aria-label="Rechercher"><svg viewBox="0 0 24 24"
-                    width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7" />
                     <path d="m20 20-3.5-3.5" />
                 </svg></button>
             {{-- <a href="{{ url('/inscription') }}" class="nav-cta">S'inscrire à une formation</a> --}}
             <button class="icon-btn burger" type="button" aria-label="Ouvrir le menu" aria-controls="drawer"
-                aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
+                aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 7h16M4 12h16M4 17h16" />
                 </svg></button>
         </div>
@@ -94,8 +105,8 @@
         <div style="display:flex;justify-content:space-between;align-items:center">
             <img src="{{ asset('assets/img/logo-onfp-240.webp') }}" alt="ONFP" style="height:52px;width:auto">
             <button class="icon-btn" type="button" data-close-drawer aria-label="Fermer le menu"><svg
-                    viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M6 6l12 12M18 6 6 18" />
                 </svg></button>
         </div>
@@ -121,8 +132,7 @@
             <li><a href="{{ url('marches-publics') }}">Marchés publics</a></li>
             <li><a href="{{ url('contact') }}">Contact</a></li>
         </ul>
-        <a href="{{ url('/inscription') }}" class="btn btn-orange"
-            style="width:100%;justify-content:center">S'inscrire
+        <a href="{{ url('/inscription') }}" class="btn btn-orange" style="width:100%;justify-content:center">S'inscrire
             à une formation</a>
     </div>
 </div>
@@ -131,8 +141,7 @@
     <button class="close" type="button" aria-label="Fermer la recherche">×</button>
     <form action="recherche.html" method="get" role="search">
         <label class="sr-only" for="q-global">Rechercher sur le site</label>
-        <input id="q-global" type="search" name="q"
-            placeholder="Rechercher une formation, un document, une actualité…">
+        <input id="q-global" type="search" name="q" placeholder="Rechercher une formation, un document, une actualité…">
         <button class="btn btn-solid" type="submit">Rechercher</button>
     </form>
 </div>
