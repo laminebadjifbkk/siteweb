@@ -1233,6 +1233,40 @@
             stroke-linejoin: round;
             flex-shrink: 0;
         }
+
+        /* Tags de l'article */
+        .article-tags {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 28px 0;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .article-tags-label {
+            color: #555;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .article-tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .article-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: rgba(0, 133, 63, 0.08);
+            color: #00853F;
+            font-size: 12px;
+            font-weight: 600;
+        }
     </style>
 </head>
 
@@ -1351,6 +1385,22 @@
                     <div class="article-body">
                         {!! $body !!}
                     </div>
+
+                    {{-- TAGS DE L'ARTICLE --}}
+                    @if ($article->tags->isNotEmpty())
+                        <div class="article-tags">
+                            {{-- <span class="article-tags-label">Thématiques :</span> --}}
+
+                            <div class="article-tags-list">
+                                @foreach ($article->tags as $tag)
+                                    <span class="article-tag">
+                                        {{ $tag->name }}
+                                    </span>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
                     <div class="article-stats">
                         <span class="article-stat" aria-label="{{ number_format($article->views, 0, ',', ' ') }} vues">
 
@@ -1407,6 +1457,12 @@
                             <div class="comment-notice success" role="status">
                                 <i class="fas fa-check-circle"></i>
                                 {{ session('success') }}
+                            </div>
+                        @endif
+
+                        @if (session('commentaire'))
+                            <div class="comment-success">
+                                {{ session('commentaire') }}
                             </div>
                         @endif
 

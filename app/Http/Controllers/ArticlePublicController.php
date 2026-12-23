@@ -56,7 +56,11 @@ class ArticlePublicController extends Controller
             'website' => ['prohibited'], // champ piège contre les robots
         ]);
 
-        $article->comments()->create($data);
+        $article->comments()->create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'content' => $data['content'],
+        ]);
 
         return redirect()->to(route('articles.show', $slug) . '#commentaires')
             ->with('commentaire', 'Merci ! Votre commentaire sera publié après validation.');
