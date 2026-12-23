@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CommentController;
 use App\Http\Controllers\ArticlePublicController;
 use App\Http\Controllers\RechercheController;
+use App\Http\Controllers\Admin\PoleController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -54,6 +55,24 @@ Route::middleware(['auth', 'verified', 'can:articles.view'])
             Route::delete('articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
             Route::delete('articles', [ArticleController::class, 'destroyMany'])->name('articles.destroy-many');
         });
+    });
+
+    Route::middleware(['auth', 'verified', 'can:poles.manage'])
+    ->prefix('admin/poles')
+    ->name('admin.poles.')
+    ->controller(PoleController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+
+        Route::get('/create', 'create')->name('create');
+
+        Route::post('/', 'store')->name('store');
+
+        Route::get('/{pole}/edit', 'edit')->name('edit');
+
+        Route::put('/{pole}', 'update')->name('update');
+
+        Route::patch('/{pole}/toggle', 'toggle')->name('toggle');
     });
 
 

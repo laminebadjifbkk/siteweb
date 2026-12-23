@@ -754,6 +754,13 @@
             <a href="#">Newsletter</a>
             <a href="#">Messages reçus<span class="n">5</span></a>
             <small>Administration</small>
+            @can('poles.manage')
+                <a href="{{ route('admin.poles.index') }}"
+                    class="{{ request()->routeIs('admin.poles.*') ? 'on' : '' }}"
+                    @if (request()->routeIs('admin.poles.*')) aria-current="page" @endif>
+                    Pôles régionaux
+                </a>
+            @endcan
             @can('users.manage')
                 <a href="{{ route('admin.users.index') }}"
                     class="{{ request()->routeIs('admin.users.*') ? 'on' : '' }}"

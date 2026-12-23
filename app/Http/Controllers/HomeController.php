@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use App\Models\Article;
 use App\Models\Domaine;
+use App\Models\Pole;
 
 class HomeController extends Controller
 {
@@ -49,9 +50,20 @@ class HomeController extends Controller
         return view('site.actualites', compact('articles', 'domaines'));
     }
 
+    public function polesregionaux(): View
+    {
+        $poles = Pole::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        return view('site.poles-regionaux', compact('poles'));
+    }
+
     public function inscription(): View { return view('site.inscription'); }
     public function apropos(): View { return view('site.a-propos'); }
-    public function polesregionaux(): View { return view('site.poles-regionaux'); }
+    /* public function polesregionaux(): View { return view('site.poles-regionaux'); } */
     public function missions(): View { return view('site.missions'); }
     public function documentation(): View { return view('site.documentation'); }
     public function operateurs(): View { return view('site.operateurs'); }
