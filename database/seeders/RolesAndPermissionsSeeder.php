@@ -23,6 +23,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'articles.submit-review',
             'articles.publish',
             'articles.delete',
+            'articles.comments.manage',
             'users.manage',
             'roles.manage',
             'settings.manage',
@@ -34,6 +35,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         $roles = [
             'super-admin' => $permissions,
+
             'administrateur' => [
                 'articles.view',
                 'articles.create',
@@ -41,9 +43,11 @@ class RolesAndPermissionsSeeder extends Seeder
                 'articles.submit-review',
                 'articles.publish',
                 'articles.delete',
+                'articles.comments.manage',
                 'users.manage',
                 'settings.manage',
             ],
+
             'redacteur-en-chef' => [
                 'articles.view',
                 'articles.create',
@@ -51,12 +55,14 @@ class RolesAndPermissionsSeeder extends Seeder
                 'articles.submit-review',
                 'articles.publish',
             ],
+
             'redacteur' => [
                 'articles.view',
                 'articles.create',
                 'articles.update-own',
                 'articles.submit-review',
             ],
+
             'lecteur' => [
                 'articles.view',
             ],

@@ -723,6 +723,13 @@
                 class="{{ request()->routeIs('admin.articles.*') ? 'on' : '' }}"
                 @if (request()->routeIs('admin.articles.*')) aria-current="page" @endif>Articles<span class="n"
                     id="navn">6</span></a>
+            @can('articles.comments.manage')
+                <a href="{{ route('admin.comments.index') }}"
+                    class="{{ request()->routeIs('admin.comments.*') ? 'on' : '' }}"
+                    @if (request()->routeIs('admin.comments.*')) aria-current="page" @endif>
+                    Commentaires
+                </a>
+            @endcan
             <a href="#">Rubriques</a>
             <a href="#">Mots-clés</a>
             <a href="#">Médias et documents</a>

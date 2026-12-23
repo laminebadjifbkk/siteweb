@@ -46,7 +46,7 @@ Route::middleware(['auth', 'verified', 'can:articles.view'])
     ->group(function () {
         Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
 
-        Route::middleware('can:articles.create')->group(function () {
+        Route::middleware('can:articles.comments.manage')->group(function () {
             Route::get('articles/create', [ArticleController::class, 'create'])->name('articles.create');
             Route::post('articles', [ArticleController::class, 'store'])->name('articles.store');
             Route::get('articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
@@ -62,7 +62,7 @@ Route::middleware(['auth', 'verified', 'can:articles.view'])
             Route::post('/actualites/{slug}/commentaires', [ArticlePublicController::class, 'commenter'])
                 ->middleware('throttle:5,1')->name('articles.comment');
 
-    Route::middleware(['auth', 'verified', 'can:articles.create'])
+    Route::middleware(['auth', 'verified', 'can:articles.comments.manage'])
     ->prefix('admin/commentaires')->name('admin.comments.')
     ->controller(CommentController::class)
     ->group(function () {
