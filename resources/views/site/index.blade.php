@@ -27,6 +27,18 @@
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/home-actus.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/hero-mosaic.css') }}">
+    <style>
+#offres{scroll-margin-top:90px}
+.offres-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.offre{display:flex;flex-direction:column;background:var(--card,#fff);border:1px solid rgba(0,0,0,.1);border-top:4px solid #00853F;border-radius:14px;padding:22px}
+.offre h3{margin:4px 0 8px}
+.offre h4{margin:14px 0 6px;font-size:14px}
+.offre ol{margin:0 0 18px;padding-left:20px}
+.offre li{margin-bottom:4px}
+.offre-public{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#00853F}
+.offre-liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.offres-contact{margin:24px 0 0;text-align:center}
+</style>
 </head>
 
 <body>
@@ -34,7 +46,38 @@
     @include('partials.navbar', ['active' => 'accueil'])
 
     <main id="contenu">
-        @include('partials.hero-mosaic')
+        {{-- @include('partials.hero-mosaic') --}}
+        @php
+            $dernier = collect($articles ?? $une ?? [])->sortByDesc('published_at')->first();
+        @endphp
+        <section class="hero" aria-label="Les activités de l'ONFP">
+  <div class="container hero-inner">
+    <div class="hero-slides" role="region" aria-roledescription="carrousel" aria-label="Annonces">
+      <div class="hero-slide active">
+        <div class="hero-tag"><span class="dot"></span> Office National de Formation Professionnelle</div>
+        <h1>Former, certifier, accompagner.</h1>
+        <p class="lead">L'ONFP étudie les besoins en qualifications, finance et coordonne des formations, certifie les compétences, édite des ressources et réalise des centres de formation, sur tout le territoire national.</p>
+        <div class="hero-ctas"><a href="#offres" class="btn btn-solid">Nos offres de service</a><a href="https://sigof.onfp.sn/login" class="btn btn-outline">Formations</a></div>
+      </div>
+      <div class="hero-slide">
+        <div class="hero-tag"><span class="dot" style="background:var(--onfp-orange)"></span> Opérateurs de formation</div>
+        <h1>Devenir opérateur de l'ONFP.</h1>
+        <p class="lead">Établissement, centre ou cabinet de formation : proposez vos compétences pour mettre en œuvre des actions de formation avec l'Office.</p>
+        <div class="hero-ctas"><a href="{{ url('operateurs') }}" class="btn btn-solid">Devenir opérateur</a><a href="https://sigof.onfp.sn/login" rel="noopener" class="btn btn-outline">Espace SIGOF</a></div>
+      </div>
+      @if ($dernier)
+      <div class="hero-slide">
+        <div class="hero-tag"><span class="dot" style="background:var(--onfp-red)"></span> Dernier article · <time datetime="{{ $dernier->published_at->toDateString() }}">{{ $dernier->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}</time></div>
+        <h1>{{ $dernier->title }}</h1>
+        <p class="lead">{{ \Illuminate\Support\Str::limit(strip_tags($dernier->excerpt ?: $dernier->body), 160) }}</p>
+        <div class="hero-ctas"><a href="{{ Route::has('articles.show') ? route('articles.show', $dernier->slug) : url('actualites') }}" class="btn btn-solid">Lire l'article</a><a href="{{ url('actualites') }}" class="btn btn-outline">Toutes les actualités</a></div>
+      </div>
+      @endif
+      <div class="slide-dots" role="tablist" aria-label="Choisir une annonce"></div>
+    </div>
+    <div class="hero-art"><img src="{{ asset('assets/img/logo-onfp.webp') }}" alt="Logo officiel de l'ONFP" width="320" height="333"></div>
+  </div>
+</section>
         {{-- <section class="hero" aria-label="À la une">
             <div class="container hero-inner">
                 <div class="hero-slides" role="region" aria-roledescription="carrousel" aria-label="Annonces">
@@ -94,6 +137,7 @@
         </section> --}}
 
         <nav class="container raccourcis" aria-label="Accès rapides">
+            <a href="#offres">Nos services</a>
             <a href="#actualites">Actualités</a>
             <a href="https://sigof.onfp.sn/login">Formations</a>
              {{-- <a href="{{ url('inscription') }}">Pré-inscription</a>
@@ -113,7 +157,7 @@
                         maîtrise d'ouvrage</div>
                 </div>
                 <div class="stat">
-                    <div class="num">7</div>
+                    <div class="num">8</div>
                     <div class="lbl">Pôles régionaux couvrant le territoire national</div>
                 </div>
                 {{-- <div class="stat">
@@ -122,6 +166,65 @@
                 </div> --}}
             </div>
         </div>
+
+        <section class="section" id="offres" aria-labelledby="offres-titre">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Nos services</span><h2 id="offres-titre">Nos offres de service et comment y accéder</h2><p>Repérez l'offre qui vous concerne, puis suivez les étapes.</p></div>
+    </div>
+    <div class="offres-grid">
+      <article class="offre">
+        <p class="offre-public">Demandeurs d'emploi et travailleurs</p>
+        <h3>Formations qualifiantes et certifiantes</h3>
+        <p>Formation initiale et continue, apprentissage, dans des filières proches de vos besoins.</p>
+        <h4>Comment y accéder</h4>
+        <ol><li>Connectez-vous à la plateforme SIGOF pour accéder aux formations.</li><li>Sans compte, contactez votre pôle régional ou l'Office.</li></ol>
+        <div class="offre-liens"><a class="btn btn-green btn-sm" href="https://sigof.onfp.sn/login">Formations</a><a class="btn btn-outline btn-sm" href="{{ route('poles-regionaux') }}">Pôles régionaux</a></div>
+      </article>
+      <article class="offre">
+        <p class="offre-public">Professionnels et titulaires d'un titre</p>
+        <h3>Évaluation, certification et VAE</h3>
+        <p>Évaluation des compétences et délivrance de titres professionnels reconnus.</p>
+        <h4>Comment y accéder</h4>
+        <ol><li>Contactez l'Office en précisant le métier concerné.</li><li>Demandez les conditions et les pièces à fournir.</li></ol>
+        <div class="offre-liens"><a class="btn btn-green btn-sm" href="{{ url('contact') }}">Nous contacter</a></div>
+      </article>
+      <article class="offre">
+        <p class="offre-public">Entreprises, collectivités et partenaires</p>
+        <h3>Formation sur mesure</h3>
+        <p>Plans de formation, formation continue des salariés et apprentissage.</p>
+        <h4>Comment y accéder</h4>
+        <ol><li>Décrivez votre besoin : métiers, effectif, lieu, période.</li><li>Envoyez votre demande à l'Office.</li><li>Convenez avec l'ONFP du programme et des modalités.</li></ol>
+        <div class="offre-liens"><a class="btn btn-green btn-sm" href="{{ url('entreprises') }}">Solutions entreprises</a><a class="btn btn-outline btn-sm" href="{{ url('contact') }}">Nous contacter</a></div>
+      </article>
+      <article class="offre">
+        <p class="offre-public">Institutions, branches professionnelles et partenaires</p>
+        <h3>Études et recherche</h3>
+        <p>Études sur l'emploi, les qualifications et l'adéquation formation-emploi.</p>
+        <h4>Comment y accéder</h4>
+        <ol><li>Précisez le secteur ou le territoire à étudier.</li><li>Adressez votre demande à la Direction générale.</li></ol>
+        <div class="offre-liens"><a class="btn btn-green btn-sm" href="{{ url('missions') }}#etudes">En savoir plus</a><a class="btn btn-outline btn-sm" href="{{ url('contact') }}">Nous contacter</a></div>
+      </article>
+      <article class="offre">
+        <p class="offre-public">Formateurs, apprenants et chercheurs</p>
+        <h3>Documentation et édition</h3>
+        <p>Référentiels, supports pédagogiques et publications techniques.</p>
+        <h4>Comment y accéder</h4>
+        <ol><li>Parcourez la rubrique Documentation.</li><li>Contactez l'Office pour un document qui n'y figure pas.</li></ol>
+        <div class="offre-liens"><a class="btn btn-green btn-sm" href="{{ url('documentation') }}">Documentation</a></div>
+      </article>
+      <article class="offre">
+        <p class="offre-public">État, collectivités et partenaires</p>
+        <h3>Construction et équipement</h3>
+        <p>Maîtrise d'ouvrage déléguée pour réaliser et équiper des centres de formation.</p>
+        <h4>Comment y accéder</h4>
+        <ol><li>Présentez votre projet : site, filières visées, financement.</li><li>Saisissez la Direction générale.</li><li>Les modalités de la délégation sont définies avec l'Office.</li></ol>
+        <div class="offre-liens"><a class="btn btn-green btn-sm" href="{{ url('missions') }}#construction">En savoir plus</a><a class="btn btn-outline btn-sm" href="{{ url('contact') }}">Nous contacter</a></div>
+      </article>
+    </div>
+    <p class="offres-contact"><strong>Besoin d'orientation ?</strong> Appelez le <a href="tel:+221338279251">+221 33 827 92 51</a>, écrivez à <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a> ou rapprochez-vous de votre <a href="{{ route('poles-regionaux') }}">pôle régional</a>.</p>
+  </div>
+</section>
 
         <section class="section" id="missions">
             <div class="container">
@@ -388,12 +491,21 @@
                 <div class="section-head">
                     <div><span class="eyebrow">Proximité</span>
                         <h2>Un Office présent sur tout le territoire</h2>
-                        <p>Sept pôles régionaux relaient l'action de l'ONFP au plus près des populations et des
+                        <p>Huit pôles régionaux relaient l'action de l'ONFP au plus près des populations et des
                             entreprises.</p>
                     </div>
                     <a href="{{ route('poles-regionaux') }}" class="link-more">Carte des pôles →</a>
                 </div>
-                <div class="grid grid-4"><a class="card" href="{{ route('poles-regionaux') }}#nord"
+                <div class="grid grid-4"><a class="card accent-green" href="{{ route('poles-regionaux') }}#dakar" style="text-decoration:none"><span
+                            class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 21h18M5 21V8l7-5 7 5v13" />
+                                <path d="M9 21v-6h6v6" />
+                            </svg></span>
+                        <h3 style="font-family:var(--font-body);font-size:15.5px;font-weight:800">Pôle de Dakar</h3>
+                        <p>Dakar · Direction générale</p>
+                    </a><a class="card" href="{{ route('poles-regionaux') }}#nord"
                         style="text-decoration:none"><span class="ico"><svg viewBox="0 0 24 24" width="22"
                                 height="22" fill="none" stroke="currentColor" stroke-width="1.8"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -457,16 +569,6 @@
                         <h3 style="font-family:var(--font-body);font-size:15.5px;font-weight:800">Pôle Diourbel-Louga
                         </h3>
                         <p>Diourbel · Louga</p>
-                    </a><a class="card accent-green" href="{{ url('contact') }}" style="text-decoration:none"><span
-                            class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"
-                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                stroke-linejoin="round" aria-hidden="true">
-                                <path d="M3 21h18M5 21V8l7-5 7 5v13" />
-                                <path d="M9 21v-6h6v6" />
-                            </svg></span>
-                        <h3 style="font-family:var(--font-body);font-size:15.5px;font-weight:800">Siège-Direction
-                            générale</h3>
-                        <p>Dakar</p>
                     </a></div>
             </div>
         </section>
