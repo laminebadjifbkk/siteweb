@@ -297,7 +297,7 @@ section.une {
     box-sizing: border-box;
 }
 
-section.une > .container {
+section.une>.container {
     width: 100% !important;
     max-width: none !important;
     margin: 0 auto !important;
@@ -307,5 +307,35 @@ section.une > .container {
 @media (max-width: 860px) {
     section.une {
         padding: 16px 12px 0 !important;
+    }
+}
+
+/* Bloc vidéo à la une */
+.une-item-video {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.une-item-video .une-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    background: #111;
+}
+
+/* Texte associé à la vidéo */
+.une-item-video .une-texte {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+    .une-item-video .une-video {
+        aspect-ratio: 16 / 9;
     }
 }
