@@ -6,25 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Opérateurs de formation-ONFP</title>
     <meta name="description"
-        content="Le réseau des opérateurs de formation de l'ONFP : procédure de conventionnement, annuaire et accès à la plateforme SIGOF.">
+        content="Le réseau des opérateurs de formation de l'ONFP : procédure d'agrément et accès à la plateforme SIGOF.">
     <meta name="theme-color" content="#00853F">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ONFP-Office National de Formation Professionnelle">
     <meta property="og:title" content="Opérateurs de formation-ONFP">
     <meta property="og:description"
-        content="Le réseau des opérateurs de formation de l'ONFP : procédure de conventionnement, annuaire et accès à la plateforme SIGOF.">
+        content="Le réseau des opérateurs de formation de l'ONFP : procédure d'agrément et accès à la plateforme SIGOF.">
     <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
     <meta property="og:locale" content="fr_SN">
-    <link rel="canonical" href="https://www.onfp.sn/operateurs.html">
-    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="canonical" href="{{ url('operateurs') }}">
+    <link rel="icon" href="{{ asset('assets/img/favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+<style>
+#devenir .agr-avis{margin-bottom:28px;padding:16px 20px;border-left:5px solid #FDB913;border-radius:10px;background:#FFF6DA;color:#1F2226}
+#devenir .agr-etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:etape}
+#devenir .agr-etapes li{counter-increment:etape;background:#fff;color:#1F2226;border:1px solid #E6E9EC;border-radius:16px;padding:20px}
+#devenir .agr-etapes li::before{content:counter(etape);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#00853F;color:#fff;font-weight:800;margin-bottom:12px}
+#devenir .agr-etapes h3,#devenir .agr-pieces h4{margin:0 0 6px;font-size:16px}
+#devenir .agr-etapes p,#devenir .agr-pieces p{margin:0;font-size:14px}
+#devenir .agr-titre{margin:36px 0 14px}
+#devenir .agr-pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;list-style:none;margin:0;padding:0}
+#devenir .agr-pieces li{position:relative;background:#fff;color:#1F2226;border:1px solid #E6E9EC;border-radius:12px;padding:16px 16px 16px 52px}
+#devenir .agr-pieces li::before{content:"✓";position:absolute;left:16px;top:15px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#E3F2E9;color:#00853F;font-weight:800}
+#devenir .agr-alerte{margin:20px 0 0;color:#B00020}
+#devenir .agr-contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;padding:24px 28px;border-radius:18px;background:#00853F;color:#fff}
+#devenir .agr-contact h3{margin:0 0 4px;color:#fff}
+#devenir .agr-contact p{margin:0;color:#fff}
+#devenir .agr-contact a{color:#fff;font-weight:800}
+</style>
 </head>
 
 <body>
@@ -86,7 +103,7 @@
             <div class="container">
                 <nav class="breadcrumb" aria-label="Fil d'Ariane">
                     <ol>
-                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="{{ url('/') }}">Accueil</a></li>
                         <li aria-current="page">Opérateurs</li>
                     </ol>
                 </nav>
@@ -97,73 +114,57 @@
         </div>
         <section class="section">
             <div class="container">
-                <div class="grid grid-2" style="align-items:center;gap:48px">
-                    <div class="prose"><span class="eyebrow">Réseau</span>
-                        <h2 style="margin-top:0">Les opérateurs, bras armé de la formation</h2>
-                        <p>L'ONFP s'appuie sur un réseau d'opérateurs publics et privés-centres de formation,
-                            établissements, ateliers et entreprises-pour dispenser les formations qu'il conçoit et
-                            finance sur l'ensemble du territoire.</p>
-                        <p>Leur gestion (conventionnement, suivi des sessions, des apprenants et des évaluations) est
-                            entièrement dématérialisée sur la plateforme SIGOF.</p>
-                        <p><a class="btn btn-green" href="https://sigof.onfp.sn" rel="noopener">Accéder à SIGOF</a> <a
-                                class="btn btn-outline" href="#devenir">Devenir opérateur</a></p>
-                    </div>
-                    <div class="grid grid-2">
-                        <div class="card accent-green">
-                            <div class="stat" style="padding:0;border:none">
-                                <div class="num"><em class="todo">427</em></div>
-                                <div class="lbl">Opérateurs agréés</div>
-                            </div>
-                        </div>
-                        <div class="card accent-yellow">
-                            <div class="stat" style="padding:0;border:none">
-                                <div class="num">7</div>
-                                <div class="lbl">Pôles régionaux couverts</div>
-                            </div>
-                        </div>
-                        <div class="card accent-red">
-                            <div class="stat" style="padding:0;border:none">
-                                <div class="num"><em class="todo">150</em></div>
-                                <div class="lbl">Sessions suivies en 2026</div>
-                            </div>
-                        </div>
-                        <div class="card accent-orange">
-                            <div class="stat" style="padding:0;border:none">
-                                <div class="num">31</div>
-                                <div class="lbl">Domaines de formation</div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="prose" style="max-width:820px"><span class="eyebrow">Réseau</span>
+                    <h2 style="margin-top:0">Les opérateurs, bras armé de la formation</h2>
+                    <p>L'ONFP s'appuie sur un réseau d'opérateurs publics et privés (centres de formation,
+                        établissements, ateliers et entreprises) pour dispenser les formations qu'il conçoit et
+                        finance sur l'ensemble du territoire.</p>
+                    <p>Leur gestion (agrément, suivi des sessions, des apprenants et des évaluations) est entièrement dématérialisée.</p>
+                    <p><a class="btn btn-green" href="https://sigof.onfp.sn" rel="noopener">Cliquez ici pour déposer votre demande d'agrément</a> <a
+                            class="btn btn-outline" href="#devenir">Procédure et pièces à fournir</a></p>
                 </div>
             </div>
         </section>
+
         <section class="section alt anchor" id="devenir">
             <div class="container">
                 <div class="section-head">
-                    <div><span class="eyebrow">Procédure</span>
+                    <div><span class="eyebrow">Agrément</span>
                         <h2>Devenir opérateur de l'ONFP</h2>
-                        <p><em class="todo">[Vérifier la procédure officielle et la liste des pièces]</em></p>
+                        <p>Procédure ouverte aux structures et organismes de formation professionnelle.</p>
                     </div>
                 </div>
-                <ol class="steps">
-                    <li>
-                        <h3>Création du compte</h3>
-                        <p>Inscription de la structure sur la plateforme SIGOF.</p>
-                    </li>
-                    <li>
-                        <h3>Dépôt du dossier</h3>
-                        <p>Statuts, autorisation d'ouverture, NINEA, liste des formateurs, description des équipements.
-                        </p>
-                    </li>
-                    <li>
-                        <h3>Visite et évaluation</h3>
-                        <p>Contrôle des locaux, plateaux techniques et capacités pédagogiques.</p>
-                    </li>
-                    <li>
-                        <h3>Conventionnement</h3>
-                        <p>Signature de la convention et référencement dans le réseau des opérateurs.</p>
-                    </li>
+
+                <div class="agr-avis" role="note">
+                    <strong>Campagne 2026 close.</strong> Les demandes étaient reçues du lundi 23 mars au jeudi
+                    23 avril 2026.
+                </div>
+
+                <ol class="agr-etapes">
+                    <li><h3>Réunir les pièces</h3><p>Préparez l'ensemble des documents listés ci-dessous.</p></li>
+                    <li><h3>Remplir le formulaire</h3><p>La demande d'agrément se renseigne directement en ligne.</p></li>
+                    <li><h3>Déposer votre demande d'agrément</h3><p>Transmettez un dossier complet, uniquement en ligne. <a href="https://sigof.onfp.sn" rel="noopener">Cliquez ici pour déposer votre demande</a>.</p></li>
                 </ol>
+
+                <h3 class="agr-titre">Pièces requises</h3>
+                <ul class="agr-pieces">
+                    <li><h4>Formulaire de demande d'agrément</h4><p>À renseigner sur la plateforme.</p></li>
+                    <li><h4>Documents administratifs</h4><p>Preuve de l'existence légale et juridique : NINEA ou registre de commerce, arrêté de création ou autorisation du ministère de tutelle, carte professionnelle d'artisan, etc.</p></li>
+                    <li><h4>Diplômes et CV des formateurs</h4><p>Dûment signés et datés.</p></li>
+                    <li><h4>Quitus fiscal</h4><p>Délivré au cours des douze derniers mois.</p></li>
+                    <li><h4>Attestation de non-inscription à la fonction publique</h4><p>Pour les responsables des organismes de formation privés.</p></li>
+                    <li><h4>Justificatif des locaux</h4><p>Contrat de location à usage professionnel, bail, titre de propriété ou convention de partenariat, pour les organismes de formation privés.</p></li>
+                </ul>
+
+                <p class="agr-alerte"><strong>Attention :</strong> toute demande incomplète sera classée sans suite.</p>
+
+                <div class="agr-contact">
+                    <div>
+                        <h3>Une question sur l'agrément ?</h3>
+                        <p>Contactez l'ONFP, notamment pour connaître la prochaine période de dépôt.</p>
+                    </div>
+                    <p><a href="tel:+221772913397">77 291 33 97</a><br><a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a></p>
+                </div>
             </div>
         </section>
         {{-- <section class="section" data-filter-scope>
