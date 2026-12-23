@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>Actualités | ONFP Sénégal</title>
+    <title>Actualités| ONFP Sénégal</title>
 
     <meta name="description"
         content="Toute l'actualité de l'Office National de Formation Professionnelle : événements, formations, études et partenariats.">
@@ -866,13 +864,13 @@
                         </a>
 
                         @foreach ($domaines as $domaine)
-                            <a href="{{ url()->current() . '?' . http_build_query(array_filter([
+                                                    <a href="{{ url()->current() . '?' . http_build_query(array_filter([
                                 'domaine' => $domaine->id,
                                 'q' => request('q'),
                             ], fn($value) => $value !== null && $value !== '')) }}"
-                                @if (request('domaine') == $domaine->id) aria-current="true" @endif>
-                                {{ $domaine->name }}
-                            </a>
+                                                        @if (request('domaine') == $domaine->id) aria-current="true" @endif>
+                                                        {{ $domaine->name }}
+                                                    </a>
                         @endforeach
 
                     </nav>
@@ -925,132 +923,132 @@
 
                         @foreach ($articles as $article)
 
-                            @php
-                                $album = collect([$article->featured_image])
-                                    ->merge($article->images->pluck('path'))
-                                    ->filter()
-                                    ->unique()
-                                    ->values()
-                                    ->map(fn($path) => asset('storage/' . $path));
-                            @endphp
+                                                @php
+                                                    $album = collect([$article->featured_image])
+                                                        ->merge($article->images->pluck('path'))
+                                                        ->filter()
+                                                        ->unique()
+                                                        ->values()
+                                                        ->map(fn($path) => asset('storage/' . $path));
+                                                @endphp
 
-                            <article class="actualite-card">
+                                                <article class="actualite-card">
 
-                                {{-- IMAGE --}}
-                                <a class="actualite-image"
-                                    href="{{ route('articles.show', $article->slug) }}"
-                                    aria-label="Lire : {{ $article->title }}">
+                                                    {{-- IMAGE --}}
+                                                    <a class="actualite-image"
+                                                        href="{{ route('articles.show', $article->slug) }}"
+                                                        aria-label="Lire : {{ $article->title }}">
 
-                                    @if ($article->featured_image)
+                                                        @if ($article->featured_image)
 
-                                        <img
-                                            src="{{ asset('storage/' . $article->featured_image) }}"
-                                            alt="{{ $article->image_alt ?: $article->title }}"
-                                            loading="lazy"
-                                            decoding="async"
-                                            onerror="this.style.display='none'">
+                                                            <img
+                                                                src="{{ asset('storage/' . $article->featured_image) }}"
+                                                                alt="{{ $article->image_alt ?: $article->title }}"
+                                                                loading="lazy"
+                                                                decoding="async"
+                                                                onerror="this.style.display='none'">
 
-                                    @else
+                                                        @else
 
-                                        <div class="actualite-placeholder" aria-hidden="true">
-                                            <svg width="48" height="48"
-                                                viewBox="0 0 24 24" fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.3">
-                                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                                <path d="m21 15-5-5L5 21"></path>
-                                            </svg>
-                                        </div>
+                                                            <div class="actualite-placeholder" aria-hidden="true">
+                                                                <svg width="48" height="48"
+                                                                    viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor"
+                                                                    stroke-width="1.3">
+                                                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                                                    <path d="m21 15-5-5L5 21"></path>
+                                                                </svg>
+                                                            </div>
 
-                                    @endif
+                                                        @endif
 
-                                    <span class="actualite-category">
-                                        {{ $article->domaine->name ?? 'Actualité' }}
-                                    </span>
+                                                        <span class="actualite-category">
+                                                            {{ $article->domaine->name ?? 'Actualité' }}
+                                                        </span>
 
-                                </a>
+                                                    </a>
 
-                                {{-- CONTENU --}}
-                                <div class="actualite-content">
+                                                    {{-- CONTENU --}}
+                                                    <div class="actualite-content">
 
-                                    <div class="actualite-date">
+                                                        <div class="actualite-date">
 
-                                        <svg width="14" height="14"
-                                            viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor"
-                                            stroke-width="2">
-                                            <rect x="3" y="4" width="18" height="17" rx="2"></rect>
-                                            <path d="M16 2v4M8 2v4M3 10h18"></path>
-                                        </svg>
+                                                            <svg width="14" height="14"
+                                                                viewBox="0 0 24 24"
+                                                                fill="none" stroke="currentColor"
+                                                                stroke-width="2">
+                                                                <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                                                                <path d="M16 2v4M8 2v4M3 10h18"></path>
+                                                            </svg>
 
-                                        @if ($article->published_at)
-                                            <time datetime="{{ $article->published_at->toDateString() }}">
-                                                {{ $article->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}
-                                            </time>
-                                        @else
-                                            <span>Date non disponible</span>
-                                        @endif
+                                                            @if ($article->published_at)
+                                                                <time datetime="{{ $article->published_at->toDateString() }}">
+                                                                    {{ $article->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}
+                                                                </time>
+                                                            @else
+                                                                <span>Date non disponible</span>
+                                                            @endif
 
-                                    </div>
+                                                        </div>
 
-                                    <h3 class="actualite-title">
-                                        <a href="{{ route('articles.show', $article->slug) }}">
-                                            {{ $article->title }}
-                                        </a>
-                                    </h3>
+                                                        <h3 class="actualite-title">
+                                                            <a href="{{ route('articles.show', $article->slug) }}">
+                                                                {{ $article->title }}
+                                                            </a>
+                                                        </h3>
 
-                                    <p class="actualite-excerpt">
-                                        {{ \Illuminate\Support\Str::limit(
-                                            strip_tags($article->excerpt ?: $article->body),
-                                            155
-                                        ) }}
-                                    </p>
+                                                        <p class="actualite-excerpt">
+                                                            {{ \Illuminate\Support\Str::limit(
+                                strip_tags($article->excerpt ?: $article->body),
+                                155
+                            ) }}
+                                                        </p>
 
-                                    {{-- ACTIONS --}}
-                                    <div class="actualite-actions">
+                                                        {{-- ACTIONS --}}
+                                                        <div class="actualite-actions">
 
-                                        <a class="actualite-read"
-                                            href="{{ route('articles.show', $article->slug) }}">
+                                                            <a class="actualite-read"
+                                                                href="{{ route('articles.show', $article->slug) }}">
 
-                                            Lire l'article
+                                                                Lire l'article
 
-                                            <svg width="15" height="15"
-                                                viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor"
-                                                stroke-width="2">
-                                                <path d="M5 12h14M12 5l7 7-7 7"></path>
-                                            </svg>
+                                                                <svg width="15" height="15"
+                                                                    viewBox="0 0 24 24"
+                                                                    fill="none" stroke="currentColor"
+                                                                    stroke-width="2">
+                                                                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                                                </svg>
 
-                                        </a>
+                                                            </a>
 
-                                        @if ($album->isNotEmpty())
+                                                            @if ($album->isNotEmpty())
 
-                                            <button type="button"
-                                                class="actualite-album"
-                                                data-album="{{ $album->toJson() }}"
-                                                data-titre="{{ $article->title }}">
+                                                                <button type="button"
+                                                                    class="actualite-album"
+                                                                    data-album="{{ $album->toJson() }}"
+                                                                    data-titre="{{ $article->title }}">
 
-                                                <svg width="15" height="15"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none" stroke="currentColor"
-                                                    stroke-width="2">
-                                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                                    <path d="m21 15-5-5L5 21"></path>
-                                                </svg>
+                                                                    <svg width="15" height="15"
+                                                                        viewBox="0 0 24 24"
+                                                                        fill="none" stroke="currentColor"
+                                                                        stroke-width="2">
+                                                                        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                                                        <path d="m21 15-5-5L5 21"></path>
+                                                                    </svg>
 
-                                                Album ({{ $album->count() }})
+                                                                    Album ({{ $album->count() }})
 
-                                            </button>
+                                                                </button>
 
-                                        @endif
+                                                            @endif
 
-                                    </div>
+                                                        </div>
 
-                                </div>
+                                                    </div>
 
-                            </article>
+                                                </article>
 
                         @endforeach
 
@@ -1095,14 +1093,14 @@
                         @endif
 
                         @foreach ($articles->getUrlRange(
-                            max(1, $articles->currentPage() - 2),
-                            min($articles->lastPage(), $articles->currentPage() + 2)
-                        ) as $page => $lien)
+                                max(1, $articles->currentPage() - 2),
+                                min($articles->lastPage(), $articles->currentPage() + 2)
+                            ) as $page => $lien)
 
-                            <a href="{{ $lien }}"
-                                @if ($page === $articles->currentPage()) aria-current="page" @endif>
-                                {{ $page }}
-                            </a>
+                                <a href="{{ $lien }}"
+                                    @if ($page === $articles->currentPage()) aria-current="page" @endif>
+                                    {{ $page }}
+                                </a>
 
                         @endforeach
 
