@@ -68,7 +68,7 @@
         <div class="hero-tag"><span class="dot" style="background:var(--onfp-orange)"></span> Opérateurs de formation</div>
         <h1>Devenir opérateur de l'ONFP.</h1>
         <p class="lead">Établissement, centre ou cabinet de formation : proposez vos compétences pour mettre en œuvre des actions de formation avec l'Office.</p>
-        <div class="hero-ctas"><a href="{{ url('operateurs') }}" class="btn btn-solid">Devenir opérateur</a><a href="https://sigof.onfp.sn/login" rel="noopener" class="btn btn-outline">Espace SIGOF</a></div>
+        {{-- <div class="hero-ctas"><a href="{{ url('operateurs') }}" class="btn btn-solid">Devenir opérateur</a><a href="https://sigof.onfp.sn/login" rel="noopener" class="btn btn-outline">Espace SIGOF</a></div> --}}
       </div>
       @if ($dernier)
       <div class="hero-slide slide-article">
