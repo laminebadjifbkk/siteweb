@@ -31,7 +31,7 @@
             <nav class="topbar__nav" aria-label="Liens rapides">
                 <a class="topbar__contact" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
                 <a class="topbar__contact" href="tel:+221338279251">+221 33 827 92 51</a>
-                <a href="https://sigof.onfp.sn">Espace SIGOF</a>
+                <a href="https://sigof.onfp.sn">Espace formations</a>
 
                 @auth
                     <a class="topbar__cta" href="{{ route('dashboard') }}">Mon espace</a>
