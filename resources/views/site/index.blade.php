@@ -192,9 +192,9 @@
       <article class="offre">
         <p class="offre-public">Demandeurs d'emploi et travailleurs</p>
         <h3>Formations qualifiantes et certifiantes</h3>
-        <p>Formation initiale et continue, apprentissage, dans des filières proches de vos besoins.</p>
+        <p>Certification, renforcement de capacités, dans des métiers proches de vos besoins.</p>
         <h4>Comment y accéder</h4>
-        <ol><li>Connectez-vous à la plateforme SIGOF pour accéder aux formations.</li><li>Sans compte, contactez votre pôle régional ou l'Office.</li></ol>
+        <ol><li>Connectez-vous.</li><li>Sans compte, créer un compte.</li></ol>
         <div class="offre-liens"><a class="btn btn-green btn-sm" href="https://sigof.onfp.sn/login">Formations</a><a class="btn btn-outline btn-sm" href="{{ route('poles-regionaux') }}">Pôles régionaux</a></div>
       </article>
       <article class="offre">
@@ -208,7 +208,7 @@
       <article class="offre">
         <p class="offre-public">Entreprises, collectivités et partenaires</p>
         <h3>Formation sur mesure</h3>
-        <p>Plans de formation, formation continue des salariés et apprentissage.</p>
+        <p>Plans de formation, renforcement de capacités des salariés.</p>
         <h4>Comment y accéder</h4>
         <ol><li>Décrivez votre besoin : métiers, effectif, lieu, période.</li><li>Envoyez votre demande à l'Office.</li><li>Convenez avec l'ONFP du programme et des modalités.</li></ol>
         <div class="offre-liens"><a class="btn btn-green btn-sm" href="{{ url('entreprises') }}">Solutions entreprises</a><a class="btn btn-outline btn-sm" href="{{ url('contact') }}">Nous contacter</a></div>
