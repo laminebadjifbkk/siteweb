@@ -62,7 +62,10 @@
         <div class="hero-tag"><span class="dot"></span> Office National de Formation Professionnelle</div>
         <h1>Former, certifier, accompagner.</h1>
         <p class="lead">L'ONFP étudie les besoins en qualifications, finance et coordonne des formations, certifie les compétences, édite des ressources et réalise des centres de formation, sur tout le territoire national.</p>
-        <div class="hero-ctas"><a href="#offres" class="btn btn-solid">Nos offres de service</a><a href="https://sigof.onfp.sn/login" class="btn btn-outline">Formations</a></div>
+        <div class="hero-ctas">
+            <a href="#offres" class="btn btn-solid">Nos offres de service</a>
+            <a href="https://sigof.onfp.sn/login" class="btn btn-outline">Déposer formations</a>
+        </div>
       </div>
       <div class="hero-slide">
         <div class="hero-tag"><span class="dot" style="background:var(--onfp-orange)"></span> Opérateurs de formation</div>
