@@ -721,15 +721,30 @@
                 @if (request()->routeIs('dashboard')) aria-current="page" @endif>Tableau de bord</a>
             <a href="{{ route('admin.articles.index') }}"
                 class="{{ request()->routeIs('admin.articles.*') ? 'on' : '' }}"
-                @if (request()->routeIs('admin.articles.*')) aria-current="page" @endif>Articles<span class="n"
-                    id="navn">6</span></a>
+                @if (request()->routeIs('admin.articles.*')) aria-current="page" @endif>
+                Articles
+                @php
+                    $articlesEnRelecture = \App\Models\Article::where('status', 'review')->count();
+                @endphp
+
+                @if ($articlesEnRelecture > 0)
+                    <span class="n">{{ $articlesEnRelecture }}</span>
+                @endif
+            </a>
             @can('articles.comments.manage')
-                <a href="{{ route('admin.comments.index') }}"
-                    class="{{ request()->routeIs('admin.comments.*') ? 'on' : '' }}"
-                    @if (request()->routeIs('admin.comments.*')) aria-current="page" @endif>
-                    Commentaires
-                </a>
-            @endcan
+            @php
+                $commentairesEnAttente = \App\Models\ArticleComment::where('approved', false)->count();
+            @endphp
+
+            <a href="{{ route('admin.comments.index') }}"
+                class="{{ request()->routeIs('admin.comments.*') ? 'on' : '' }}"
+                @if (request()->routeIs('admin.comments.*')) aria-current="page" @endif>
+                Commentaires
+                @if ($commentairesEnAttente > 0)
+                    <span class="n">{{ $commentairesEnAttente }}</span>
+                @endif
+            </a>
+        @endcan
             <a href="#">Rubriques</a>
             <a href="#">Mots-clés</a>
             <a href="#">Médias et documents</a>
