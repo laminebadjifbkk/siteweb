@@ -497,16 +497,22 @@
                                     <p class="fiche-siege">Siège de la Direction générale</p>
                                 @endif
 
-                                <ul class="fiche-zones" aria-label="Zone couverte">
+                                {{-- <ul class="fiche-zones" aria-label="Zone couverte">
                                     @foreach ($pole->regions as $zone)
-                                        <li>{{ $zone }}</li>
+                                    <li>{{ $zone }}</li>
                                     @endforeach
                                 </ul>
 
                                 <p class="fiche-confirmer">
                                     <em class="todo">[Zone couverte à confirmer]</em>
-                                </p>
-
+                                </p> --}}
+                                <ul class="fiche-zones" aria-label="Zone couverte">
+                                    @forelse ($pole->regions ?? [] as $zone)
+                                        <li>{{ $zone }}</li>
+                                    @empty
+                                        <li><em class="todo">[Zone couverte à confirmer]</em></li>
+                                    @endforelse
+                                </ul>
                                 <dl>
                                     <dt>Adresse</dt>
                                     <dd>
