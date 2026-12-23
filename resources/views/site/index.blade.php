@@ -39,6 +39,11 @@
 .offre-liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .offres-contact{margin:24px 0 0;text-align:center}
 </style>
+    <style>
+.hero-art .art-article{display:none;width:100%;max-width:460px;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:none}
+.hero-inner:has(.slide-article.active) .hero-art:has(.art-article) .art-logo{display:none}
+.hero-inner:has(.slide-article.active) .hero-art .art-article{display:block}
+</style>
 </head>
 
 <body>
@@ -66,7 +71,7 @@
         <div class="hero-ctas"><a href="{{ url('operateurs') }}" class="btn btn-solid">Devenir opérateur</a><a href="https://sigof.onfp.sn/login" rel="noopener" class="btn btn-outline">Espace SIGOF</a></div>
       </div>
       @if ($dernier)
-      <div class="hero-slide">
+      <div class="hero-slide slide-article">
         <div class="hero-tag"><span class="dot" style="background:var(--onfp-red)"></span> Dernier article · <time datetime="{{ $dernier->published_at->toDateString() }}">{{ $dernier->published_at->locale('fr')->isoFormat('D MMMM YYYY') }}</time></div>
         <h1>{{ $dernier->title }}</h1>
         <p class="lead">{{ \Illuminate\Support\Str::limit(strip_tags($dernier->excerpt ?: $dernier->body), 160) }}</p>
@@ -75,7 +80,12 @@
       @endif
       <div class="slide-dots" role="tablist" aria-label="Choisir une annonce"></div>
     </div>
-    <div class="hero-art"><img src="{{ asset('assets/img/logo-onfp.webp') }}" alt="Logo officiel de l'ONFP" width="320" height="333"></div>
+    <div class="hero-art">
+      <img class="art-logo" src="{{ asset('assets/img/logo-onfp.webp') }}" alt="Logo officiel de l'ONFP" width="320" height="333">
+      @if ($dernier && $dernier->featured_image)
+      <img class="art-article" src="{{ asset('storage/' . $dernier->featured_image) }}" alt="{{ $dernier->image_alt ?: $dernier->title }}">
+      @endif
+    </div>
   </div>
 </section>
         {{-- <section class="hero" aria-label="À la une">
