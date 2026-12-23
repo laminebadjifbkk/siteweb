@@ -386,7 +386,7 @@
                 ).join('');
             $('#sub').textContent = fmt(articles.length) + (articles.length > 1 ? ' articles au total' :
                 ' article au total');
-            $('#navn')if () .textContent = cnt('rev');
+
             /* lignes */
             const list = filtered(),
                 pages = Math.max(1, Math.ceil(list.length / PER));
