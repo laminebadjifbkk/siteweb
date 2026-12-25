@@ -31,8 +31,9 @@ class DatabaseSeeder extends Seeder
                 MediaPermissionsSeeder::class,
                 PagePermissionsSeeder::class,
                 PolePermissionsSeeder::class,
-                PermissionDetailsSeeder::class,
                 ContactPermissionsSeeder::class,
+                MessagePermissionsSeeder::class,
+                PermissionDetailsSeeder::class,
             ]);
         }
 }

@@ -72,6 +72,11 @@ class PermissionDetailsSeeder extends Seeder
                 'description' => 'Administrer les pôles territoriaux de l’ONFP.',
                 'module' => 'Pôles territoriaux',
             ],
+            'messages.manage' => [
+                'label' => 'Gérer les messages reçus',
+                'description' => 'Consulter, marquer comme lus et supprimer les messages envoyés par les visiteurs du site.',
+                'module' => 'Messages reçus',
+            ],
             'roles.manage' => [
                 'label' => 'Gérer les rôles et permissions',
                 'description' => 'Administrer les rôles et les autorisations des comptes.',

@@ -777,9 +777,23 @@
                     Pages institutionnelles
                 </a>
             @endcan
-            <a href="#">Équipe et contacts</a>
+            @can('contacts.manage')
+                <a href="{{ route('admin.contacts.index') }}"
+                class="{{ request()->routeIs('admin.contacts.*') ? 'on' : '' }}"
+                @if(request()->routeIs('admin.contacts.*')) aria-current="page" @endif>
+                    Équipe et contacts
+                </a>
+            @endcan
+
             <a href="#">Newsletter</a>
-            <a href="#">Messages reçus<span class="n">5</span></a>
+
+            @can('messages.manage')
+                <a href="{{ route('admin.messages.index') }}"
+                class="{{ request()->routeIs('admin.messages.*') ? 'on' : '' }}"
+                @if(request()->routeIs('admin.messages.*')) aria-current="page" @endif>
+                    Messages reçus
+                </a>
+            @endcan
             <small>Administration</small>
             @can('poles.manage')
                 <a href="{{ route('admin.poles.index') }}"

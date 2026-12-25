@@ -17,6 +17,9 @@ use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ContactController;
+use App\Http\Controllers\MessageController;
+use App\Http\Controllers\Admin\MessageController as AdminMessageController;
+use App\Http\Controllers\Admin\MessageReplyController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -36,6 +39,10 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/mentions-legales', 'mentionslegales')->name('mentions-legales');
     Route::get('/plan-du-site', 'plandusite')->name('plan-du-site');
 });
+
+Route::post('/contact/message', [MessageController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('messages.store');
 
 /* Recherche globale */
 Route::get('/recherche', [RechercheController::class, 'index'])
@@ -204,6 +211,27 @@ Route::middleware(['auth', 'verified', 'can:pages.manage'])
         Route::patch('/{comment}', 'approve')->name('approve');
         Route::delete('/{comment}', 'destroy')->name('destroy');
     });
+
+    /* Gestion des messages reçus */
+    Route::middleware(['auth', 'verified', 'can:messages.manage'])
+        ->prefix('admin/messages')
+        ->name('admin.messages.')
+        ->controller(AdminMessageController::class)
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/{message}', 'show')->name('show');
+            Route::patch('/{message}/toggle', 'toggle')->name('toggle');
+            Route::delete('/{message}', 'destroy')->name('destroy');
+            Route::post('/{message}/replies', [
+            MessageReplyController::class,
+            'store',
+        ])->name('replies.store');
+
+        Route::post('/{message}/replies/{reply}/retry', [
+            MessageReplyController::class,
+            'retry',
+        ])->name('replies.retry');
+        });
 
 /* Gestion des utilisateurs */
 Route::middleware(['auth', 'verified', 'can:users.manage'])
