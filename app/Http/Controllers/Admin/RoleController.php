@@ -8,7 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
-use Spatie\Permission\Models\Permission;
+/* use Spatie\Permission\Models\Permission; */
+use App\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 use Illuminate\Validation\ValidationException;
@@ -234,7 +235,7 @@ class RoleController extends Controller
     /**
      * Regroupement des permissions par module.
      */
-    private function permissionsByModule(): array
+    /* private function permissionsByModule(): array
     {
         $labels = [
             'articles' => 'Gestion des articles',
@@ -261,5 +262,23 @@ class RoleController extends Controller
         }
 
         return $grouped;
+    } */
+
+        /**
+     * Regroupement des permissions par module.
+     */
+    private function permissionsByModule(): array
+    {
+        return Permission::where('guard_name', 'web')
+            ->with('detail')
+            ->orderBy('name')
+            ->get()
+            ->groupBy(function ($permission) {
+                return $permission->detail?->module
+                    ?? ucfirst(explode('.', $permission->name)[0]);
+            })
+            ->sortKeys()
+            ->all();
     }
+
 }

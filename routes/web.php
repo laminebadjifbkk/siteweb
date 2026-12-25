@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\PermissionController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -152,6 +153,19 @@ Route::middleware(['auth', 'verified', 'can:pages.manage'])
                 Route::delete('/{role}', 'destroy')->name('destroy');
             });
 
+            /* Gestion des permissions */
+            Route::middleware(['auth', 'verified', 'can:roles.manage'])
+                ->prefix('admin/permissions')
+                ->name('admin.permissions.')
+                ->controller(PermissionController::class)
+                ->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('/create', 'create')->name('create');
+                    Route::post('/', 'store')->name('store');
+                    Route::get('/{permission}/edit', 'edit')->name('edit');
+                    Route::put('/{permission}', 'update')->name('update');
+                    Route::delete('/{permission}', 'destroy')->name('destroy');
+                });
             Route::get('/actualites/{slug}', [ArticlePublicController::class, 'show'])
             ->name('articles.show');
             Route::post('/actualites/{slug}/commentaires', [ArticlePublicController::class, 'commenter'])

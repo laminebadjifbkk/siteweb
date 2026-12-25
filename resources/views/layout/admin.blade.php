@@ -802,6 +802,12 @@
                     @if (request()->routeIs('admin.roles.*')) aria-current="page" @endif>
                     Rôles et permissions
                 </a>
+
+                <a href="{{ route('admin.permissions.index') }}"
+                    class="{{ request()->routeIs('admin.permissions.*') ? 'on' : '' }}"
+                    @if (request()->routeIs('admin.permissions.*')) aria-current="page" @endif>
+                    Permissions
+                </a>
             @endcan
             <a href="#">Paramètres</a>
         </nav>
