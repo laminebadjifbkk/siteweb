@@ -11,6 +11,7 @@ use App\Http\Controllers\ArticlePublicController;
 use App\Http\Controllers\RechercheController;
 use App\Http\Controllers\Admin\PoleController;
 use App\Http\Controllers\Admin\DomaineController;
+use App\Http\Controllers\Admin\TagController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -93,6 +94,20 @@ Route::middleware(['auth', 'verified', 'can:domaines.manage'])
         Route::put('/{domaine}', 'update')->name('update');
 
         Route::delete('/{domaine}', 'destroy')->name('destroy');
+    });
+
+    /* Gestion des mots-clés */
+Route::middleware(['auth', 'verified', 'can:tags.manage'])
+    ->prefix('admin/tags')
+    ->name('admin.tags.')
+    ->controller(TagController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{tag}/edit', 'edit')->name('edit');
+        Route::put('/{tag}', 'update')->name('update');
+        Route::delete('/{tag}', 'destroy')->name('destroy');
     });
 
             Route::get('/actualites/{slug}', [ArticlePublicController::class, 'show'])

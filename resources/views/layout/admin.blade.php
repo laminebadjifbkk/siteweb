@@ -749,13 +749,19 @@
             </a>
         @endcan
             @can('domaines.manage')
-    <a href="{{ route('admin.domaines.index') }}"
-       class="{{ request()->routeIs('admin.domaines.*') ? 'on' : '' }}"
-       @if (request()->routeIs('admin.domaines.*')) aria-current="page" @endif>
-        Rubriques
-    </a>
-@endcan
-            <a href="#">Mots-clés</a>
+                <a href="{{ route('admin.domaines.index') }}"
+                class="{{ request()->routeIs('admin.domaines.*') ? 'on' : '' }}"
+                @if (request()->routeIs('admin.domaines.*')) aria-current="page" @endif>
+                    Rubriques
+                </a>
+            @endcan
+            @can('tags.manage')
+                <a href="{{ route('admin.tags.index') }}"
+                class="{{ request()->routeIs('admin.tags.*') ? 'on' : '' }}"
+                @if (request()->routeIs('admin.tags.*')) aria-current="page" @endif>
+                    Mots-clés
+                </a>
+            @endcan
             <a href="#">Médias et documents</a>
             <small>Site</small>
             <a href="#">Pages institutionnelles</a>
