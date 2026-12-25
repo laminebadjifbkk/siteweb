@@ -714,7 +714,10 @@
 
 <body>
     <aside id="side">
-        <div class="brand"><i>◆</i> ONFP ADMIN</div>
+        <a href="{{ route('home') }}" class="brand">
+            {{-- <i>ONFP</i> --}}
+            <span>ONFP ADMIN</span>
+        </a>
         <nav aria-label="Navigation principale">
             <small>Publication</small>
             <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'on' : '' }}"

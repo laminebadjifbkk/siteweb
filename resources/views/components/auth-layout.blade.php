@@ -56,7 +56,7 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 </head>
 <body>
 <aside class="hero">
-    <div class="brand"><i>◆</i> ONFP ADMIN</div>
+    <div class="brand">ADMIN</div>
     <div>
         <h2>Gérez le contenu de votre site en toute simplicité</h2>
         <p>Rédigez, relisez et publiez vos articles, et suivez la fréquentation du site.</p>
@@ -67,7 +67,7 @@ input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
     <div class="top"><button class="ib" id="theme" type="button" aria-label="Changer de thème"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
     <div class="wrap">
         <section class="card">
-            <div class="brand m-brand"><i>◆</i> ONFP ADMIN</div>
+            <div class="brand m-brand">ADMIN</div>
             <h1>{{ $heading ?? $title }}</h1>
             @if ($subtitle)<p class="sub">{{ $subtitle }}</p>@endif
             @if (session('status') && session('status') !== 'verification-link-sent')
