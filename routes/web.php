@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\CommentController;
 use App\Http\Controllers\ArticlePublicController;
 use App\Http\Controllers\RechercheController;
 use App\Http\Controllers\Admin\PoleController;
+use App\Http\Controllers\Admin\DomaineController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -75,6 +76,24 @@ Route::middleware(['auth', 'verified', 'can:articles.view'])
         Route::patch('/{pole}/toggle', 'toggle')->name('toggle');
     });
 
+/* Gestion des rubriques */
+Route::middleware(['auth', 'verified', 'can:domaines.manage'])
+    ->prefix('admin/domaines')
+    ->name('admin.domaines.')
+    ->controller(DomaineController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+
+        Route::get('/create', 'create')->name('create');
+
+        Route::post('/', 'store')->name('store');
+
+        Route::get('/{domaine}/edit', 'edit')->name('edit');
+
+        Route::put('/{domaine}', 'update')->name('update');
+
+        Route::delete('/{domaine}', 'destroy')->name('destroy');
+    });
 
             Route::get('/actualites/{slug}', [ArticlePublicController::class, 'show'])
             ->name('articles.show');

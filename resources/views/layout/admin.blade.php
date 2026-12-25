@@ -748,7 +748,13 @@
                 @endif
             </a>
         @endcan
-            <a href="#">Rubriques</a>
+            @can('domaines.manage')
+    <a href="{{ route('admin.domaines.index') }}"
+       class="{{ request()->routeIs('admin.domaines.*') ? 'on' : '' }}"
+       @if (request()->routeIs('admin.domaines.*')) aria-current="page" @endif>
+        Rubriques
+    </a>
+@endcan
             <a href="#">Mots-clés</a>
             <a href="#">Médias et documents</a>
             <small>Site</small>
