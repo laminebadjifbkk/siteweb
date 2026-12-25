@@ -770,7 +770,13 @@
                 </a>
             @endcan
             <small>Site</small>
-            <a href="#">Pages institutionnelles</a>
+            @can('pages.manage')
+                <a href="{{ route('admin.pages.index') }}"
+                   class="{{ request()->routeIs('admin.pages.*') ? 'on' : '' }}"
+                   @if (request()->routeIs('admin.pages.*')) aria-current="page" @endif>
+                    Pages institutionnelles
+                </a>
+            @endcan
             <a href="#">Équipe et contacts</a>
             <a href="#">Newsletter</a>
             <a href="#">Messages reçus<span class="n">5</span></a>

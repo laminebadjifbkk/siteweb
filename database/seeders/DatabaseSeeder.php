@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
                 DomainePermissionsSeeder::class,
                 TagPermissionsSeeder::class,
                 MediaPermissionsSeeder::class,
+                PagePermissionsSeeder::class,
             ]);
         }
 }

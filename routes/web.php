@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\PoleController;
 use App\Http\Controllers\Admin\DomaineController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\PageController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -109,6 +110,21 @@ Route::middleware(['auth', 'verified', 'can:tags.manage'])
         Route::get('/{tag}/edit', 'edit')->name('edit');
         Route::put('/{tag}', 'update')->name('update');
         Route::delete('/{tag}', 'destroy')->name('destroy');
+    });
+
+/* Gestion des pages institutionnelles */
+Route::middleware(['auth', 'verified', 'can:pages.manage'])
+    ->prefix('admin/pages')
+    ->name('admin.pages.')
+    ->controller(PageController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{page}/edit', 'edit')->name('edit');
+        Route::put('/{page}', 'update')->name('update');
+        Route::patch('/{page}/toggle', 'toggle')->name('toggle');
+        Route::delete('/{page}', 'destroy')->name('destroy');
     });
 
     /* Gestion de la bibliothèque des médias */
