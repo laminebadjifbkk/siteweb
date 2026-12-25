@@ -166,7 +166,7 @@
                         </td>
 
                         <td>
-                            <div>{{ $pole->phone ?: '—' }}</div>
+                            <div>{{ $pole->phone ?: '-' }}</div>
                             <div class="muted">{{ $pole->email ?: 'Aucun e-mail' }}</div>
                         </td>
 

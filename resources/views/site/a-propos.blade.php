@@ -246,7 +246,7 @@
                             <li><span class="year"><em class="todo">[année]</em></span>
                                 <div>
                                     <h3><em class="todo">[Étape clé]</em></h3>
-                                    <p><em class="todo">[Réformes, extension du réseau régional, grands programmes —
+                                    <p><em class="todo">[Réformes, extension du réseau régional, grands programmes -
                                             à compléter]</em></p>
                                 </div>
                             </li>
@@ -282,7 +282,7 @@
                                     alt="Logo officiel de l'ONFP" width="240" height="250" style="width:240px">
                             </div>
                             <div class="prose">
-                                <p>Le logo de l'ONFP reprend les couleurs du drapeau national-vert, jaune et rouge —
+                                <p>Le logo de l'ONFP reprend les couleurs du drapeau national-vert, jaune et rouge -
                                     associées à l'orange historique de l'Office et au gris métallique. Il symbolise
                                     l'élan d'une jeunesse qualifiée et la transmission du savoir.</p>
                                 <p><a class="btn btn-outline btn-sm" href="{{ url('documentation') }}">Télécharger la charte

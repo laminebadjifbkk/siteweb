@@ -129,7 +129,7 @@
                 r: 'Événements',
                 a: 'Fatou Sow',
                 s: 'rev',
-                d: '—',
+                d: '-',
                 v: 0
             },
             {
@@ -137,7 +137,7 @@
                 r: 'Actualités',
                 a: 'Ibrahima Fall',
                 s: 'rev',
-                d: '—',
+                d: '-',
                 v: 0
             },
             {
@@ -153,7 +153,7 @@
                 r: 'Actualités',
                 a: 'Awa Diallo',
                 s: 'dra',
-                d: '—',
+                d: '-',
                 v: 0
             },
             {
@@ -285,7 +285,7 @@
             const q = $('#q').value.toLowerCase();
             const r = articles.filter(o => (st === 'all' || o.s === st) && (o.t + o.a + o.r).toLowerCase().includes(q));
             $('#rows').innerHTML = r.map(o =>
-                `<tr><td><a class="t" href="article-create.html">${o.t}</a><small>${o.r}</small></td><td>${o.a}</td><td><span class="tag s-${o.s}">${sl[o.s]}</span></td><td>${o.d}</td><td>${o.v?fmt(o.v):'—'}</td></tr>`
+                `<tr><td><a class="t" href="article-create.html">${o.t}</a><small>${o.r}</small></td><td>${o.a}</td><td><span class="tag s-${o.s}">${sl[o.s]}</span></td><td>${o.d}</td><td>${o.v?fmt(o.v):'-'}</td></tr>`
             ).join('');
             $('#none').hidden = r.length > 0
         }

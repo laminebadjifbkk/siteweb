@@ -31,9 +31,9 @@ class DashboardController extends Controller
             ->map(fn (Article $a) => [
                 't'   => $this->titre($a),
                 'r'   => $a->domaine->name ?? 'Sans domaine',
-                'a'   => $a->user->name ?? '—',
+                'a'   => $a->user->name ?? '-',
                 's'   => $this->statut($a),
-                'd'   => $a->published_at?->locale('fr')->isoFormat('D MMM YYYY') ?? '—',
+                'd'   => $a->published_at?->locale('fr')->isoFormat('D MMM YYYY') ?? '-',
                 'url' => Route::has('admin.articles.edit') ? route('admin.articles.edit', $a) : null,
             ])->values();
 
@@ -62,7 +62,7 @@ class DashboardController extends Controller
                 $a->published_at->format('j'),
                 $a->published_at->locale('fr')->isoFormat('MMM'),
                 $this->titre($a),
-                ($a->user->name ?? '—') . ' · ' . $a->published_at->format('H:i'),
+                ($a->user->name ?? '-') . ' · ' . $a->published_at->format('H:i'),
             ])->values();
 
         $recents = Article::with('user')->latest('updated_at')->limit(5)->get()

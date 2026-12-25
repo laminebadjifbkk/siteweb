@@ -402,7 +402,7 @@
             }
         }
 
-        /* Pagination — même présentation que le module Médias */
+        /* Pagination - même présentation que le module Médias */
         .media-pagination {
             display: flex;
             align-items: center;

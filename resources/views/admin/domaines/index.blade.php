@@ -150,7 +150,7 @@
                         </td>
 
                         <td>
-                            {{ $translations['en'] ?? '—' }}
+                            {{ $translations['en'] ?? '-' }}
                         </td>
 
                         <td>

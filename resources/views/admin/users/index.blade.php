@@ -245,7 +245,7 @@
                                 <span class="status unverified">En attente</span>
                             @endif
                         </td>
-                        <td>{{ $user->created_at?->format('d/m/Y') ?? '—' }}</td>
+                        <td>{{ $user->created_at?->format('d/m/Y') ?? '-' }}</td>
                         <td>
                             <div class="actions">
                                 <a class="sm" href="{{ route('admin.users.edit', $user) }}">Modifier</a>

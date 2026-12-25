@@ -38,7 +38,7 @@ class ArticleController extends Controller
                 'id' => $a->id,
                 't'  => $a->title,
                 'r'  => $a->domaine->name ?? 'Sans rubrique',
-                'a'  => $a->user->name ?? '—',
+                'a'  => $a->user->name ?? '-',
                 's'  => $statuses[$a->status] ?? 'dra',
                 'd'  => Carbon::parse($a->published_at ?? $a->created_at)->format('Y-m-d'),
                 'v'  => (int) ($a->views ?? 0),

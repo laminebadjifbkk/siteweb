@@ -333,7 +333,7 @@
             day: 'numeric',
             month: 'short',
             year: 'numeric'
-        }) : '—';
+        }) : '-';
 
         [...new Set(articles.map(o => o.r))].sort().forEach(c => $('#cat').insertAdjacentHTML('beforeend',
             '<option>' + esc(c) + '</option>'));
@@ -400,7 +400,7 @@
                 '<td>' + esc(o.a) + '</td>' +
                 '<td><span class="tag s-' + o.s + '">' + SL[o.s] + '</span></td>' +
                 '<td>' + day(o.d) + '</td>' +
-                '<td>' + (o.v ? fmt(o.v) : '—') + '</td>' +
+                '<td>' + (o.v ? fmt(o.v) : '-') + '</td>' +
                 '<td><div class="act"><a href="' + esc(o.u) + '">Modifier</a><button class="d" data-del="' + o.id +
                 '">Supprimer</button></div></td></tr>'
             ).join('');

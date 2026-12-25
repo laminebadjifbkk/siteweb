@@ -161,7 +161,7 @@
         color:var(--muted);
     }
 
-    /* Pagination — présentation identique au module Médias */
+    /* Pagination - présentation identique au module Médias */
 .media-pagination {
     display: flex;
     align-items: center;
