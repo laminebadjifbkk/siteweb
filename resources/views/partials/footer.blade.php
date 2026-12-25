@@ -122,43 +122,47 @@
                     de l'ONFP directement par e-mail.
                 </p>
 
+                {{-- <form class="newsletter" action="#" method="POST">
+
+                    @csrf
+
+                    <label class="sr-only" for="nl-email">
+                        Votre adresse e-mail
+                    </label>
+
+                    <input id="nl-email" type="email" name="email" placeholder="Votre adresse e-mail"
+                        autocomplete="email" required>
+
+                    <button class="btn btn-solid btn-sm" type="submit">
+                        S'inscrire
+                    </button>
+                </form> --}}
+
                 <form class="newsletter" action="{{ route('newsletter.subscribe') }}" method="POST">
+
                     @csrf
 
                     <label class="sr-only" for="nl-email-footer">
                         Votre adresse e-mail
                     </label>
 
-                    <input id="nl-email-footer" type="email" name="email" placeholder="Votre adresse e-mail"
+                    <input id="nl-email" type="email" name="email" placeholder="Votre adresse e-mail"
                         autocomplete="email" maxlength="254" required>
 
-                    <label for="nl-consent-footer" style="display:block;margin:10px 0;font-size:12px;">
-                        <input id="nl-consent-footer" type="checkbox" name="consent" value="1" required>
-                        J'accepte de recevoir les informations de l'ONFP par e-mail.
-                    </label>
+                    <div
+                        style="display:flex; align-items:flex-start; gap:8px; margin:10px 0; font-size:12px; line-height:1.5;">
+                        <input id="nl-consent-footer" type="checkbox" name="consent" value="1" required
+                            style="width:14px; height:14px; flex-shrink:0; margin:2px 0 0;">
 
+                        <label for="nl-consent-footer" style="margin:0;">
+                            J'accepte de recevoir les informations de l'ONFP par e-mail.
+                        </label>
+                    </div>
                     <button class="btn btn-solid btn-sm" type="submit">
                         S'inscrire
                     </button>
+
                 </form>
-
-                @if (session('newsletter_status'))
-                    <p role="status" style="font-size:13px;margin-top:10px;">
-                        {{ session('newsletter_status') }}
-                    </p>
-                @endif
-
-                @if (session('newsletter_error'))
-                    <p role="alert" style="font-size:13px;margin-top:10px;color:#b42318;">
-                        {{ session('newsletter_error') }}
-                    </p>
-                @endif
-
-                @if ($errors->has('email') || $errors->has('consent'))
-                    <p role="alert" style="font-size:13px;margin-top:10px;color:#b42318;">
-                        {{ $errors->first('email') ?: $errors->first('consent') }}
-                    </p>
-                @endif
 
                 <small>
                     Votre adresse sera utilisée uniquement
