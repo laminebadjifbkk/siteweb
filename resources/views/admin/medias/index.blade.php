@@ -401,6 +401,67 @@
                 justify-content: center;
             }
         }
+
+        /* Pagination — même présentation que le module Médias */
+        .media-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 15px 20px;
+            border-top: 1px solid var(--line);
+        }
+
+        .media-pagination-info {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .media-pagination-links {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .media-page-link {
+            min-width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 9px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 12px;
+            text-decoration: none;
+            transition: all .2s ease;
+        }
+
+        .media-page-link:hover:not(.disabled):not(.active) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .media-page-link.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            font-weight: 700;
+        }
+
+        .media-page-link.disabled {
+            opacity: .4;
+            pointer-events: none;
+        }
+
+        @media (max-width: 420px) {
+            .media-pagination {
+                justify-content: center;
+            }
+        }
     </style>
 @endpush
 

@@ -161,38 +161,68 @@
         color:var(--muted);
     }
 
-    .pagination {margin-top:18px}
+    /* Pagination — présentation identique au module Médias */
+.media-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding: 15px 20px;
+    border-top: 1px solid var(--line);
+}
 
-    .pagination nav {
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        gap:12px;
-        flex-wrap:wrap;
+.media-pagination-info {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.media-pagination-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.media-page-link {
+    min-width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.media-page-link:hover:not(.disabled):not(.active) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.media-page-link.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    font-weight: 700;
+}
+
+.media-page-link.disabled {
+    opacity: .4;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .media-pagination {
+        justify-content: center;
     }
-
-    .pagination nav div {
-        display:flex;
-        gap:5px;
-        align-items:center;
-        flex-wrap:wrap;
-    }
-
-    .pagination a,
-    .pagination span {
-        padding:6px 10px;
-        border:1px solid var(--line);
-        border-radius:6px;
-        font-size:13px;
-    }
-
-    .pagination [aria-current=page] span {
-        background:var(--ink);
-        color:var(--bg);
-        border-color:var(--ink);
-    }
-
-    .pagination [aria-disabled=true] span {opacity:.4}
+}
 
     @media(max-width:700px) {
         .permissions-tools input,
@@ -322,9 +352,52 @@
         </table>
     </div>
 
-    <div class="pagination">
-        {{ $permissions->links('vendor.pagination.onfp') }}
+   {{-- Pagination personnalisée --}}
+@if ($permissions->hasPages())
+    <div class="media-pagination">
+
+        <div class="media-pagination-info">
+            Affichage de
+            {{ $permissions->firstItem() }}
+            à
+            {{ $permissions->lastItem() }}
+            sur
+            {{ $permissions->total() }}
+            permissions
+        </div>
+
+        <div class="media-pagination-links">
+
+            {{-- Précédent --}}
+            <a href="{{ $permissions->previousPageUrl() ?? '#' }}"
+               class="media-page-link {{ $permissions->onFirstPage() ? 'disabled' : '' }}"
+               aria-label="Page précédente">
+                ‹
+            </a>
+
+            {{-- Numéros de pages --}}
+            @for (
+                $pageNumber = max(1, $permissions->currentPage() - 2);
+                $pageNumber <= min($permissions->lastPage(), $permissions->currentPage() + 2);
+                $pageNumber++
+            )
+                <a href="{{ $permissions->url($pageNumber) }}"
+                   class="media-page-link {{ $pageNumber === $permissions->currentPage() ? 'active' : '' }}"
+                   @if ($pageNumber === $permissions->currentPage()) aria-current="page" @endif>
+                    {{ $pageNumber }}
+                </a>
+            @endfor
+
+            {{-- Suivant --}}
+            <a href="{{ $permissions->nextPageUrl() ?? '#' }}"
+               class="media-page-link {{ $permissions->hasMorePages() ? '' : 'disabled' }}"
+               aria-label="Page suivante">
+                ›
+            </a>
+
+        </div>
     </div>
+@endif
 
 </div>
 @endsection
