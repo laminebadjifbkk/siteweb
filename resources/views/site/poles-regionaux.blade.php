@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pôles régionaux-ONFP</title>
+    <title>Pôles territoires-ONFP</title>
     <meta name="description"
         content="Les huit pôles régionaux de l'ONFP : Dakar, Nord, Nord-Est, Est, Sud, Centre, Thiès, Diourbel-Louga. Adresses et contacts.">
     <meta name="theme-color" content="#00853F">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ONFP-Office National de Formation Professionnelle">
-    <meta property="og:title" content="Pôles régionaux-ONFP">
+    <meta property="og:title" content="Pôles territoires-ONFP">
     <meta property="og:description"
         content="Les huit pôles régionaux de l'ONFP : Dakar, Nord, Nord-Est, Est, Sud, Centre, Thiès, Diourbel-Louga. Adresses et contacts.">
     <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
@@ -302,7 +302,7 @@
                             <li><a href="{{ url('/a-propos') }}">Présentation & gouvernance</a></li>
                             <li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li>
                             <li><a href="{{ url('missions') }}">Nos missions</a></li>
-                            <li><a href="{{ route('poles-regionaux') }}">Pôles régionaux</a></li>
+                            <li><a href="{{ route('poles-regionaux') }}">Pôles territoires</a></li>
                             <li><a href="{{ url('documentation') }}">Documentation</a></li>
                         </ul>
                     </li>
@@ -356,7 +356,7 @@
                     <ul>
                         <li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li>
                         <li><a href="{{ url('missions') }}">Nos missions</a></li>
-                        <li><a href="{{ route('poles-regionaux') }}">Pôles régionaux</a></li>
+                        <li><a href="{{ route('poles-regionaux') }}">Pôles territoires</a></li>
                         <li><a href="{{ url('documentation') }}">Documentation</a></li>
                     </ul>
                 </li>
@@ -396,7 +396,7 @@
                     <ol>
                         <li><a href="{{ url('/') }}">Accueil</a></li>
                         <li><a href="{{ url('/a-propos') }}">L'ONFP</a></li>
-                        <li aria-current="page">Pôles régionaux</li>
+                        <li aria-current="page">Pôles territoires</li>
                     </ol>
                 </nav>
                 <h1>Nos pôles régionaux</h1>
@@ -597,7 +597,7 @@
                 <h4>L'ONFP</h4>
                 <a href="{{ url('/a-propos') }}">Présentation</a>
                 <a href="{{ url('missions') }}">Nos missions</a>
-                <a href="{{ route('poles-regionaux') }}">Pôles régionaux</a>
+                <a href="{{ route('poles-regionaux') }}">Pôles territoires</a>
                 <a href="actualites.html">Actualités</a>
                 <a href="{{ url('marches-publics') }}">Marchés publics</a>
             </div>

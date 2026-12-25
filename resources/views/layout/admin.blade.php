@@ -761,7 +761,7 @@
                 <a href="{{ route('admin.poles.index') }}"
                     class="{{ request()->routeIs('admin.poles.*') ? 'on' : '' }}"
                     @if (request()->routeIs('admin.poles.*')) aria-current="page" @endif>
-                    Pôles régionaux
+                    Pôles territoires
                 </a>
             @endcan
             @can('users.manage')

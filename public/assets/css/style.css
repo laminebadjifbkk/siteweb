@@ -369,7 +369,7 @@ fieldset legend{padding:0 6px;font-family:var(--font-title);font-size:18px;font-
 .alert.info{background:rgba(253,185,19,.14);border-color:rgba(201,143,0,.4);color:#6B4C00;}
 [hidden]{display:none !important;}
 
-/* ---------- 23. Pôles régionaux ---------- */
+/* ---------- 23. Pôles territoires ---------- */
 .map-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start;}
 .map-svg{width:100%;height:auto;background:var(--paper-dim);border:1px solid var(--line);border-radius:var(--radius);}
 .map-svg .pin{cursor:pointer;}

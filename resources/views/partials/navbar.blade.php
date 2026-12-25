@@ -216,7 +216,7 @@
                         <li><a href="{{ url('/a-propos') }}">Présentation & gouvernance</a></li>
                         <li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li>
                         <li><a href="{{ url('missions') }}">Nos missions</a></li>
-                        <li><a href="{{ url('poles-regionaux') }}">Pôles régionaux</a></li>
+                        <li><a href="{{ url('poles-regionaux') }}">Pôles territoires</a></li>
                         <li><a href="{{ url('documentation') }}">Documentation</a></li>
                     </ul>
                 </li>
@@ -287,7 +287,7 @@
                 <ul>
                     <li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li>
                     <li><a href="{{ url('missions')}}">Nos missions</a></li>
-                    <li><a href="{{ url('poles-regionaux') }}">Pôles régionaux</a></li>
+                    <li><a href="{{ url('poles-regionaux') }}">Pôles territoires</a></li>
                     <li><a href="{{ url('documentation') }}">Documentation</a></li>
                 </ul>
             </li>

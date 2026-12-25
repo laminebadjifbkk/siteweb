@@ -1,7 +1,7 @@
 @extends('layout.admin')
 
-@section('title', 'Administration-Pôles régionaux')
-@section('heading', 'Pôles régionaux')
+@section('title', 'Administration-Pôles territoires')
+@section('heading', 'Pôles territoires')
 @section('subtitle')
     {{ $poles->count() }} {{ $poles->count() > 1 ? 'pôles enregistrés' : 'pôle enregistré' }}
 @endsection

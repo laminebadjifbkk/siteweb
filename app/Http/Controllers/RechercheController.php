@@ -38,7 +38,7 @@ class RechercheController extends Controller
                 'keywords' => 'étude recherche formation certification',
             ],
             [
-                'title' => 'Pôles régionaux',
+                'title' => 'Pôles territoires',
                 'description' => 'Présentation des pôles régionaux de l’ONFP.',
                 'url' => route('poles-regionaux'),
                 'keywords' => 'Saint-Louis Matam Tambacounda Ziguinchor Kaolack Thiès',

@@ -61,7 +61,7 @@
                             <li><a href="{{ url('/a-propos') }}">Présentation & gouvernance</a></li>
                             <li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li>
                             <li><a href="{{ url('missions') }}">Nos missions</a></li>
-                            <li><a href="{{ route('poles-regionaux') }}">Pôles régionaux</a></li>
+                            <li><a href="{{ route('poles-regionaux') }}">Pôles territoires</a></li>
                             <li><a href="{{ url('documentation') }}">Documentation</a></li>
                         </ul>
                     </li>
@@ -115,7 +115,7 @@
                     <ul>
                         <li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li>
                         <li><a href="{{ url('missions') }}">Nos missions</a></li>
-                        <li><a href="{{ route('poles-regionaux') }}">Pôles régionaux</a></li>
+                        <li><a href="{{ route('poles-regionaux') }}">Pôles territoires</a></li>
                         <li><a href="{{ url('documentation') }}">Documentation</a></li>
                     </ul>
                 </li>
@@ -402,7 +402,7 @@
                 <h4>L'ONFP</h4>
                 <a href="{{ url('/a-propos') }}">Présentation</a>
                 <a href="{{ url('missions') }}">Nos missions</a>
-                <a href="{{ route('poles-regionaux') }}">Pôles régionaux</a>
+                <a href="{{ route('poles-regionaux') }}">Pôles territoires</a>
                 <a href="actualites.html">Actualités</a>
                 <a href="{{ url('marches-publics') }}">Marchés publics</a>
             </div>

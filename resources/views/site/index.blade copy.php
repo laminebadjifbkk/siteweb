@@ -98,7 +98,7 @@
             <a href="https://sigof.onfp.sn/login">Formations</a>
              {{-- <a href="{{ url('inscription') }}">Pré-inscription</a>
             <a href="{{ url('certification') }}#verifier">Vérifier un titre</a> --}}
-            <a href="{{ route('poles-regionaux') }}">Pôles régionaux</a>
+            <a href="{{ route('poles-regionaux') }}">Pôles territoires</a>
         </nav>
 
         <div class="container stats">
@@ -114,7 +114,7 @@
                 </div>
                 <div class="stat">
                     <div class="num">7</div>
-                    <div class="lbl">Pôles régionaux couvrant le territoire national</div>
+                    <div class="lbl">Pôles territoires couvrant le territoire national</div>
                 </div>
                 {{-- <div class="stat">
                     <div class="num"><em class="todo">[chiffre]</em></div>

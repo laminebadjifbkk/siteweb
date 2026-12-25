@@ -43,6 +43,33 @@
 .hero-art .art-article{display:none;width:100%;max-width:460px;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:none}
 .hero-inner:has(.slide-article.active) .hero-art:has(.art-article) .art-logo{display:none}
 .hero-inner:has(.slide-article.active) .hero-art .art-article{display:block}
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: #fff;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.socials a svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.socials a:hover {
+    color: #F28500;
+    transform: translateY(-2px);
+}
 </style>
 </head>
 
@@ -158,7 +185,7 @@
             <a href="https://sigof.onfp.sn/login">Formations</a>
              {{-- <a href="{{ url('inscription') }}">Pré-inscription</a>
             <a href="{{ url('certification') }}#verifier">Vérifier un titre</a> --}}
-            <a href="{{ route('poles-regionaux') }}">Pôles régionaux</a>
+            <a href="{{ route('poles-regionaux') }}">Pôles territoires</a>
         </nav>
 
         <div class="container stats">
@@ -174,7 +201,7 @@
                 </div>
                 <div class="stat">
                     <div class="num">8</div>
-                    <div class="lbl">Pôles régionaux couvrant le territoire national</div>
+                    <div class="lbl">Pôles territoires couvrant le territoire national</div>
                 </div>
                 {{-- <div class="stat">
                     <div class="num"><em class="todo">[chiffre]</em></div>
@@ -195,7 +222,7 @@
         <p>Certification, renforcement de capacités, dans des métiers proches de vos besoins.</p>
         <h4>Comment y accéder</h4>
         <ol><li>Connectez-vous.</li><li>Sans compte, créer un compte.</li></ol>
-        <div class="offre-liens"><a class="btn btn-green btn-sm" href="https://sigof.onfp.sn/login">Formations</a><a class="btn btn-outline btn-sm" href="{{ route('poles-regionaux') }}">Pôles régionaux</a></div>
+        <div class="offre-liens"><a class="btn btn-green btn-sm" href="https://sigof.onfp.sn/login">Formations</a><a class="btn btn-outline btn-sm" href="{{ route('poles-regionaux') }}">Pôles territoires</a></div>
       </article>
       <article class="offre">
         <p class="offre-public">Professionnels et titulaires d'un titre</p>

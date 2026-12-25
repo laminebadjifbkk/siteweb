@@ -18,17 +18,60 @@
             </p>
 
             <div class="socials">
-                <a href="#" aria-label="Facebook" title="Facebook">
-                    {{-- SVG Facebook existant --}}
+                {{-- Facebook --}}
+                <a href="https://www.facebook.com/profile.php?id=61566912421177" target="_blank"
+                    rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5v3.1h2.8v8h3.2z" />
+                    </svg>
                 </a>
-                <a href="#" aria-label="LinkedIn" title="LinkedIn">
-                    {{-- SVG LinkedIn existant --}}
+
+                {{-- LinkedIn --}}
+                <a href="https://www.linkedin.com/company/104719756/admin/dashboard/" target="_blank"
+                    rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M5.2 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM3.7 8.5h3v11.8h-3zM9 8.5h2.9v1.6h.1c.4-.8 1.4-1.9 3.3-1.9 3.5 0 4.1 2.3 4.1 5.2v6.9h-3v-6.1c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3v6.2H9z" />
+                    </svg>
                 </a>
-                <a href="#" aria-label="X" title="X">
-                    {{-- SVG X existant --}}
+
+                {{-- X --}}
+                <a href="https://x.com/ONFP_Officiel/" target="_blank" rel="noopener noreferrer" aria-label="X"
+                    title="X">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.2L5.7 22H2.5l7.3-8.4L1.9 2h6.4l4.5 6.7L18.9 2zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z" />
+                    </svg>
                 </a>
-                <a href="#" aria-label="YouTube" title="YouTube">
-                    {{-- SVG YouTube existant --}}
+
+                {{-- YouTube --}}
+                <a href="https://www.youtube.com/@CelluleCommunicationONFP" target="_blank" rel="noopener noreferrer"
+                    aria-label="YouTube" title="YouTube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.7V8.3l6.3 3.7z" />
+                    </svg>
+                </a>
+
+                {{-- Instagram --}}
+                <a href="https://www.instagram.com/onfp.sn/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                    title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor"
+                            stroke-width="2" />
+                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+                        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                    </svg>
+                </a>
+
+                {{-- WhatsApp --}}
+                <a href="https://wa.me/221772911838" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                    title="WhatsApp">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor"
+                            d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.5-8.4zM12.1 21.7a9.9 9.9 0 0 1-5.1-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 1 1 8.6 4.7zm5.4-7.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.8-3.3-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.3s1 2.6 1.2 2.8c.1.2 2 3.1 4.8 4.3 1.8.8 2.5.9 3.4.8.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.5-.4z" />
+                    </svg>
                 </a>
             </div>
         </div>
@@ -38,7 +81,7 @@
             <h4>L'ONFP</h4>
             <a href="{{ url('/a-propos') }}">Présentation</a>
             <a href="{{ url('missions') }}">Nos missions</a>
-            <a href="{{ url('poles-regionaux') }}">Pôles régionaux</a>
+            <a href="{{ url('poles-regionaux') }}">Pôles territoires</a>
             <a href="{{ url('actualites') }}">Actualités</a>
             <a href="{{ url('marches-publics') }}">Marchés publics</a>
         </div>
@@ -68,7 +111,7 @@
                 Dakar, Sénégal
             </span>
 
-            <a href="tel:+221338279251">+221 33 827 92 51</a>
+            <a href="tel:+221338279251">(+221) 33 827 92 51 / 77 291 18 38</a>
             <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
 
             <div class="footer-newsletter">
