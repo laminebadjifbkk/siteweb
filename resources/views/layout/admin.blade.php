@@ -788,11 +788,19 @@
                     Pôles territoires
                 </a>
             @endcan
-            @can('users.manage')
+           @can('users.manage')
                 <a href="{{ route('admin.users.index') }}"
                     class="{{ request()->routeIs('admin.users.*') ? 'on' : '' }}"
                     @if (request()->routeIs('admin.users.*')) aria-current="page" @endif>
-                    Utilisateurs et rôles
+                    Utilisateurs
+                </a>
+            @endcan
+
+            @can('roles.manage')
+                <a href="{{ route('admin.roles.index') }}"
+                    class="{{ request()->routeIs('admin.roles.*') ? 'on' : '' }}"
+                    @if (request()->routeIs('admin.roles.*')) aria-current="page" @endif>
+                    Rôles et permissions
                 </a>
             @endcan
             <a href="#">Paramètres</a>

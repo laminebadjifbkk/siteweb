@@ -70,7 +70,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         foreach ($roles as $roleName => $rolePermissions) {
             $role = Role::findOrCreate($roleName, 'web');
-            $role->syncPermissions($rolePermissions);
+            $role->givePermissionTo($rolePermissions);
         }
 
         $superAdmin = User::find(1);

@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
                 TagPermissionsSeeder::class,
                 MediaPermissionsSeeder::class,
                 PagePermissionsSeeder::class,
+                PolePermissionsSeeder::class,
             ]);
         }
 }

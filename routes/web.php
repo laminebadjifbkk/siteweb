@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\DomaineController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\RoleController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -136,6 +137,20 @@ Route::middleware(['auth', 'verified', 'can:pages.manage'])
             Route::get('/', 'index')->name('index');
         });
 
+
+        /* Gestion des rôles et permissions */
+        Route::middleware(['auth', 'verified', 'can:roles.manage'])
+            ->prefix('admin/roles')
+            ->name('admin.roles.')
+            ->controller(RoleController::class)
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{role}/edit', 'edit')->name('edit');
+                Route::put('/{role}', 'update')->name('update');
+                Route::delete('/{role}', 'destroy')->name('destroy');
+            });
 
             Route::get('/actualites/{slug}', [ArticlePublicController::class, 'show'])
             ->name('articles.show');
