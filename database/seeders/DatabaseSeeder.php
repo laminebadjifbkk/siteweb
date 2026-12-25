@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
                 PagePermissionsSeeder::class,
                 PolePermissionsSeeder::class,
                 PermissionDetailsSeeder::class,
+                ContactPermissionsSeeder::class,
             ]);
         }
 }

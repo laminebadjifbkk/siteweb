@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\ContactController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -166,6 +167,30 @@ Route::middleware(['auth', 'verified', 'can:pages.manage'])
                     Route::put('/{permission}', 'update')->name('update');
                     Route::delete('/{permission}', 'destroy')->name('destroy');
                 });
+
+
+                /* Gestion de l'équipe et des contacts */
+            Route::middleware(['auth', 'verified', 'can:contacts.manage'])
+                ->prefix('admin/contacts')
+                ->name('admin.contacts.')
+                ->controller(ContactController::class)
+                ->group(function () {
+                    Route::get('/', 'index')->name('index');
+
+                    Route::get('/create', 'create')->name('create');
+
+                    Route::post('/', 'store')->name('store');
+
+                    Route::get('/{contact}/edit', 'edit')->name('edit');
+
+                    Route::put('/{contact}', 'update')->name('update');
+
+                    Route::patch('/{contact}/toggle', 'toggle')->name('toggle');
+
+                    Route::delete('/{contact}', 'destroy')->name('destroy');
+                });
+
+
             Route::get('/actualites/{slug}', [ArticlePublicController::class, 'show'])
             ->name('articles.show');
             Route::post('/actualites/{slug}/commentaires', [ArticlePublicController::class, 'commenter'])
