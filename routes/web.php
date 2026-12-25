@@ -12,6 +12,7 @@ use App\Http\Controllers\RechercheController;
 use App\Http\Controllers\Admin\PoleController;
 use App\Http\Controllers\Admin\DomaineController;
 use App\Http\Controllers\Admin\TagController;
+use App\Http\Controllers\Admin\MediaController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -109,6 +110,16 @@ Route::middleware(['auth', 'verified', 'can:tags.manage'])
         Route::put('/{tag}', 'update')->name('update');
         Route::delete('/{tag}', 'destroy')->name('destroy');
     });
+
+    /* Gestion de la bibliothèque des médias */
+    Route::middleware(['auth', 'verified', 'can:medias.manage'])
+        ->prefix('admin/medias')
+        ->name('admin.medias.')
+        ->controller(MediaController::class)
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+        });
+
 
             Route::get('/actualites/{slug}', [ArticlePublicController::class, 'show'])
             ->name('articles.show');
