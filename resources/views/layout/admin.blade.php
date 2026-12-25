@@ -762,7 +762,13 @@
                     Mots-clés
                 </a>
             @endcan
-            <a href="#">Médias et documents</a>
+            @can('medias.manage')
+                <a href="{{ route('admin.medias.index') }}"
+                class="{{ request()->routeIs('admin.medias.*') ? 'on' : '' }}"
+                @if (request()->routeIs('admin.medias.*')) aria-current="page" @endif>
+                    Médias et documents
+                </a>
+            @endcan
             <small>Site</small>
             <a href="#">Pages institutionnelles</a>
             <a href="#">Équipe et contacts</a>
