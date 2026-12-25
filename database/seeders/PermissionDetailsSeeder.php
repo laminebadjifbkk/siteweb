@@ -77,6 +77,11 @@ class PermissionDetailsSeeder extends Seeder
                 'description' => 'Consulter, marquer comme lus et supprimer les messages envoyés par les visiteurs du site.',
                 'module' => 'Messages reçus',
             ],
+            'newsletter.manage' => [
+                'label' => 'Gérer la newsletter',
+                'description' => 'Gérer les abonnés, les campagnes, leur programmation et le suivi des envois.',
+                'module' => 'Newsletter',
+            ],
             'roles.manage' => [
                 'label' => 'Gérer les rôles et permissions',
                 'description' => 'Administrer les rôles et les autorisations des comptes.',

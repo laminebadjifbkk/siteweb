@@ -98,6 +98,11 @@ class ContactController extends Controller
             ->with('success', 'La fiche a été modifiée avec succès.');
     }
 
+    public function show(Contact $contact): View
+    {
+        return view('admin.contacts.show', compact('contact'));
+    }
+
     public function toggle(Contact $contact): RedirectResponse
     {
         $contact->update([

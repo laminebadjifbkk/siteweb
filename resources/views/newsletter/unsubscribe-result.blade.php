@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Désinscription - ONFP</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+</head>
+<body>
+    <main style="max-width:650px;margin:80px auto;padding:30px 20px;text-align:center;">
+        <img
+            src="{{ asset('assets/img/ONFP_logo_header.svg') }}"
+            alt="Logo ONFP"
+            style="width:100px;height:auto;margin-bottom:25px;"
+        >
+
+        <h1>Désinscription effectuée</h1>
+
+        <p>
+            Votre demande a été prise en compte.
+            Vous ne recevrez plus les campagnes de la newsletter ONFP.
+        </p>
+
+        <a href="{{ route('home') }}" class="btn btn-solid" style="display:inline-block;margin-top:20px;">
+            Retour au site
+        </a>
+    </main>
+</body>
+</html>

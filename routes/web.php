@@ -20,6 +20,8 @@ use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\Admin\MessageController as AdminMessageController;
 use App\Http\Controllers\Admin\MessageReplyController;
+use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\Admin\NewsletterController as AdminNewsletterController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -192,6 +194,8 @@ Route::middleware(['auth', 'verified', 'can:pages.manage'])
 
                     Route::put('/{contact}', 'update')->name('update');
 
+                    Route::get('/{contact}', 'show')->name('show');
+
                     Route::patch('/{contact}/toggle', 'toggle')->name('toggle');
 
                     Route::delete('/{contact}', 'destroy')->name('destroy');
@@ -233,26 +237,77 @@ Route::middleware(['auth', 'verified', 'can:pages.manage'])
         ])->name('replies.retry');
         });
 
-/* Gestion des utilisateurs */
-Route::middleware(['auth', 'verified', 'can:users.manage'])
-    ->prefix('admin/users')
-    ->name('admin.users.')
-    ->controller(UserController::class)
-    ->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::get('/create', 'create')->name('create');
-        Route::post('/', 'store')->name('store');
-        Route::get('/{user}/edit', 'edit')->name('edit');
-        Route::put('/{user}', 'update')->name('update');
-        Route::delete('/{user}', 'destroy')->name('destroy');
-        Route::post('/{user}/resend-password-link', 'resendPasswordLink')->name('resend-password-link');
-    });
 
-/* Profil */
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
+        /* Newsletter publique */
+        Route::prefix('newsletter')->name('newsletter.')->group(function () {
+            Route::post('/inscription', [NewsletterController::class, 'subscribe'])
+                ->middleware('throttle:5,1')
+                ->name('subscribe');
+
+            Route::get('/confirmer/{token}', [NewsletterController::class, 'confirm'])
+                ->middleware(['signed', 'throttle:10,1'])
+                ->name('confirm');
+
+            Route::get('/desinscription/{token}', [NewsletterController::class, 'unsubscribeForm'])
+                ->middleware('throttle:10,1')
+                ->name('unsubscribe.form');
+
+            Route::post('/desinscription/{token}', [NewsletterController::class, 'unsubscribe'])
+                ->middleware('throttle:5,1')
+                ->name('unsubscribe');
+        });
+
+
+        /* Gestion de la newsletter */
+        Route::middleware(['auth', 'verified', 'can:newsletter.manage'])
+            ->prefix('admin/newsletter')
+            ->name('admin.newsletter.')
+            ->controller(AdminNewsletterController::class)
+            ->group(function () {
+
+                Route::get('/', 'index')->name('index');
+
+                Route::get('/abonnes', 'subscribers')->name('subscribers');
+
+                Route::get('/campagnes/create', 'create')->name('create');
+
+                Route::post('/campagnes', 'store')->name('store');
+
+                Route::get('/campagnes/{campaign}/edit', 'edit')->name('edit');
+
+                Route::put('/campagnes/{campaign}', 'update')->name('update');
+
+                Route::get('/campagnes/{campaign}/preview', 'preview')->name('preview');
+
+                Route::post('/campagnes/{campaign}/preparer', 'prepare')->name('prepare');
+
+                Route::post('/campagnes/{campaign}/lancer', 'launch')->name('launch');
+
+                Route::post('/campagnes/{campaign}/relancer', 'retry')->name('retry');
+
+                Route::get('/campagnes/{campaign}', 'show')->name('show');
+            });
+
+        /* Gestion des utilisateurs */
+        Route::middleware(['auth', 'verified', 'can:users.manage'])
+            ->prefix('admin/users')
+            ->name('admin.users.')
+            ->controller(UserController::class)
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{user}/edit', 'edit')->name('edit');
+                Route::put('/{user}', 'update')->name('update');
+                Route::delete('/{user}', 'destroy')->name('destroy');
+                Route::post('/{user}/resend-password-link', 'resendPasswordLink')->name('resend-password-link');
+            });
+
+        /* Profil */
+        Route::middleware('auth')->group(function () {
+            Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+            Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+            Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+        });
 
 require __DIR__.'/auth.php';

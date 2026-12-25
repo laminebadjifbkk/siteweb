@@ -55,8 +55,8 @@
                 </a>
 
                 {{-- Instagram --}}
-                <a href="https://www.instagram.com/onfp.sn/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                    title="Instagram">
+                <a href="https://www.instagram.com/onfp.sn/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram" title="Instagram">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor"
                             stroke-width="2" />
@@ -122,21 +122,43 @@
                     de l'ONFP directement par e-mail.
                 </p>
 
-                <form class="newsletter" action="#" method="POST">
-
+                <form class="newsletter" action="{{ route('newsletter.subscribe') }}" method="POST">
                     @csrf
 
-                    <label class="sr-only" for="nl-email">
+                    <label class="sr-only" for="nl-email-footer">
                         Votre adresse e-mail
                     </label>
 
-                    <input id="nl-email" type="email" name="email" placeholder="Votre adresse e-mail"
-                        autocomplete="email" required>
+                    <input id="nl-email-footer" type="email" name="email" placeholder="Votre adresse e-mail"
+                        autocomplete="email" maxlength="254" required>
+
+                    <label for="nl-consent-footer" style="display:block;margin:10px 0;font-size:12px;">
+                        <input id="nl-consent-footer" type="checkbox" name="consent" value="1" required>
+                        J'accepte de recevoir les informations de l'ONFP par e-mail.
+                    </label>
 
                     <button class="btn btn-solid btn-sm" type="submit">
                         S'inscrire
                     </button>
                 </form>
+
+                @if (session('newsletter_status'))
+                    <p role="status" style="font-size:13px;margin-top:10px;">
+                        {{ session('newsletter_status') }}
+                    </p>
+                @endif
+
+                @if (session('newsletter_error'))
+                    <p role="alert" style="font-size:13px;margin-top:10px;color:#b42318;">
+                        {{ session('newsletter_error') }}
+                    </p>
+                @endif
+
+                @if ($errors->has('email') || $errors->has('consent'))
+                    <p role="alert" style="font-size:13px;margin-top:10px;color:#b42318;">
+                        {{ $errors->first('email') ?: $errors->first('consent') }}
+                    </p>
+                @endif
 
                 <small>
                     Votre adresse sera utilisée uniquement

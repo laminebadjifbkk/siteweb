@@ -33,6 +33,8 @@ class DatabaseSeeder extends Seeder
                 PolePermissionsSeeder::class,
                 ContactPermissionsSeeder::class,
                 MessagePermissionsSeeder::class,
+                MessagePermissionsSeeder::class,
+                NewsletterPermissionsSeeder::class,
                 PermissionDetailsSeeder::class,
             ]);
         }
