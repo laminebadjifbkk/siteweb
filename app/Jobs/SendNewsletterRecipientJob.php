@@ -5,11 +5,13 @@ namespace App\Jobs;
 use App\Mail\NewsletterCampaignMail;
 use App\Models\NewsletterCampaign;
 use App\Models\NewsletterRecipient;
+use App\Models\NewsletterSubscriber;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
@@ -17,11 +19,10 @@ class SendNewsletterRecipientJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    /**
-     * Une tentative par job : les erreurs sont enregistrées
-     * pour permettre une relance contrôlée depuis l'administration.
-     */
     public int $tries = 1;
+    public int $timeout = 60;
+
+    public bool $failOnTimeout = true;
 
     public function __construct(
         public int $recipientId
@@ -29,55 +30,87 @@ class SendNewsletterRecipientJob implements ShouldQueue
 
     public function handle(): void
     {
-        $recipient = NewsletterRecipient::with([
-            'campaign',
-            'subscriber',
-        ])->find($this->recipientId);
+        /*
+         * Réservation atomique du destinataire.
+         * Un second job concurrent ne pourra pas réserver
+         * un destinataire déjà passé à "sending".
+         */
+        $claim = DB::transaction(function () {
+            $recipient = NewsletterRecipient::query()
+                ->lockForUpdate()
+                ->find($this->recipientId);
 
-        if (! $recipient || ! $recipient->campaign || ! $recipient->subscriber) {
-            return;
-        }
+            if (! $recipient) {
+                return 'missing';
+            }
 
-        // Ne jamais renvoyer un message déjà distribué.
-        if (in_array($recipient->status, ['sent', 'skipped'], true)) {
-            return;
-        }
+            if (! in_array($recipient->status, ['pending', 'queued'], true)) {
+                return 'ignored';
+            }
 
-        $campaign = $recipient->campaign;
-        $subscriber = $recipient->subscriber;
+            $campaign = NewsletterCampaign::query()
+                ->lockForUpdate()
+                ->find($recipient->campaign_id);
 
-        // Une campagne doit avoir été explicitement mise en file.
-        if (! in_array($campaign->status, ['queued', 'sending'], true)) {
-            return;
-        }
+            if (! $campaign || ! in_array($campaign->status, ['queued', 'sending'], true)) {
+                return 'ignored';
+            }
 
-        // Vérification au dernier moment du consentement.
-        if (! $subscriber->isConfirmed()) {
+            $subscriber = NewsletterSubscriber::query()
+                ->lockForUpdate()
+                ->find($recipient->subscriber_id);
+
+            if (! $subscriber || ! $subscriber->isConfirmed()) {
+                $recipient->update([
+                    'status' => 'skipped',
+                    'error' => 'Abonné non confirmé ou désinscrit avant l’envoi.',
+                ]);
+
+                return 'skipped';
+            }
+
             $recipient->update([
-                'status' => 'skipped',
-                'error' => 'Abonné non confirmé ou désinscrit avant l’envoi.',
+                'status' => 'sending',
+                'attempts' => $recipient->attempts + 1,
+                'error' => null,
             ]);
 
-            $this->updateCampaignProgress($campaign);
+            $campaign->update([
+                'status' => 'sending',
+                'started_at' => $campaign->started_at ?? now(),
+                'completed_at' => null,
+            ]);
 
+            return 'claimed';
+        });
+
+        if ($claim === 'missing' || $claim === 'ignored') {
             return;
         }
 
-        $recipient->update([
-            'status' => 'sending',
-            'attempts' => $recipient->attempts + 1,
-            'error' => null,
-        ]);
+        $campaign = NewsletterCampaign::find(
+            NewsletterRecipient::whereKey($this->recipientId)->value('campaign_id')
+        );
 
-        $campaign->update([
-            'status' => 'sending',
-            'started_at' => $campaign->started_at ?? now(),
-            'completed_at' => null,
-        ]);
+        if (! $campaign) {
+            return;
+        }
+
+        if ($claim === 'skipped') {
+            $this->updateCampaignProgress($campaign);
+            return;
+        }
+
+        $recipient = NewsletterRecipient::with('subscriber')
+            ->find($this->recipientId);
+
+        if (! $recipient || ! $recipient->subscriber) {
+            return;
+        }
 
         try {
             $unsubscribeUrl = route('newsletter.unsubscribe.form', [
-                'token' => $subscriber->unsubscribeToken(),
+                'token' => $recipient->subscriber->unsubscribeToken(),
             ]);
 
             Mail::to($recipient->email)->send(
@@ -104,30 +137,53 @@ class SendNewsletterRecipientJob implements ShouldQueue
         $this->updateCampaignProgress($campaign);
     }
 
+
     /**
-     * Met à jour l'état global lorsque tous les destinataires
-     * ont terminé leur traitement.
+     * Finalisation protégée contre les mises à jour concurrentes.
      */
     private function updateCampaignProgress(NewsletterCampaign $campaign): void
     {
-        $activeCount = $campaign->recipients()
-            ->whereIn('status', ['pending', 'queued', 'sending'])
-            ->count();
+        DB::transaction(function () use ($campaign) {
+            $lockedCampaign = NewsletterCampaign::query()
+                ->lockForUpdate()
+                ->find($campaign->id);
 
-        if ($activeCount > 0) {
-            return;
-        }
+            if (! $lockedCampaign) {
+                return;
+            }
 
-        $failedCount = $campaign->recipients()
-            ->where('status', 'failed')
-            ->count();
+            if (! in_array($lockedCampaign->status, ['queued', 'sending'], true)) {
+                return;
+            }
 
-        $campaign->update([
-            'status' => $failedCount > 0 ? 'failed' : 'sent',
-            'completed_at' => now(),
-            'last_error' => $failedCount > 0
-                ? $failedCount . ' destinataire(s) en échec. Une relance est possible.'
-                : null,
-        ]);
+            $activeCount = $lockedCampaign->recipients()
+                ->whereIn('status', ['pending', 'queued', 'sending'])
+                ->count();
+
+            if ($activeCount > 0) {
+                return;
+            }
+
+            $failedCount = $lockedCampaign->recipients()
+                ->where('status', 'failed')
+                ->count();
+
+            $uncertainCount = $lockedCampaign->recipients()
+                ->where('status', 'uncertain')
+                ->count();
+
+            $problemCount = $failedCount + $uncertainCount;
+
+            $lockedCampaign->update([
+                'status' => $problemCount > 0 ? 'failed' : 'sent',
+                'completed_at' => now(),
+                'last_error' => $problemCount > 0
+                    ? $failedCount . ' échec(s) confirmé(s), '
+                        . $uncertainCount . ' résultat(s) SMTP incertain(s). '
+                        . 'Les résultats incertains ne sont pas relançables automatiquement.'
+                    : null,
+            ]);
+        });
     }
+
 }

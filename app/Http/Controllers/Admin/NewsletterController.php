@@ -117,6 +117,7 @@ class NewsletterController extends Controller
             'sent' => $campaign->recipients()->where('status', 'sent')->count(),
             'failed' => $campaign->recipients()->where('status', 'failed')->count(),
             'skipped' => $campaign->recipients()->where('status', 'skipped')->count(),
+            'uncertain' => $campaign->recipients()->where('status', 'uncertain')->count(),
         ];
 
         return view('admin.newsletter.show', compact(
@@ -282,9 +283,9 @@ class NewsletterController extends Controller
      * Relance uniquement les destinataires en échec.
      * Les destinataires déjà envoyés ne sont jamais relancés.
      */
-    public function retry(NewsletterCampaign $campaign)
+   public function retry(NewsletterCampaign $campaign)
     {
-        $retryCount = DB::transaction(function () use ($campaign) {
+        $recipientIds = DB::transaction(function () use ($campaign) {
             $lockedCampaign = NewsletterCampaign::query()
                 ->lockForUpdate()
                 ->findOrFail($campaign->id);
@@ -295,18 +296,19 @@ class NewsletterController extends Controller
                 ]);
             }
 
-            $failedCount = $lockedCampaign->recipients()
+            $recipientIds = $lockedCampaign->recipients()
                 ->where('status', 'failed')
-                ->count();
+                ->lockForUpdate()
+                ->pluck('id')
+                ->all();
 
-            if ($failedCount === 0) {
+            if (count($recipientIds) === 0) {
                 throw ValidationException::withMessages([
                     'campaign' => 'Aucun destinataire en échec à relancer.',
                 ]);
             }
 
-            $lockedCampaign->recipients()
-                ->where('status', 'failed')
+            NewsletterRecipient::whereIn('id', $recipientIds)
                 ->update([
                     'status' => 'queued',
                     'error' => null,
@@ -319,24 +321,19 @@ class NewsletterController extends Controller
                 'last_error' => null,
             ]);
 
-            $lockedCampaign->recipients()
-                ->where('status', 'queued')
-                ->select('id')
-                ->chunkById(500, function ($recipients) {
-                    foreach ($recipients as $recipient) {
-                        SendNewsletterRecipientJob::dispatch($recipient->id)
-                            ->afterCommit();
-                    }
-                });
-
-            return $failedCount;
+            return $recipientIds;
         });
+
+        foreach ($recipientIds as $recipientId) {
+            SendNewsletterRecipientJob::dispatch($recipientId);
+        }
 
         return redirect()
             ->route('admin.newsletter.show', $campaign)
             ->with(
                 'success',
-                $retryCount . ' destinataire(s) replacé(s) dans la file d’attente.'
+                count($recipientIds) . ' destinataire(s) replacé(s) dans la file d’attente.'
             );
     }
+
 }

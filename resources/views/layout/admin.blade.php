@@ -785,7 +785,13 @@
                 </a>
             @endcan
 
-            <a href="#">Newsletter</a>
+            @can('newsletter.manage')
+                <a href="{{ route('admin.newsletter.index') }}"
+                class="{{ request()->routeIs('admin.newsletter.*') ? 'on' : '' }}"
+                @if(request()->routeIs('admin.newsletter.*')) aria-current="page" @endif>
+                    Newsletter
+                </a>
+            @endcan
 
             @can('messages.manage')
                 <a href="{{ route('admin.messages.index') }}"

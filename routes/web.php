@@ -248,6 +248,10 @@ Route::middleware(['auth', 'verified', 'can:pages.manage'])
                 ->middleware(['signed', 'throttle:10,1'])
                 ->name('confirm');
 
+            Route::post('/confirmer/{token}', [NewsletterController::class, 'confirmStore'])
+                ->middleware(['signed', 'throttle:5,1'])
+                ->name('confirm.store');
+
             Route::get('/desinscription/{token}', [NewsletterController::class, 'unsubscribeForm'])
                 ->middleware('throttle:10,1')
                 ->name('unsubscribe.form');

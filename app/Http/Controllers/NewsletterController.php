@@ -6,8 +6,10 @@ use App\Mail\NewsletterConfirmationMail;
 use App\Models\NewsletterSubscriber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -33,7 +35,6 @@ class NewsletterController extends Controller
 
         $subscriber = NewsletterSubscriber::where('email', $email)->first();
 
-        // Une adresse déjà confirmée ne doit pas être réinscrite.
         if ($subscriber && $subscriber->isConfirmed()) {
             return back()->with(
                 'newsletter_status',
@@ -48,26 +49,17 @@ class NewsletterController extends Controller
             $subscriber->email = $email;
         }
 
-        // Une nouvelle inscription ou une nouvelle demande
-        // après désinscription nécessite un nouveau consentement.
         $subscriber->status = 'pending';
         $subscriber->consent_at = now();
         $subscriber->confirmed_at = null;
         $subscriber->unsubscribed_at = null;
         $subscriber->confirmation_token_hash = hash('sha256', $token);
-
-        if (! $subscriber->unsubscribe_token_hash) {
-            $subscriber->unsubscribe_token_hash = hash(
-                'sha256',
-                Str::random(64)
-            );
-        }
-
         $subscriber->source = 'site_web';
+
         $subscriber->save();
 
         try {
-            $confirmationUrl = \Illuminate\Support\Facades\URL::temporarySignedRoute(
+            $confirmationUrl = URL::temporarySignedRoute(
                 'newsletter.confirm',
                 now()->addHours(24),
                 ['token' => $token]
@@ -95,7 +87,9 @@ class NewsletterController extends Controller
     }
 
     /**
-     * Confirmer l'adresse à partir du lien reçu par e-mail.
+     * Afficher la page de confirmation.
+     *
+     * Cette méthode GET ne modifie jamais l'inscription.
      */
     public function confirm(Request $request, string $token): View
     {
@@ -108,26 +102,69 @@ class NewsletterController extends Controller
             return view('newsletter.confirm-result', [
                 'success' => false,
                 'message' => 'Ce lien est invalide, expiré ou a déjà été utilisé.',
+                'confirmationRequired' => false,
+                'token' => null,
             ]);
         }
 
-        $subscriber->status = 'confirmed';
-        $subscriber->confirmed_at = now();
-        $subscriber->confirmation_token_hash = null;
+        return view('newsletter.confirm-result', [
+            'success' => false,
+            'message' => 'Votre adresse e-mail est en attente de confirmation. Cliquez sur le bouton ci-dessous pour finaliser votre inscription.',
+            'confirmationRequired' => true,
+            'token' => $token,
+        ]);
+    }
 
-        // Le jeton stable sera utilisé dans les campagnes.
-        $unsubscribeToken = $subscriber->unsubscribeToken();
+    /**
+     * Confirmer effectivement l'inscription après action volontaire.
+     */
+    public function confirmStore(Request $request, string $token): View
+    {
+        $subscriber = DB::transaction(function () use ($token) {
+            $lockedSubscriber = NewsletterSubscriber::query()
+                ->where(
+                    'confirmation_token_hash',
+                    hash('sha256', $token)
+                )
+                ->lockForUpdate()
+                ->first();
 
-        $subscriber->unsubscribe_token_hash = hash(
-            'sha256',
-            $unsubscribeToken
-        );
+            if (! $lockedSubscriber || $lockedSubscriber->status !== 'pending') {
+                return null;
+            }
 
-        $subscriber->save();
+            $lockedSubscriber->status = 'confirmed';
+            $lockedSubscriber->confirmed_at = now();
+            $lockedSubscriber->unsubscribed_at = null;
+            $lockedSubscriber->confirmation_token_hash = null;
+
+            // Jeton stable utilisé dans les liens de désinscription.
+            $unsubscribeToken = $lockedSubscriber->unsubscribeToken();
+
+            $lockedSubscriber->unsubscribe_token_hash = hash(
+                'sha256',
+                $unsubscribeToken
+            );
+
+            $lockedSubscriber->save();
+
+            return $lockedSubscriber;
+        });
+
+        if (! $subscriber) {
+            return view('newsletter.confirm-result', [
+                'success' => false,
+                'message' => 'Ce lien est invalide, expiré ou a déjà été utilisé.',
+                'confirmationRequired' => false,
+                'token' => null,
+            ]);
+        }
 
         return view('newsletter.confirm-result', [
             'success' => true,
             'message' => 'Votre adresse e-mail est maintenant confirmée. Vous recevrez les actualités et informations de l’ONFP.',
+            'confirmationRequired' => false,
+            'token' => null,
         ]);
     }
 
@@ -157,20 +194,31 @@ class NewsletterController extends Controller
      */
     public function unsubscribe(Request $request, string $token): View
     {
-        $subscriber = NewsletterSubscriber::where(
-            'unsubscribe_token_hash',
-            hash('sha256', $token)
-        )->first();
+        $subscriber = DB::transaction(function () use ($token) {
+            $lockedSubscriber = NewsletterSubscriber::query()
+                ->where(
+                    'unsubscribe_token_hash',
+                    hash('sha256', $token)
+                )
+                ->lockForUpdate()
+                ->first();
+
+            if (! $lockedSubscriber) {
+                return null;
+            }
+
+            if ($lockedSubscriber->status !== 'unsubscribed') {
+                $lockedSubscriber->status = 'unsubscribed';
+                $lockedSubscriber->unsubscribed_at = now();
+                $lockedSubscriber->confirmation_token_hash = null;
+                $lockedSubscriber->save();
+            }
+
+            return $lockedSubscriber;
+        });
 
         if (! $subscriber) {
             throw new NotFoundHttpException();
-        }
-
-        if ($subscriber->status !== 'unsubscribed') {
-            $subscriber->status = 'unsubscribed';
-            $subscriber->unsubscribed_at = now();
-            $subscriber->confirmation_token_hash = null;
-            $subscriber->save();
         }
 
         return view('newsletter.unsubscribe-result');
