@@ -13,11 +13,12 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use App\Support\HtmlContentSanitizer;
 
 class ArticleController extends Controller
 {
     /** Balises autorisées dans le contenu de l'éditeur (le reste est retiré). */
-    private const ALLOWED_TAGS = '<p><div><br><h2><h3><ul><ol><li><blockquote><a><b><strong><i><em><u>';
+    /* private const ALLOWED_TAGS = '<p><div><br><h2><h3><ul><ol><li><blockquote><a><b><strong><i><em><u>'; */
 
     public function index(): View
     {
@@ -195,40 +196,12 @@ class ArticleController extends Controller
         })->all();
     }
 
-    /** Ne garde que les balises autorisées, sans attributs (sauf les liens sûrs). */
+        /**
+     * Nettoie le contenu HTML avec le service commun.
+     */
     public static function nettoyer(?string $html): string
     {
-        $html = strip_tags($html ?? '', self::ALLOWED_TAGS);
-        if (trim($html) === '') {
-            return '';
-        }
-
-        $doc = new \DOMDocument();
-        $avant = libxml_use_internal_errors(true);
-        $doc->loadHTML('<?xml encoding="UTF-8"><body>' . $html . '</body>');
-        libxml_clear_errors();
-        libxml_use_internal_errors($avant);
-
-        $body = $doc->getElementsByTagName('body')->item(0);
-
-        foreach ($body->getElementsByTagName('*') as $element) {
-            foreach (iterator_to_array($element->attributes) as $attribut) {
-                $lienSur = $element->nodeName === 'a'
-                    && $attribut->nodeName === 'href'
-                    && preg_match('#^(https?://|mailto:)#i', $attribut->nodeValue);
-
-                if (! $lienSur) {
-                    $element->removeAttribute($attribut->nodeName);
-                }
-            }
-        }
-
-        $propre = '';
-        foreach ($body->childNodes as $noeud) {
-            $propre .= $doc->saveHTML($noeud);
-        }
-
-        return $propre;
+        return HtmlContentSanitizer::clean($html);
     }
 
     /** Slug unique : mon-titre, mon-titre-2, mon-titre-3… */

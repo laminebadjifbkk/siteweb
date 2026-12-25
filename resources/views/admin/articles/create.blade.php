@@ -526,35 +526,24 @@ id="saved">{{ $article->exists ? 'Dernière modification : ' . $article->updated
                                 value="{{ old('slug', $article->slug) }}">
                         </div>
                     </div>
-                    <div class="f" data-f="body"><span class="lb">Contenu</span>
-                        <div>
-                            <div class="tb" role="toolbar" aria-label="Mise en forme">
-                                <button type="button" data-c="bold" title="Gras"><b>G</b></button>
-                                <button type="button" data-c="italic" title="Italique"><i
-                                        style="font-style:italic">I</i></button>
-                                <button type="button" data-c="underline" title="Souligné"><u>S</u></button><i></i>
-                                <button type="button" data-b="h2" title="Titre 2">H2</button>
-                                <button type="button" data-b="h3" title="Titre 3">H3</button>
-                                <button type="button" data-b="p" title="Paragraphe">¶</button><i></i>
-                                <button type="button" data-c="insertUnorderedList" title="Liste à puces">•
-                                    Liste</button>
-                                <button type="button" data-c="insertOrderedList" title="Liste numérotée">1.
-                                    Liste</button>
-                                <button type="button" data-b="blockquote" title="Citation">❝</button><i></i>
-                                <button type="button" id="lnk" title="Lien">Lien</button>
-                                <button type="button" data-c="removeFormat"
-                                    title="Effacer la mise en forme">Effacer</button>
-                                <button type="button" data-c="undo" title="Annuler">↶</button>
-                                <button type="button" data-c="redo" title="Rétablir">↷</button>
-                            </div>
-                            <div class="ed" id="ed" contenteditable="true" role="textbox" aria-multiline="true"
-                                aria-label="Contenu de l'article" data-ph="Écrivez votre article ici…"></div>
-                            <div class="stats"><span id="wc">0 mot</span><span id="rt">Lecture : 0
-                                    min</span></div>
-                        </div>
-                        <input type="hidden" name="body" id="body"><span class="err">Le contenu ne
-                            peut pas être vide.</span>
+
+                    <div class="f" data-f="body">
+                        @include('admin.components.rich-editor', [
+                            'id' => 'ed',
+                            'name' => 'body',
+                            'value' => $body,
+                            'label' => 'Contenu de l’article',
+                            'placeholder' => 'Écrivez votre article ici…',
+                            'required' => true,
+                            'stats' => true,
+                            'wordCountId' => 'wc',
+                            'readingTimeId' => 'rt',
+                            'inputId' => 'body',
+                        ])
+
+                        <span class="err">Le contenu ne peut pas être vide.</span>
                     </div>
+
                     <div class="f">
                         <div class="row"><label for="exc">Extrait</label><span class="hint" id="excn">0 /
                                 200</span></div>
@@ -730,51 +719,6 @@ id="saved">{{ $article->exists ? 'Dernière modification : ' . $article->updated
         const slugify = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '');
         const status = () => document.querySelector('[name=status]:checked').value;
-
-        /* Contenu existant */
-        ed.innerHTML = {{ \Illuminate\Support\Js::from($body) }};
-
-        /* Titre -> slug */
-        $('#title').oninput = e => {
-            if (!slugEdited) $('#slug').value = slugify(e.target.value);
-            seo()
-        };
-        $('#slug').oninput = e => {
-            slugEdited = true;
-            e.target.value = slugify(e.target.value);
-            seo()
-        };
-
-        /* Éditeur */
-        document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
-            ed.focus();
-            document.execCommand(b.dataset.c);
-            count()
-        });
-        document.querySelectorAll('[data-b]').forEach(b => b.onclick = () => {
-            ed.focus();
-            document.execCommand('formatBlock', false, b.dataset.b);
-            count()
-        });
-        $('#lnk').onclick = () => {
-            const u = prompt('Adresse du lien (https://…)');
-            if (u && /^(https?:|mailto:)/i.test(u)) {
-                ed.focus();
-                document.execCommand('createLink', false, u)
-            } else if (u) toast('Le lien doit commencer par https://')
-        };
-        ed.addEventListener('paste', e => {
-            e.preventDefault();
-            document.execCommand('insertText', false, e.clipboardData.getData('text/plain'))
-        });
-
-        function count() {
-            const t = ed.innerText.trim(),
-                n = t ? t.split(/\s+/).length : 0;
-            $('#wc').textContent = n + (n > 1 ? ' mots' : ' mot');
-            $('#rt').textContent = 'Lecture : ' + Math.max(n ? 1 : 0, Math.round(n / 220)) + ' min'
-        }
-        ed.oninput = count;
 
         /* Compteurs et SEO */
         function meter(id, len, max, warn) {

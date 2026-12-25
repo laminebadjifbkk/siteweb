@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use App\Support\HtmlContentSanitizer;
 
 class PageController extends Controller
 {
@@ -189,6 +190,15 @@ class PageController extends Controller
 
             'status' => ['required', 'in:draft,published'],
         ]);
+
+        // Nettoyage sécurisé des contenus HTML français et anglais.
+        $data['content_fr'] = HtmlContentSanitizer::clean(
+            $data['content_fr']
+        );
+
+        $data['content_en'] = HtmlContentSanitizer::clean(
+            $data['content_en'] ?? ''
+        );
 
         $data['slug_fr'] = Str::slug(
             $data['slug_fr'] ?: $data['title_fr']

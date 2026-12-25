@@ -230,22 +230,19 @@
                         @enderror
                     </div>
 
-                    <div class="page-field">
-                        <label for="content_{{ $locale }}">
-                            Contenu {{ $locale === 'fr' ? '*' : '' }}
-                        </label>
-
-                        <textarea
-                            id="content_{{ $locale }}"
-                            name="content_{{ $locale }}"
-                            class="page-content"
-                            rows="14"
-                            placeholder="Rédigez le contenu de la page..."
-                            {{ $locale === 'fr' ? 'required' : '' }}>{{ old('content_'.$locale, $fields['content'][$locale] ?? '') }}</textarea>
-
-                        <small class="page-help">
-                            Zone de rédaction en texte brut pour cette première version.
-                        </small>
+                                        <div class="page-field">
+                        @include('admin.components.rich-editor', [
+                            'id' => 'page_content_' . $locale,
+                            'name' => 'content_' . $locale,
+                            'inputId' => 'page_content_' . $locale . '_input',
+                            'value' => \App\Support\HtmlContentSanitizer::clean(
+                                old('content_' . $locale, $fields['content'][$locale] ?? '')
+                            ),
+                            'label' => 'Contenu ' . $language . ($locale === 'fr' ? ' *' : ''),
+                            'placeholder' => 'Rédigez le contenu de la page...',
+                            'required' => $locale === 'fr',
+                            'stats' => false,
+                        ])
 
                         @error('content_'.$locale)
                             <div class="page-error">{{ $message }}</div>
