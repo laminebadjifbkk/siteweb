@@ -10,6 +10,7 @@ class ArticleImage extends Model
     protected $fillable = [
         'article_id',
         'path',
+        'original_name',
     ];
 
     public function article(): BelongsTo

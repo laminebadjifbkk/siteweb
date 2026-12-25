@@ -129,10 +129,16 @@ class ArticleController extends Controller
 
         $ancienneImage = $article->featured_image;
         $image = $ancienneImage;
+        $imageOriginalName = $article->featured_image_original_name;
+
         if ($request->hasFile('image')) {
-            $image = $request->file('image')->store('articles/images', 'public');
+            $fichierImage = $request->file('image');
+
+            $image = $fichierImage->store('articles/images', 'public');
+            $imageOriginalName = $fichierImage->getClientOriginalName();
         } elseif ($request->boolean('remove_image')) {
             $image = null;
+            $imageOriginalName = null;
         }
 
         $article->fill([
@@ -150,6 +156,7 @@ class ArticleController extends Controller
             'comments_enabled' => $request->boolean('comments'),
             'seo_index'        => $request->boolean('index'),
             'featured_image'   => $image,
+            'featured_image_original_name' => $imageOriginalName,
             'image_alt'        => $data['image_alt'] ?? null,
             'meta_title'       => $data['meta_title'] ?? null,
             'meta_description' => $data['meta_description'] ?? null,
@@ -167,7 +174,10 @@ class ArticleController extends Controller
         }
 
         foreach ($request->file('photos', []) as $fichier) {
-            $article->images()->create(['path' => $fichier->store('articles/galerie', 'public')]);
+            $article->images()->create([
+                'path' => $fichier->store('articles/galerie', 'public'),
+                'original_name' => $fichier->getClientOriginalName(),
+            ]);
         }
 
         $article->tags()->sync($this->idsDesTags($data['tags'] ?? []));

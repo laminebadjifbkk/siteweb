@@ -551,7 +551,8 @@
                             {{-- Aperçu --}}
                             <div class="media-preview">
                                 @if (str_starts_with($media['mime_type'] ?? '', 'image/'))
-                                    <img src="{{ $media['url'] }}" alt="{{ $media['name'] }}" loading="lazy">
+                                    {{-- <img src="{{ $media['url'] }}" alt="{{ $media['name'] }}" loading="lazy"> --}}
+                                    <img src="{{ $media['url'] }}" alt="Aperçu du média" loading="lazy">
                                 @elseif (($media['mime_type'] ?? '') === 'application/pdf')
                                     <div class="media-file-icon">
                                         📕

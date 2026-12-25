@@ -14,6 +14,7 @@ class Article extends Model
     protected $fillable = [
         'user_id', 'domaine_id', 'title', 'slug', 'excerpt', 'body',
         'meta_title', 'meta_description', 'image_alt', 'featured_image',
+        'featured_image_original_name',
         'status', 'published_at', 'visibility', 'password',
         'featured', 'comments_enabled', 'seo_index', 'source_url', 'video_url',
     ];

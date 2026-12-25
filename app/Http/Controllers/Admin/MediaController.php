@@ -44,7 +44,7 @@ class MediaController extends Controller
 
                 $medias->push([
                     'path' => $path,
-                    'name' => basename($path),
+                    'name' => $article->featured_image_original_name ?: 'Image sans nom original',
                     'category' => 'featured',
                     'category_label' => 'Image principale',
                     'article' => $article,
@@ -78,7 +78,7 @@ class MediaController extends Controller
 
                 $medias->push([
                     'path' => $path,
-                    'name' => basename($path),
+                    'name' => $image->original_name ?: 'Photo sans nom original',
                     'category' => 'gallery',
                     'category_label' => 'Photo de galerie',
                     'article' => $article,
@@ -114,7 +114,7 @@ class MediaController extends Controller
 
                 $medias->push([
                     'path' => $path,
-                    'name' => $attachment->original_name ?: basename($path),
+                    'name' => $attachment->original_name ?: 'Document sans nom original',
                     'category' => 'document',
                     'category_label' => 'Document',
                     'article' => $article,
@@ -166,7 +166,7 @@ class MediaController extends Controller
 
                 $medias->push([
                     'path' => $path,
-                    'name' => basename($path),
+                    'name' => 'Fichier non associé',
                     'category' => in_array($extension, ['pdf', 'doc', 'docx', 'xls', 'xlsx'])
                         ? 'document'
                         : 'unattached',
