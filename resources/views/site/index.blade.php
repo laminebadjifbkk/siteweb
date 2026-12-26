@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ONFP - Office national de Formation professionnelle</title>
+    {{-- <title>ONFP - Office national de Formation professionnelle</title>
     <meta name="description"
         content="L'Office national de Formation professionnelle du Sénégal : formations qualifiantes et certifiantes, certification, études, opérateurs et pôles régionaux.">
     <meta name="theme-color" content="#00853F">
@@ -20,7 +20,15 @@
     <link rel="icon" href="{{ asset('storage/' . $siteSettings['site_favicon']) }}">
 @endif
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon-32.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}"> --}}
+
+    @include('partials.seo-meta', [
+        'seoTitle' => 'ONFP - Office National de Formation Professionnelle',
+        'seoDescription' => 'L’Office National de Formation Professionnelle du Sénégal : formations qualifiantes et certifiantes, certification, études, opérateurs et pôles régionaux.',
+        'seoCanonical' => 'https://www.onfp.sn/',
+        'seoType' => 'website',
+    ])
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link

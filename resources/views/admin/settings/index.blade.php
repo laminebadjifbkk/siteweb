@@ -613,6 +613,119 @@
                 </div>
             </section>
 
+            {{-- SEO --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">11</span>
+                    <h2>Référencement SEO</h2>
+                </div>
+
+                <p>
+                    Configurez les informations utilisées par les moteurs de recherche
+                    et les plateformes de partage pour présenter le site institutionnel.
+                </p>
+
+                <div class="settings-grid">
+
+                    <div class="settings-field full">
+                        <label for="site_meta_title">Titre SEO par défaut</label>
+                        <input type="text" id="site_meta_title" name="site_meta_title"
+                            value="{{ old('site_meta_title', $settings['site_meta_title']) }}" maxlength="180"
+                            placeholder="ONFP | Office National de Formation Professionnelle">
+                        <span class="settings-help">
+                            Titre général utilisé lorsque la page ne possède pas son propre titre SEO.
+                        </span>
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_meta_description">Description SEO par défaut</label>
+                        <textarea id="site_meta_description" name="site_meta_description" rows="3" maxlength="320"
+                            placeholder="Présentez brièvement l'institution et ses missions.">{{ old('site_meta_description', $settings['site_meta_description']) }}</textarea>
+                        <span class="settings-help">
+                            Description générale utilisée en l'absence d'une description propre à la page.
+                        </span>
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_canonical_base">URL canonique de référence</label>
+                        <input type="url" id="site_canonical_base" name="site_canonical_base"
+                            value="{{ old('site_canonical_base', $settings['site_canonical_base']) }}" maxlength="255"
+                            required placeholder="https://www.onfp.sn">
+                        <span class="settings-help">
+                            Adresse officielle du site. Ne pas ajouter de chemin de page ni de barre oblique finale.
+                            Cette adresse reste indépendante de l'environnement local.
+                        </span>
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_og_title">Titre de partage par défaut</label>
+                        <input type="text" id="site_og_title" name="site_og_title"
+                            value="{{ old('site_og_title', $settings['site_og_title']) }}" maxlength="180"
+                            placeholder="ONFP - Formation professionnelle au Sénégal">
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_og_description">Description de partage par défaut</label>
+                        <textarea id="site_og_description" name="site_og_description" rows="3" maxlength="320"
+                            placeholder="Texte affiché lors du partage des pages.">{{ old('site_og_description', $settings['site_og_description']) }}</textarea>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_og_image">Image de partage (Open Graph)</label>
+                        <input type="file" id="site_og_image" name="site_og_image" accept=".jpg,.jpeg,.png,.webp">
+                        <span class="settings-help">
+                            JPG, JPEG, PNG ou WebP. Taille maximale : 4 Mo.
+                            Format conseillé : 1200 × 630 pixels.
+                        </span>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Image de partage actuellement enregistrée</label>
+                        <div class="settings-preview">
+                            @if (!empty($settings['site_og_image']))
+                                <img src="{{ asset('storage/' . $settings['site_og_image']) }}" alt="Image Open Graph actuelle">
+                            @else
+                                <span class="settings-help">
+                                    Aucune image de partage enregistrée.
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="settings-field full">
+                        <label>Autoriser l'indexation du site</label>
+
+                        <label style="display:flex;align-items:center;gap:10px;font-weight:400;">
+                            <input type="hidden" name="site_allow_indexing" value="0">
+                            <input type="checkbox" name="site_allow_indexing" id="site_allow_indexing" value="1"
+                                style="width:auto;" @checked((bool) old('site_allow_indexing', $settings['site_allow_indexing']))>
+                            Autoriser les moteurs de recherche à indexer les pages publiques.
+                        </label>
+
+                        <span class="settings-help">
+                            Désactiver cette option empêchera l'indexation des pages publiques
+                            par les directives SEO. Les espaces administratifs resteront protégés
+                            par leurs mécanismes d'authentification.
+                        </span>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_google_verification">Vérification Google</label>
+                        <input type="text" id="site_google_verification" name="site_google_verification"
+                            value="{{ old('site_google_verification', $settings['site_google_verification']) }}"
+                            maxlength="255" placeholder="Code de vérification Google">
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_bing_verification">Vérification Bing</label>
+                        <input type="text" id="site_bing_verification" name="site_bing_verification"
+                            value="{{ old('site_bing_verification', $settings['site_bing_verification']) }}" maxlength="255"
+                            placeholder="Code de vérification Bing">
+                    </div>
+
+                </div>
+            </section>
+
             <div class="settings-actions">
                 <button type="submit" class="settings-submit">
                     Enregistrer les paramètres

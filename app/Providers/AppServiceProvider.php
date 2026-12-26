@@ -29,6 +29,15 @@ class AppServiceProvider extends ServiceProvider
             'site_youtube' => 'https://www.youtube.com/@CelluleCommunicationONFP',
             'site_instagram' => 'https://www.instagram.com/onfp.sn/',
             'site_whatsapp' => 'https://wa.me/221772911838',
+            'site_meta_title' => 'ONFP | Office National de Formation Professionnelle',
+            'site_meta_description' => 'L’Office National de Formation Professionnelle accompagne le développement des compétences et de la formation professionnelle au Sénégal.',
+            'site_canonical_base' => 'https://www.onfp.sn',
+            'site_og_image' => null,
+            'site_og_title' => '',
+            'site_og_description' => '',
+            'site_allow_indexing' => '1',
+            'site_google_verification' => '',
+            'site_bing_verification' => '',
         ];
 
         $storedSettings = [];

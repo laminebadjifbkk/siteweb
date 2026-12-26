@@ -49,6 +49,15 @@ class SettingController extends Controller
             'site_youtube' => 'https://www.youtube.com/@CelluleCommunicationONFP',
             'site_instagram' => 'https://www.instagram.com/onfp.sn/',
             'site_whatsapp' => 'https://wa.me/221772911838',
+            'site_meta_title' => 'ONFP | Office National de Formation Professionnelle',
+            'site_meta_description' => 'L’Office National de Formation Professionnelle accompagne le développement des compétences et de la formation professionnelle au Sénégal.',
+            'site_canonical_base' => 'https://www.onfp.sn',
+            'site_og_image' => null,
+            'site_og_title' => '',
+            'site_og_description' => '',
+            'site_allow_indexing' => '1',
+            'site_google_verification' => '',
+            'site_bing_verification' => '',
         ];
 
         return view('admin.settings.index', [
@@ -85,6 +94,22 @@ class SettingController extends Controller
             'site_youtube' => ['nullable', 'url:http,https', 'max:255'],
             'site_instagram' => ['nullable', 'url:http,https', 'max:255'],
             'site_whatsapp' => ['nullable', 'url:http,https', 'max:255'],
+
+            'site_meta_title' => ['nullable', 'string', 'max:180'],
+            'site_meta_description' => ['nullable', 'string', 'max:320'],
+            'site_canonical_base' => ['required', 'url:http,https', 'max:255'],
+            'site_og_title' => ['nullable', 'string', 'max:180'],
+            'site_og_description' => ['nullable', 'string', 'max:320'],
+            'site_allow_indexing' => ['required', 'boolean'],
+            'site_google_verification' => ['nullable', 'string', 'max:255'],
+            'site_bing_verification' => ['nullable', 'string', 'max:255'],
+
+            'site_og_image' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:4096',
+            ],
 
             'site_logo' => [
                 'nullable',
@@ -150,6 +175,14 @@ class SettingController extends Controller
                     'site_youtube',
                     'site_instagram',
                     'site_whatsapp',
+                    'site_meta_title',
+                    'site_meta_description',
+                    'site_canonical_base',
+                    'site_og_title',
+                    'site_og_description',
+                    'site_allow_indexing',
+                    'site_google_verification',
+                    'site_bing_verification',
                 ];
 
                 foreach ($textSettings as $key) {
@@ -166,6 +199,7 @@ class SettingController extends Controller
                 foreach ([
                     'site_logo' => 'settings/logo',
                     'site_favicon' => 'settings/favicon',
+                    'site_og_image' => 'settings/seo',
                 ] as $field => $directory) {
                     if (! $request->hasFile($field)) {
                         continue;

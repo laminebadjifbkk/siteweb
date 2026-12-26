@@ -15,7 +15,7 @@
         content="Contactez l'Office National de Formation Professionnelle : siège, pôles régionaux, formulaire de contact.">
     <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
     <meta property="og:locale" content="fr_SN">
-    <link rel="canonical" href="https://www.onfp.sn/{{ url('contact') }}">
+    <link rel="canonical" href="https://www.onfp.sn/contact">
     <link rel="icon" href="assets/img/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
