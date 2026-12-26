@@ -247,12 +247,7 @@
                 <a href="tel:+221338279251">+221 33 827 92 51</a>
                 <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
                 <h4 style="margin-top:22px">Lettre d'information</h4>
-                <form class="newsletter" action="#" method="post"
-                    onsubmit="event.preventDefault();this.innerHTML='<span>Merci, inscription enregistrée.</span>'">
-                    <label class="sr-only" for="nl-email">Adresse e-mail</label>
-                    <input id="nl-email" type="email" required placeholder="Votre e-mail">
-                    <button class="btn btn-solid btn-sm" type="submit">OK</button>
-                </form>
+                
             </div>
         </div>
         <div class="foot-bottom">

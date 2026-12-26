@@ -146,7 +146,7 @@
                         Votre adresse e-mail
                     </label>
 
-                    <input id="nl-email" type="email" name="email" placeholder="Votre adresse e-mail"
+                    <input id="nl-email-footer" type="email" name="email" placeholder="Votre adresse e-mail"
                         autocomplete="email" maxlength="254" required>
 
                     <div
