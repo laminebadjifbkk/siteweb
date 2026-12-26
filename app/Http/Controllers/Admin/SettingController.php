@@ -26,6 +26,7 @@ class SettingController extends Controller
             'site_name' => 'Office National de Formation Professionnelle',
             'site_acronym' => 'ONFP',
             'site_motto' => 'Un Peuple – Un But – Une Foi',
+            'site_ministry' => 'Ministère de l\'Emploi et de la formation professionnelle et technique',
             'site_description' => '',
             'site_mission' => '',
             'site_objectives' => '',
@@ -46,6 +47,7 @@ class SettingController extends Controller
             'site_name' => ['required', 'string', 'max:180'],
             'site_acronym' => ['required', 'string', 'max:30'],
             'site_motto' => ['nullable', 'string', 'max:180'],
+            'site_ministry' => ['nullable', 'string', 'max:255'],
 
             'site_description' => ['nullable', 'string', 'max:3000'],
             'site_mission' => ['nullable', 'string', 'max:5000'],
@@ -68,6 +70,7 @@ class SettingController extends Controller
             ],
         ], [
             'site_name.required' => 'Le nom officiel du site est obligatoire.',
+            'site_ministry.required' => 'Le nom du ministère de tutelle est obligatoire.',
             'site_acronym.required' => 'Le sigle est obligatoire.',
             'site_description.max' => 'La description générale ne doit pas dépasser 3 000 caractères.',
             'site_mission.max' => 'La mission ne doit pas dépasser 5 000 caractères.',
@@ -95,6 +98,7 @@ class SettingController extends Controller
                     'site_name',
                     'site_acronym',
                     'site_motto',
+                    'site_ministry',
                     'site_description',
                     'site_mission',
                     'site_objectives',

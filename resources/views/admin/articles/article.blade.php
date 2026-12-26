@@ -1359,7 +1359,7 @@
 
                         <span>
                             <i class="far fa-building" aria-hidden="true"></i>
-                            Office National de Formation Professionnelle
+                            {{ $siteSettings['site_name'] ?? 'ONFP' }}
                         </span>
 
                     </div>

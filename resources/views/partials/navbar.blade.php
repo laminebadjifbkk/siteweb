@@ -18,8 +18,7 @@
                 width="30" height="20">
             <p class="topbar__title">
                 <strong>République du Sénégal</strong>
-                <span class="topbar__ministry">Ministère de l'Emploi et de la Formation professionnelle et
-                    technique</span>
+                <span class="topbar__ministry">{{ $siteSettings['site_ministry'] ?? 'MEFPT' }}</span>
             </p>
         </div>
 

@@ -254,6 +254,19 @@
                 </p>
 
                 <div class="settings-grid">
+
+                    <div class="settings-field full">
+                        <label for="site_ministry">Ministère de tutelle</label>
+                        <input
+                            type="text"
+                            id="site_ministry"
+                            name="site_ministry"
+                            value="{{ old('site_ministry', $settings['site_ministry']) }}"
+                            maxlength="180"
+                            required
+                        >
+                    </div>
+
                     <div class="settings-field full">
                         <label for="site_name">Nom officiel de l'institution</label>
                         <input

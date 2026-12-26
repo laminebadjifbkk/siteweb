@@ -33,7 +33,7 @@
 <div class="badge-bar">
   <div class="container">
     <div class="flagdots"><i style="background:#00853F"></i><i style="background:#FDB913"></i><i style="background:#E4032E"></i>
-      <span style="margin-left:6px">République du Sénégal<span class="ministry">-Ministère de l'Emploi et de la Formation professionnelle et technique</span></span></div>
+      <span style="margin-left:6px">République du Sénégal<span class="ministry">-{{ $siteSettings['site_ministry'] ?? 'MEFPT' }}</span></span></div>
     <div class="links">
       <a class="hide-sm" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
       <a class="hide-sm" href="tel:+221338279251">+221 33 827 92 51</a>
@@ -108,7 +108,7 @@
                 <div>
                     <div class="prose anchor" id="presentation">
                         <h2 style="margin-top:0">Présentation</h2>
-                        <p>Créé par la loi n°86-44 du 11 août 1986, l'Office National de Formation Professionnelle
+                        <p>Créé par la loi n°86-44 du 11 août 1986, l'{{ $siteSettings['site_name'] ?? 'ONFP' }}
                             (ONFP) est l'outil de l'État du Sénégal pour le développement de la formation
                             professionnelle et l'amélioration de la qualification des travailleurs et des demandeurs
                             d'emploi.</p>
@@ -166,8 +166,7 @@
                             financière. <em class="todo">[Préciser la catégorie juridique exacte selon les textes en
                                 vigueur]</em></p>
                         <ul>
-                            <li><strong>Tutelle technique :</strong> Ministère de l'Emploi et de la Formation
-                                professionnelle et technique</li>
+                            <li><strong>Tutelle technique :</strong> {{ $siteSettings['site_ministry'] ?? 'MEFPT' }}</li>
                             <li><strong>Tutelle financière :</strong> Ministère des Finances et du Budget</li>
                             <li><strong>Texte fondateur :</strong> loi n°86-44 du 11 août 1986-<a
                                     href="{{ url('documentation') }}">consulter les textes</a></li>
@@ -357,7 +356,7 @@
                 <a href="tel:+221338279251">+221 33 827 92 51</a>
                 <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
                 <h4 style="margin-top:22px">Lettre d'information</h4>
-                
+
             </div>
         </div>
         <div class="foot-bottom">

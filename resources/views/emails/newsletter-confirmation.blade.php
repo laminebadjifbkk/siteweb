@@ -21,7 +21,7 @@
 
         <p>
             Vous avez demandé à recevoir la lettre d'information
-            de l'Office National de Formation Professionnelle (ONFP).
+            de l'{{ $siteSettings['site_name'] ?? 'ONFP' }} ({{ $siteSettings['site_acronym'] ?? 'ONFP' }}).
         </p>
 
         <p>

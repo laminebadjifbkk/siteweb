@@ -14,4 +14,4 @@ votre inscription à la newsletter de l'ONFP.
 Pour vous désinscrire :
 {{ $unsubscribeUrl }}
 
-Office National de Formation Professionnelle — Sénégal
+{{ $siteSettings['site_name'] ?? 'ONFP' }}

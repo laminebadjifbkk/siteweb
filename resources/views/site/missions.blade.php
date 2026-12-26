@@ -33,7 +33,7 @@
 <div class="badge-bar">
   <div class="container">
     <div class="flagdots"><i style="background:#00853F"></i><i style="background:#FDB913"></i><i style="background:#E4032E"></i>
-      <span style="margin-left:6px">République du Sénégal<span class="ministry">-Ministère de l'Emploi et de la Formation professionnelle et technique</span></span></div>
+      <span style="margin-left:6px">République du Sénégal<span class="ministry">-{{ $siteSettings['site_ministry'] ?? 'MEFPT' }}</span></span></div>
     <div class="links">
       <a class="hide-sm" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
       <a class="hide-sm" href="tel:+221338279251">+221 33 827 92 51</a>
@@ -259,7 +259,7 @@
                 <a href="tel:+221338279251">+221 33 827 92 51</a>
                 <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
                 <h4 style="margin-top:22px">Lettre d'information</h4>
-                
+
             </div>
         </div>
         <div class="foot-bottom">

@@ -443,7 +443,7 @@
                 <br>
 
                 <span>
-                    Office National de Formation Professionnelle
+                    {{ $siteSettings['site_name'] ?? 'ONFP' }}
                 </span>
 
                 <br><br>

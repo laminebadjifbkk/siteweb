@@ -86,7 +86,7 @@
   <div class="container hero-inner">
     <div class="hero-slides" role="region" aria-roledescription="carrousel" aria-label="Annonces">
       <div class="hero-slide active">
-        <div class="hero-tag"><span class="dot"></span> Office National de Formation Professionnelle</div>
+        <div class="hero-tag"><span class="dot"></span> {{ $siteSettings['site_name'] ?? 'ONFP' }}</div>
         <h1>Former, certifier, accompagner.</h1>
         <p class="lead">L'ONFP étudie les besoins en qualifications, finance et coordonne des formations, certifie les compétences, édite des ressources et réalise des centres de formation, sur tout le territoire national.</p>
         <div class="hero-ctas">
@@ -633,7 +633,7 @@
         <div class="container">
             <div class="partners-row">
                 <span class="label">Tutelle & partenaires</span>
-                <span class="chip">Ministère de l'Emploi et de la Formation professionnelle et technique</span>
+                <span class="chip">{{ $siteSettings['site_ministry'] ?? 'MEFPT' }}</span>
                 <span class="chip">Ministère des Finances et du Budget</span>
                 <span class="chip"><em class="todo">[logos partenaires techniques et financiers]</em></span>
             </div>

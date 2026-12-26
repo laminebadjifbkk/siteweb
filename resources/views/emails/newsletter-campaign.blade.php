@@ -42,7 +42,7 @@
             </p>
 
             <p style="margin:16px 0 0;font-size:11px;color:#9ca3af;">
-                Office National de Formation Professionnelle — Sénégal
+                {{ $siteSettings['site_name'] ?? 'ONFP' }}
             </p>
         </div>
 

@@ -488,7 +488,7 @@
         <div class="container">
             <div class="partners-row">
                 <span class="label">Tutelle & partenaires</span>
-                <span class="chip">Ministère de l'Emploi et de la Formation professionnelle et technique</span>
+                <span class="chip">{{ $siteSettings['site_ministry'] ?? 'MEFPT' }}</span>
                 <span class="chip">Ministère des Finances et du Budget</span>
                 <span class="chip"><em class="todo">[logos partenaires techniques et financiers]</em></span>
             </div>
