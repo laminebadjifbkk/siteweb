@@ -1,0 +1,530 @@
+@extends('layout.admin')
+
+@section('title', 'Paramètres du site')
+@section('heading', 'Paramètres du site')
+
+@section('content')
+    <style>
+        .settings-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .settings-intro {
+            margin-bottom: 24px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .settings-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 26px;
+            margin-bottom: 22px;
+        }
+
+        .settings-card h2 {
+            margin: 0 0 6px;
+            font-size: 19px;
+            color: #172033;
+        }
+
+        .settings-card > p {
+            margin: 0 0 24px;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .settings-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .settings-section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            border-radius: 9px;
+            background: #fff3e5;
+            color: #d97400;
+            font-weight: 800;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .settings-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .settings-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .settings-field label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .settings-field input,
+        .settings-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 13px;
+            border: 1px solid #d8dee8;
+            border-radius: 8px;
+            background: #fff;
+            color: #172033;
+            font: inherit;
+        }
+
+        .settings-field input:focus,
+        .settings-field textarea:focus {
+            outline: none;
+            border-color: #F28500;
+            box-shadow: 0 0 0 3px rgba(242, 133, 0, .12);
+        }
+
+        .settings-field textarea {
+            min-height: 125px;
+            resize: vertical;
+            line-height: 1.65;
+        }
+
+        .settings-field textarea.list-input {
+            min-height: 155px;
+        }
+
+        .settings-help {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .settings-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 125px;
+            padding: 15px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .settings-preview img {
+            max-width: 100%;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        .settings-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+
+        .settings-submit {
+            border: 0;
+            border-radius: 8px;
+            padding: 13px 24px;
+            background: #F28500;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .settings-submit:hover {
+            background: #d97400;
+        }
+
+        .settings-alert {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .settings-alert.success {
+            background: #ecfdf5;
+            color: #166534;
+        }
+
+        .settings-alert.error,
+        .settings-errors {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .settings-errors {
+            margin-bottom: 18px;
+            padding: 14px 18px;
+            border-radius: 8px;
+        }
+
+        .settings-errors ul {
+            margin: 8px 0 0;
+            padding-left: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-field.full {
+                grid-column: auto;
+            }
+
+            .settings-card {
+                padding: 18px;
+            }
+
+            .settings-actions {
+                justify-content: stretch;
+            }
+
+            .settings-submit {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <div class="settings-wrap">
+        <p class="settings-intro">
+            Gérez les informations institutionnelles et les éléments
+            d'identification utilisés par le site web de l'ONFP.
+        </p>
+
+        @if (session('success'))
+            <div class="settings-alert success" role="status">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="settings-alert error" role="alert">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="settings-errors" role="alert">
+                <strong>Veuillez corriger les erreurs suivantes :</strong>
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form
+            method="POST"
+            action="{{ route('admin.settings.update') }}"
+            enctype="multipart/form-data"
+        >
+            @csrf
+            @method('PUT')
+
+            {{-- IDENTITÉ INSTITUTIONNELLE --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">1</span>
+                    <h2>Identité institutionnelle</h2>
+                </div>
+
+                <p>
+                    Informations officielles permettant d'identifier
+                    l'établissement.
+                </p>
+
+                <div class="settings-grid">
+                    <div class="settings-field full">
+                        <label for="site_name">Nom officiel de l'institution</label>
+                        <input
+                            type="text"
+                            id="site_name"
+                            name="site_name"
+                            value="{{ old('site_name', $settings['site_name']) }}"
+                            maxlength="180"
+                            required
+                        >
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_acronym">Sigle</label>
+                        <input
+                            type="text"
+                            id="site_acronym"
+                            name="site_acronym"
+                            value="{{ old('site_acronym', $settings['site_acronym']) }}"
+                            maxlength="30"
+                            required
+                        >
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_motto">Devise institutionnelle</label>
+                        <input
+                            type="text"
+                            id="site_motto"
+                            name="site_motto"
+                            value="{{ old('site_motto', $settings['site_motto']) }}"
+                            maxlength="180"
+                        >
+                    </div>
+                </div>
+            </section>
+
+            {{-- PRÉSENTATION GÉNÉRALE --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">2</span>
+                    <h2>Présentation générale</h2>
+                </div>
+
+                <p>
+                    Présentation synthétique de l'ONFP destinée à faire connaître
+                    l'institution aux visiteurs du site.
+                </p>
+
+                <div class="settings-field">
+                    <label for="site_description">Description institutionnelle</label>
+                    <textarea
+                        id="site_description"
+                        name="site_description"
+                        maxlength="3000"
+                        placeholder="Présentez l'institution, son rôle et son positionnement..."
+                    >{{ old('site_description', $settings['site_description']) }}</textarea>
+
+                    <span class="settings-help">
+                        Maximum 3 000 caractères. Privilégiez un texte clair,
+                        officiel et accessible au grand public.
+                    </span>
+                </div>
+            </section>
+
+            {{-- MISSION --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">3</span>
+                    <h2>Mission institutionnelle</h2>
+                </div>
+
+                <p>
+                    Décrivez la mission principale confiée à l'ONFP.
+                </p>
+
+                <div class="settings-field">
+                    <label for="site_mission">Mission principale</label>
+                    <textarea
+                        id="site_mission"
+                        name="site_mission"
+                        maxlength="5000"
+                        placeholder="Saisissez ici la formulation officielle de la mission de l'ONFP..."
+                    >{{ old('site_mission', $settings['site_mission']) }}</textarea>
+
+                    <span class="settings-help">
+                        Utilisez de préférence la formulation institutionnelle
+                        validée par la Direction générale.
+                    </span>
+                </div>
+            </section>
+
+            {{-- OBJECTIFS --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">4</span>
+                    <h2>Objectifs institutionnels</h2>
+                </div>
+
+                <p>
+                    Présentez les principaux objectifs poursuivis par l'institution.
+                </p>
+
+                <div class="settings-field">
+                    <label for="site_objectives">Liste des objectifs</label>
+                    <textarea
+                        class="list-input"
+                        id="site_objectives"
+                        name="site_objectives"
+                        maxlength="5000"
+                        placeholder="Premier objectif&#10;Deuxième objectif&#10;Troisième objectif"
+                    >{{ old('site_objectives', $settings['site_objectives']) }}</textarea>
+
+                    <span class="settings-help">
+                        Conseil : saisissez un objectif par ligne. Évitez les
+                        numérotations manuelles ; elles pourront être générées
+                        lors de l'affichage public.
+                    </span>
+                </div>
+            </section>
+
+            {{-- ATTRIBUTIONS --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">5</span>
+                    <h2>Attributions</h2>
+                </div>
+
+                <p>
+                    Renseignez les principales attributions et responsabilités
+                    institutionnelles de l'ONFP.
+                </p>
+
+                <div class="settings-field">
+                    <label for="site_attributions">Liste des attributions</label>
+                    <textarea
+                        class="list-input"
+                        id="site_attributions"
+                        name="site_attributions"
+                        maxlength="5000"
+                        placeholder="Première attribution&#10;Deuxième attribution&#10;Troisième attribution"
+                    >{{ old('site_attributions', $settings['site_attributions']) }}</textarea>
+
+                    <span class="settings-help">
+                        Une attribution par ligne. Renseignez uniquement les
+                        attributions confirmées par les documents officiels.
+                    </span>
+                </div>
+            </section>
+
+            {{-- DOMAINES D'INTERVENTION --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">6</span>
+                    <h2>Domaines d'intervention</h2>
+                </div>
+
+                <p>
+                    Présentez les domaines dans lesquels l'ONFP intervient.
+                </p>
+
+                <div class="settings-field">
+                    <label for="site_intervention_areas">Liste des domaines</label>
+                    <textarea
+                        class="list-input"
+                        id="site_intervention_areas"
+                        name="site_intervention_areas"
+                        maxlength="5000"
+                        placeholder="Premier domaine&#10;Deuxième domaine&#10;Troisième domaine"
+                    >{{ old('site_intervention_areas', $settings['site_intervention_areas']) }}</textarea>
+
+                    <span class="settings-help">
+                        Un domaine par ligne. Cette organisation facilitera
+                        leur présentation sous forme de liste ou de blocs
+                        sur le site public.
+                    </span>
+                </div>
+            </section>
+
+            {{-- LOGO --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">7</span>
+                    <h2>Logo institutionnel</h2>
+                </div>
+
+                <p>
+                    Logo utilisé pour identifier l'ONFP sur le site.
+                    Le fichier original sera conservé sans recadrage automatique.
+                </p>
+
+                <div class="settings-grid">
+                    <div class="settings-field">
+                        <label for="site_logo">Nouveau logo</label>
+                        <input
+                            type="file"
+                            id="site_logo"
+                            name="site_logo"
+                            accept=".png,.jpg,.jpeg,.webp"
+                        >
+                        <span class="settings-help">
+                            PNG, JPG, JPEG ou WebP. Taille maximale : 4 Mo.
+                        </span>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Logo actuellement enregistré</label>
+                        <div class="settings-preview">
+                            @if ($settings['site_logo'])
+                                <img
+                                    src="{{ asset('storage/' . $settings['site_logo']) }}"
+                                    alt="Logo actuel de l'ONFP"
+                                >
+                            @else
+                                <span class="settings-help">
+                                    Aucun logo enregistré.
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {{-- FAVICON --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">8</span>
+                    <h2>Favicon</h2>
+                </div>
+
+                <p>
+                    Petite icône affichée dans l'onglet du navigateur.
+                </p>
+
+                <div class="settings-grid">
+                    <div class="settings-field">
+                        <label for="site_favicon">Nouveau favicon</label>
+                        <input
+                            type="file"
+                            id="site_favicon"
+                            name="site_favicon"
+                            accept=".png,.jpg,.jpeg,.webp,.ico"
+                        >
+                        <span class="settings-help">
+                            PNG, JPG, JPEG, WebP ou ICO. Taille maximale : 2 Mo.
+                        </span>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Favicon actuellement enregistré</label>
+                        <div class="settings-preview">
+                            @if ($settings['site_favicon'])
+                                <img
+                                    src="{{ asset('storage/' . $settings['site_favicon']) }}"
+                                    alt="Favicon actuel"
+                                >
+                            @else
+                                <span class="settings-help">
+                                    Aucun favicon enregistré.
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="settings-actions">
+                <button type="submit" class="settings-submit">
+                    Enregistrer les paramètres
+                </button>
+            </div>
+        </form>
+    </div>
+@endsection

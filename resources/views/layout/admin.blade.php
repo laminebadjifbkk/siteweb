@@ -829,7 +829,13 @@
                     Permissions
                 </a>
             @endcan
-            <a href="#">Paramètres</a>
+            @can('settings.manage')
+    <a href="{{ route('admin.settings.index') }}"
+       class="{{ request()->routeIs('admin.settings.*') ? 'on' : '' }}"
+       @if (request()->routeIs('admin.settings.*')) aria-current="page" @endif>
+        Paramètres du site
+    </a>
+@endcan
         </nav>
         {{-- <div class="me">
             <div class="av">AD</div>

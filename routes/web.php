@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\MessageController as AdminMessageController;
 use App\Http\Controllers\Admin\MessageReplyController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\Admin\NewsletterController as AdminNewsletterController;
+use App\Http\Controllers\Admin\SettingController;
 
 /* Routes publiques */
 Route::controller(HomeController::class)->group(function () {
@@ -290,6 +291,17 @@ Route::middleware(['auth', 'verified', 'can:pages.manage'])
                 Route::post('/campagnes/{campaign}/relancer', 'retry')->name('retry');
 
                 Route::get('/campagnes/{campaign}', 'show')->name('show');
+            });
+
+
+        /* Paramètres généraux du site */
+        Route::middleware(['auth', 'verified', 'can:settings.manage'])
+            ->prefix('admin/parametres')
+            ->name('admin.settings.')
+            ->controller(SettingController::class)
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::put('/', 'update')->name('update');
             });
 
         /* Gestion des utilisateurs */
