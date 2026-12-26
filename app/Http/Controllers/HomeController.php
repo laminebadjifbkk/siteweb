@@ -61,8 +61,19 @@ class HomeController extends Controller
         return view('site.poles-regionaux', compact('poles'));
     }
 
+    public function apropos(): View
+    {
+        $poles = Pole::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        return view('site.a-propos', compact('poles'));
+    }
+
     public function inscription(): View { return view('site.inscription'); }
-    public function apropos(): View { return view('site.a-propos'); }
+
     /* public function polesregionaux(): View { return view('site.poles-regionaux'); } */
     public function missions(): View { return view('site.missions'); }
     public function documentation(): View { return view('site.documentation'); }

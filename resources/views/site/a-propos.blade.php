@@ -1,98 +1,127 @@
 <!DOCTYPE html>
+@php
+    $siteName = $siteSettings['site_name'] ?? 'Office National de Formation Professionnelle';
+    $siteAcronym = $siteSettings['site_acronym'] ?? 'ONFP';
+
+    $siteDescription = trim((string) ($siteSettings['site_description'] ?? ''));
+    $siteMission = trim((string) ($siteSettings['site_mission'] ?? ''));
+
+    $siteObjectives = preg_split(
+        '/\R+/',
+        trim((string) ($siteSettings['site_objectives'] ?? '')),
+        -1,
+        PREG_SPLIT_NO_EMPTY
+    );
+
+    $siteAttributions = preg_split(
+        '/\R+/',
+        trim((string) ($siteSettings['site_attributions'] ?? '')),
+        -1,
+        PREG_SPLIT_NO_EMPTY
+    );
+
+    $siteInterventionAreas = preg_split(
+        '/\R+/',
+        trim((string) ($siteSettings['site_intervention_areas'] ?? '')),
+        -1,
+        PREG_SPLIT_NO_EMPTY
+    );
+
+    $interventionDescriptions = [
+        'Analyse de l’emploi, des métiers, des qualifications et des besoins en compétences pour orienter les politiques de formation.',
+        'Développement des compétences et accompagnement des parcours de formation et de qualification professionnelle.',
+        'Évaluation des acquis et reconnaissance des compétences professionnelles des bénéficiaires.',
+        'Production, valorisation et diffusion de ressources documentaires et de supports pédagogiques.',
+        'Accompagnement des projets de construction, d’aménagement et d’équipement des centres de formation professionnelle.',
+    ];
+
+    $siteLogo = !empty($siteSettings['site_logo'])
+        ? asset('storage/' . ltrim($siteSettings['site_logo'], '/'))
+        : asset('assets/img/logo-onfp.webp');
+
+    $siteFavicon = !empty($siteSettings['site_favicon'])
+        ? asset('storage/' . ltrim($siteSettings['site_favicon'], '/'))
+        : asset('assets/img/favicon.ico');
+
+    $siteOgImage = !empty($siteSettings['site_og_image'])
+        ? asset('storage/' . ltrim($siteSettings['site_og_image'], '/'))
+        : $siteLogo;
+
+    $pageTitle = 'Présentation et gouvernance | ' . $siteAcronym;
+
+    $pageDescription = \Illuminate\Support\Str::limit(
+        strip_tags($siteDescription),
+        160,
+        ''
+    );
+
+    $canonicalUrl = url('/a-propos');
+@endphp
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Présentation & gouvernance-ONFP</title>
-    <meta name="description"
-        content="Présentation de l'ONFP : statut, tutelle, gouvernance, organigramme, historique et identité visuelle.">
-    <meta name="theme-color" content="#00853F">
+
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
+    <meta name="theme-color" content="#F28500">
+
+    <meta name="robots"
+        content="{{ ($siteSettings['site_allow_indexing'] ?? '1') == '1' ? 'index, follow' : 'noindex, nofollow' }}">
+
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ONFP-Office National de Formation Professionnelle">
-    <meta property="og:title" content="Présentation & gouvernance-ONFP">
-    <meta property="og:description"
-        content="Présentation de l'ONFP : statut, tutelle, gouvernance, organigramme, historique et identité visuelle.">
-    <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:image" content="{{ $siteOgImage }}">
     <meta property="og:locale" content="fr_SN">
-    <link rel="canonical" href="https://www.onfp.sn/{{ url('/a-propos') }}">
-    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    <meta name="twitter:description" content="{{ $pageDescription }}">
+    <meta name="twitter:image" content="{{ $siteOgImage }}">
+
+    <link rel="icon" href="{{ $siteFavicon }}">
+    <link rel="apple-touch-icon" href="{{ $siteFavicon }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+
+    <link rel="stylesheet"
+      href="{{ asset('assets/css/style.css') }}?v={{ filemtime(public_path('assets/css/style.css')) }}">
 </head>
 
 <body>
-    {{-- <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-<div class="badge-bar">
-  <div class="container">
-    <div class="flagdots"><i style="background:#00853F"></i><i style="background:#FDB913"></i><i style="background:#E4032E"></i>
-      <span style="margin-left:6px">République du Sénégal<span class="ministry">-{{ $siteSettings['site_ministry'] ?? 'MEFPT' }}</span></span></div>
-    <div class="links">
-      <a class="hide-sm" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
-      <a class="hide-sm" href="tel:+221338279251">+221 33 827 92 51</a>
-      <a href="https://sigof.onfp.sn" rel="noopener">Espace SIGOF</a>
-      <span class="lang"><a href="#" aria-current="true" lang="fr">FR</a> <a href="#" lang="en" title="Version anglaise-à développer">EN</a></span>
-    </div>
-  </div>
-</div>
-
-<header class="site">
-  <div class="container nav-wrap">
-    <a class="brand" href="index.html" aria-label="ONFP-Accueil">
-      <img src="assets/img/logo-onfp-240.webp" alt="Logo ONFP-Office National de Formation Professionnelle" width="64" height="67">
-    </a>
-    <nav class="main" aria-label="Navigation principale"><ul><li><a href="index.html">Accueil</a></li><li class="has-sub"><a href="{{ url('/a-propos') }}" aria-current="page">L'ONFP</a><ul class="submenu"><li><a href="{{ url('/a-propos') }}">Présentation & gouvernance</a></li><li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li><li><a href="{{ url('missions') }}">Nos missions</a></li><li><a href="{{ route('poles-regionaux') }}">Pôles territoires</a></li><li><a href="{{ url('documentation') }}">Documentation</a></li></ul></li><li class="has-sub"><a href="https://sigof.onfp.sn/login">Formations</a><ul class="submenu"><li><a href="https://sigof.onfp.sn/login">Formations</a></li><li><a href="{{ url('certification') }}">Certification & VAE</a></li><li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li><li><a href="{{ url('inscription') }}">Pré-inscription en ligne</a></li></ul></li><li><a href="operateurs.html">Opérateurs</a></li><li><a href="actualites.html">Actualités</a></li><li><a href="{{ url('marches-publics') }}">Marchés publics</a></li><li><a href="{{ url('contact') }}">Contact</a></li></ul></nav>
-    <div class="nav-actions">
-      <button class="icon-btn" type="button" data-open-search aria-label="Rechercher"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <a href="{{ url('inscription') }}" class="nav-cta">S'inscrire à une formation</a>
-      <button class="icon-btn burger" type="button" aria-label="Ouvrir le menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    </div>
-  </div>
-</header>
-<div class="flag-strip" aria-hidden="true"><i></i><i></i><i></i></div>
-
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="backdrop" data-close-drawer></div>
-  <div class="panel" role="dialog" aria-label="Menu">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <img src="assets/img/logo-onfp-240.webp" alt="ONFP" style="height:52px;width:auto">
-      <button class="icon-btn" type="button" data-close-drawer aria-label="Fermer le menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <ul><li><a href="index.html">Accueil</a></li><li><a href="{{ url('/a-propos') }}">L'ONFP</a><ul><li><a href="{{ url('/a-propos') }}#mot-dg">Mot de la Directrice générale</a></li><li><a href="{{ url('missions') }}">Nos missions</a></li><li><a href="{{ route('poles-regionaux') }}">Pôles territoires</a></li><li><a href="{{ url('documentation') }}">Documentation</a></li></ul></li><li><a href="https://sigof.onfp.sn/login">Formations</a><ul><li><a href="{{ url('certification') }}">Certification & VAE</a></li><li><a href="{{ url('entreprises') }}">Entreprises & employeurs</a></li><li><a href="{{ url('inscription') }}">Pré-inscription en ligne</a></li></ul></li><li><a href="operateurs.html">Opérateurs</a></li><li><a href="actualites.html">Actualités</a></li><li><a href="{{ url('marches-publics') }}">Marchés publics</a></li><li><a href="{{ url('contact') }}">Contact</a></li></ul>
-    <a href="{{ url('inscription') }}" class="btn btn-orange" style="width:100%;justify-content:center">S'inscrire à une formation</a>
-  </div>
-</div>
-
-<div class="search-overlay" id="search-overlay" role="dialog" aria-label="Recherche">
-  <button class="close" type="button" aria-label="Fermer la recherche">×</button>
-  <form action="recherche.html" method="get" role="search">
-    <label class="sr-only" for="q-global">Rechercher sur le site</label>
-    <input id="q-global" type="search" name="q" placeholder="Rechercher une formation, un document, une actualité…">
-    <button class="btn btn-solid" type="submit">Rechercher</button>
-  </form>
-</div> --}}
 
     @include('partials.navbar', ['active' => 'a-propos'])
 
     <main id="contenu">
         <div class="page-hero">
             <div class="container">
+
                 <nav class="breadcrumb" aria-label="Fil d'Ariane">
                     <ol>
-                        <li><a href="index.html">Accueil</a></li>
+                        <li>
+                            <a href="{{ route('home') }}">Accueil</a>
+                        </li>
                         <li aria-current="page">L'ONFP</li>
                     </ol>
                 </nav>
-                <h1>L'Office national de Formation professionnelle</h1>
-                <p>Depuis 1986, l'ONFP accompagne la qualification des travailleurs et des demandeurs d'emploi au
-                    service du développement économique et social du Sénégal.</p>
+
+                <h1>{{ $siteName }}</h1>
+
+                @if ($siteDescription)
+                    <p>{{ \Illuminate\Support\Str::limit(strip_tags($siteDescription), 280) }}</p>
+                @endif
+
             </div>
         </div>
 
@@ -107,17 +136,75 @@
                 </nav>
                 <div>
                     <div class="prose anchor" id="presentation">
+
                         <h2 style="margin-top:0">Présentation</h2>
-                        <p>Créé par la loi n°86-44 du 11 août 1986, l'{{ $siteSettings['site_name'] ?? 'ONFP' }}
-                            (ONFP) est l'outil de l'État du Sénégal pour le développement de la formation
-                            professionnelle et l'amélioration de la qualification des travailleurs et des demandeurs
-                            d'emploi.</p>
-                        <p>L'ONFP intervient dans cinq grands domaines : l'étude et la recherche sur l'emploi et les
-                            qualifications, la formation et la qualification, l'évaluation et la certification, la
-                            documentation et l'édition, ainsi que la maîtrise d'ouvrage déléguée pour la construction et
-                            l'équipement de structures de formation.</p>
-                        <p><em class="todo">[Paragraphe complémentaire : chiffres clés, publics cibles, orientations
-                                stratégiques en cours-à fournir par la Direction générale]</em></p>
+
+                        @if ($siteDescription)
+                            @foreach (preg_split('/\R{2,}/', $siteDescription, -1, PREG_SPLIT_NO_EMPTY) as $paragraph)
+                                <p>{{ trim($paragraph) }}</p>
+                            @endforeach
+                        @endif
+
+                        @if ($siteMission)
+                            <h2>Mission institutionnelle</h2>
+
+                            @foreach (preg_split('/\R{2,}/', $siteMission, -1, PREG_SPLIT_NO_EMPTY) as $paragraph)
+                                <p>{{ trim($paragraph) }}</p>
+                            @endforeach
+                        @endif
+
+                        @if (count($siteObjectives))
+                            <h2>Objectifs institutionnels</h2>
+
+                            <ul>
+                                @foreach ($siteObjectives as $objective)
+                                    <li>{{ trim($objective) }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
+
+
+                        @if (count($siteInterventionAreas))
+                            <section class="intervention-section" aria-labelledby="intervention-title">
+                                <div class="intervention-heading">
+                                    <span class="intervention-eyebrow">NOS DOMAINES D'ACTION</span>
+                                    <h2 id="intervention-title">Domaines d'intervention</h2>
+                                    <p>
+                                        L'ONFP déploie ses interventions autour de cinq domaines
+                                        complémentaires au service du développement des compétences
+                                        et de la formation professionnelle au Sénégal.
+                                    </p>
+                                </div>
+
+                                <div class="intervention-grid">
+                                    @foreach ($siteInterventionAreas as $area)
+                                        <article class="intervention-card">
+                                            <span class="intervention-number">
+                                                {{ sprintf('%02d', $loop->iteration) }}
+                                            </span>
+
+                                            <h3>{{ trim($area) }}</h3>
+
+                                            <p>
+                                                {{ $interventionDescriptions[$loop->index] ?? '' }}
+                                            </p>
+                                        </article>
+                                    @endforeach
+                                </div>
+                            </section>
+                        @endif
+
+
+                        @if (count($siteAttributions))
+                            <h2>Attributions</h2>
+
+                            <ul>
+                                @foreach ($siteAttributions as $attribution)
+                                    <li>{{ trim($attribution) }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
+
                     </div>
 
                     <div class="anchor" id="mot-dg" style="margin-top:56px">
@@ -166,7 +253,11 @@
                             financière. <em class="todo">[Préciser la catégorie juridique exacte selon les textes en
                                 vigueur]</em></p>
                         <ul>
-                            <li><strong>Tutelle technique :</strong> {{ $siteSettings['site_ministry'] ?? 'MEFPT' }}</li>
+                            <li>
+                                <strong>Tutelle technique :</strong>
+                                {{ $siteSettings['site_ministry'] ?? 'Ministère de tutelle' }}
+                            </li>
+                            </li>
                             <li><strong>Tutelle financière :</strong> Ministère des Finances et du Budget</li>
                             <li><strong>Texte fondateur :</strong> loi n°86-44 du 11 août 1986-<a
                                     href="{{ url('documentation') }}">consulter les textes</a></li>
@@ -176,9 +267,9 @@
                     <div class="anchor" id="gouvernance" style="margin-top:56px">
                         <h2>Gouvernance</h2>
                         <div class="grid grid-2" style="margin-top:18px">
-                            <div class="card"><span class="ico"><svg viewBox="0 0 24 24" width="22"
-                                        height="22" fill="none" stroke="currentColor" stroke-width="1.8"
-                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <div class="card"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22"
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
                                         <circle cx="9" cy="8" r="3.5" />
                                         <path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5" />
                                         <circle cx="17" cy="9" r="2.5" />
@@ -188,9 +279,9 @@
                                 <p>Organe délibérant : il arrête les orientations, adopte le budget et approuve les
                                     comptes de l'Office. <em class="todo">[Composition, président du CA]</em></p>
                             </div>
-                            <div class="card"><span class="ico"><svg viewBox="0 0 24 24" width="22"
-                                        height="22" fill="none" stroke="currentColor" stroke-width="1.8"
-                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <div class="card"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22"
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
                                         <rect x="3" y="7" width="18" height="13" rx="2" />
                                         <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
                                     </svg></span>
@@ -277,14 +368,16 @@
                     <div class="anchor" id="identite" style="margin-top:56px">
                         <h2>Identité visuelle</h2>
                         <div class="grid grid-2" style="margin-top:18px;align-items:center">
-                            <div class="card" style="align-items:center"><img src="assets/img/logo-onfp.webp"
-                                    alt="Logo officiel de l'ONFP" width="240" height="250" style="width:240px">
+                            <div class="card" style="align-items:center">
+                                <img src="{{ $siteLogo }}" alt="Logo officiel de {{ $siteName }}" width="240"
+                                    height="250" style="width:240px; height:auto; object-fit:contain">
                             </div>
                             <div class="prose">
                                 <p>Le logo de l'ONFP reprend les couleurs du drapeau national-vert, jaune et rouge -
                                     associées à l'orange historique de l'Office et au gris métallique. Il symbolise
                                     l'élan d'une jeunesse qualifiée et la transmission du savoir.</p>
-                                <p><a class="btn btn-outline btn-sm" href="{{ url('documentation') }}">Télécharger la charte
+                                <p><a class="btn btn-outline btn-sm" href="{{ url('documentation') }}">Télécharger la
+                                        charte
                                         graphique</a></p>
                                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                                     <span title="#00853F"
@@ -307,80 +400,6 @@
             </div>
         </section>
     </main>
-
-    {{--  <footer class="site">
-        <div class="footer-flag" aria-hidden="true"><i style="background:#00853F"></i><i
-                style="background:#FDB913"></i><i style="background:#E4032E"></i></div>
-        <div class="container footer-inner">
-            <div class="footer-brand">
-                <img src="assets/img/logo-onfp-240.webp" alt="Logo ONFP" width="81" height="84">
-                <p>Établissement public créé par la loi n°86-44 du 11 août 1986, l'Office National de Formation
-                    Professionnelle est la référence de la formation professionnelle au Sénégal.</p>
-                <div class="socials"><a href="#" aria-label="Facebook"
-                        title="Facebook-lien à renseigner"><svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.8c0-.5.3-.8 1-.8Z" />
-                        </svg></a><a href="#" aria-label="LinkedIn" title="LinkedIn-lien à renseigner"><svg
-                            viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                                d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm4 6h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21h-4Z" />
-                        </svg></a><a href="#" aria-label="X" title="X-lien à renseigner"><svg
-                            viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                                d="M17.5 3h3.3l-7.2 8.3L22 21h-6.6l-5.2-6.8L4.3 21H1l7.7-8.8L.8 3h6.8l4.7 6.2Zm-1.2 16h1.8L6.8 4.9H4.9Z" />
-                        </svg></a><a href="#" aria-label="YouTube" title="YouTube-lien à renseigner"><svg
-                            viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                                d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.8 3.1Z" />
-                        </svg></a></div>
-            </div>
-            <div class="fcol">
-                <h4>L'ONFP</h4>
-                <a href="{{ url('/a-propos') }}">Présentation</a>
-                <a href="{{ url('missions') }}">Nos missions</a>
-                <a href="{{ route('poles-regionaux') }}">Pôles territoires</a>
-                <a href="actualites.html">Actualités</a>
-                <a href="{{ url('marches-publics') }}">Marchés publics</a>
-            </div>
-            <div class="fcol">
-                <h4>Services</h4>
-                <a href="https://sigof.onfp.sn/login">Formations</a>
-                <a href="{{ url('inscription') }}">Pré-inscription</a>
-                <a href="{{ url('certification') }}">Certification & VAE</a>
-                <a href="operateurs.html">Opérateurs de formation</a>
-                <a href="https://sigof.onfp.sn" rel="noopener">Plateforme SIGOF</a>
-                <a href="{{ url('documentation') }}">Documentation</a>
-            </div>
-            <div class="fcol">
-                <h4>Contact</h4>
-                <span><em class="todo">Sipres 1, lot 2 - 2 voies Liberté 6, extension VDN</em><br>Dakar, Sénégal</span>
-                <a href="tel:{{ $siteSettings['site_phone'] ?? '' }}">
-    {{ $siteSettings['site_phone'] ?? '' }}
-</a>
-                <a href="mailto:{{ $siteSettings['site_email'] ?? '' }}">
-    {{ $siteSettings['site_email'] ?? '' }}
-</a>
-                <h4 style="margin-top:22px">Lettre d'information</h4>
-
-            </div>
-        </div>
-        <div class="foot-bottom">
-            <div class="container">
-                <span>© <span data-year>2026</span> Office National de Formation Professionnelle-Tous droits
-                    réservés</span>
-                <span><a href="{{ url('mentions-legales') }}">Mentions légales</a><a
-                        href="{{ url('mentions-legales') }}#donnees">Données personnelles</a><a href="{{ url('plan-du-site') }}">Plan
-                        du site</a></span>
-            </div>
-        </div>
-    </footer>
-
-    <button class="to-top" type="button" aria-label="Retour en haut de page">↑</button>
-    <div class="cookie" role="region" aria-label="Cookies">
-        <p>Ce site utilise uniquement des cookies techniques nécessaires à son fonctionnement et des mesures d'audience
-            anonymisées. <a href="{{ url('mentions-legales') }}#cookies">En savoir plus</a></p>
-        <button class="btn btn-solid btn-sm" type="button" data-cookie-ok>J'ai compris</button>
-    </div>
-    <script src="assets/js/main.js" defer></script> --}}
 
     @include('partials.footer')
 </body>

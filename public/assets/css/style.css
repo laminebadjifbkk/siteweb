@@ -2536,3 +2536,122 @@ footer.site {
     line-height: 1.8;
     margin-top: 4px;
 }
+
+
+/* =====================================================
+   DOMAINES D'INTERVENTION - VERSION COMPACTE
+   ===================================================== */
+
+.intervention-section {
+    margin-top: 32px;
+    width: 100%;
+    min-width: 0;
+}
+
+.intervention-heading {
+    max-width: 720px;
+    margin-bottom: 20px;
+}
+
+.intervention-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--onfp-orange, #F28500);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.intervention-heading h2 {
+    margin: 0 0 8px;
+}
+
+.intervention-heading>p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.intervention-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.intervention-card {
+    min-width: 0;
+    padding: 19px 21px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--onfp-orange, #F28500);
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.intervention-card:hover {
+    border-color: var(--onfp-orange, #F28500);
+    transform: translateY(-2px);
+}
+
+.intervention-number {
+    color: var(--onfp-orange, #F28500);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.intervention-card h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.intervention-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+.intervention-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+    .intervention-section {
+        margin-top: 25px;
+    }
+
+    .intervention-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .intervention-card:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .intervention-card {
+        padding: 16px;
+    }
+
+    .intervention-card h3 {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intervention-card {
+        transition: none;
+    }
+}

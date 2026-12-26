@@ -6,7 +6,8 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Désinscription newsletter - ONFP</title>
 
-    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <link rel="stylesheet"
+      href="{{ asset('assets/css/style.css') }}?v={{ filemtime(public_path('assets/css/style.css')) }}">
 
     <style>
         .newsletter-unsubscribe {

@@ -26,7 +26,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    <link rel="stylesheet"
+      href="{{ asset('assets/css/style.css') }}?v={{ filemtime(public_path('assets/css/style.css')) }}">
 <style>
 #devenir .agr-avis{margin-bottom:28px;padding:16px 20px;border-left:5px solid #FDB913;border-radius:10px;background:#FFF6DA;color:#1F2226}
 #devenir .agr-etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:etape}
