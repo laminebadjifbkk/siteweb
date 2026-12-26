@@ -343,13 +343,17 @@
                                     aria-hidden="true">
                                     <path
                                         d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" />
-                                </svg> <a href="tel:+221338279251">+221 33 827 92 51</a></li>
+                                </svg> <a href="tel:{{ $siteSettings['site_phone'] ?? '' }}">
+    {{ $siteSettings['site_phone'] ?? '' }}
+</a></li>
                             <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                                     aria-hidden="true">
                                     <rect x="3" y="5" width="18" height="14" rx="2" />
                                     <path d="m3 7 9 6 9-6" />
-                                </svg> <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a></li>
+                                </svg> <a href="mailto:{{ $siteSettings['site_email'] ?? '' }}">
+    {{ $siteSettings['site_email'] ?? '' }}
+</a></li>
                             <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                                     aria-hidden="true">
@@ -418,10 +422,14 @@
             <div class="fcol">
                 <h4>Contact</h4>
                 <span><em class="todo">Sipres 1, lot 2 - 2 voies Liberté 6, extension VDN</em><br>Dakar, Sénégal</span>
-                <a href="tel:+221338279251">+221 33 827 92 51</a>
-                <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
+                <a href="tel:{{ $siteSettings['site_phone'] ?? '' }}">
+    {{ $siteSettings['site_phone'] ?? '' }}
+</a>
+                <a href="mailto:{{ $siteSettings['site_email'] ?? '' }}">
+    {{ $siteSettings['site_email'] ?? '' }}
+</a>
                 <h4 style="margin-top:22px">Lettre d'information</h4>
-                
+
             </div>
         </div>
         <div class="foot-bottom">

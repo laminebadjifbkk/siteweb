@@ -28,8 +28,17 @@
             </time>
 
             <nav class="topbar__nav" aria-label="Liens rapides">
-                <a class="topbar__contact" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
-                <a class="topbar__contact" href="tel:+221338279251">+221 33 827 92 51</a>
+                {{-- <a class="topbar__contact" href="mailto:onfp@onfp.sn">onfp@onfp.sn</a> --}}
+
+                <a class="topbar__contact" href="mailto:{{ $siteSettings['site_email'] ?? '' }}">
+                    {{ $siteSettings['site_email'] ?? '' }}
+                </a>
+                {{-- <a class="topbar__contact" href="tel:+221338279251">+221 33 827 92 51</a> --}}
+                @if(!empty($siteSettings['site_phone']))
+                    <a class="topbar__contact" href="tel:{{ preg_replace('/\s+/', '', $siteSettings['site_phone']) }}">
+                        {{ $siteSettings['site_phone'] }}
+                    </a>
+                @endif
                 <a href="https://sigof.onfp.sn">Espace formations</a>
 
                 @auth

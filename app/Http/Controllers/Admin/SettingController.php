@@ -34,6 +34,15 @@ class SettingController extends Controller
             'site_intervention_areas' => '',
             'site_logo' => null,
             'site_favicon' => null,
+            'site_address' => 'Sipres 1, lot 2 - 2 voies liberté 6, extension VDN',
+            'site_postal_code' => '21013 Dakar Ponty',
+            'site_city' => 'Dakar',
+            'site_region' => 'Dakar',
+            'site_phone' => '33 827 92 51',
+            'site_phone_secondary' => '77 291 18 38',
+            'site_email' => 'onfp@onfp.sn',
+            'site_email_secondary' => 'lamine.badji@onfp.sn',
+            'site_opening_hours' => '08h-17h',
         ];
 
         return view('admin.settings.index', [
@@ -47,13 +56,23 @@ class SettingController extends Controller
             'site_name' => ['required', 'string', 'max:180'],
             'site_acronym' => ['required', 'string', 'max:30'],
             'site_motto' => ['nullable', 'string', 'max:180'],
-            'site_ministry' => ['nullable', 'string', 'max:255'],
+            'site_ministry' => ['nullable', 'string', 'max:180'],
 
             'site_description' => ['nullable', 'string', 'max:3000'],
             'site_mission' => ['nullable', 'string', 'max:5000'],
             'site_objectives' => ['nullable', 'string', 'max:5000'],
             'site_attributions' => ['nullable', 'string', 'max:5000'],
             'site_intervention_areas' => ['nullable', 'string', 'max:5000'],
+
+            'site_address' => ['nullable', 'string', 'max:255'],
+            'site_postal_code' => ['nullable', 'string', 'max:20'],
+            'site_city' => ['nullable', 'string', 'max:100'],
+            'site_region' => ['nullable', 'string', 'max:100'],
+            'site_phone' => ['nullable', 'string', 'max:30'],
+            'site_phone_secondary' => ['nullable', 'string', 'max:30'],
+            'site_email' => ['nullable', 'email', 'max:180'],
+            'site_email_secondary' => ['nullable', 'email', 'max:180'],
+            'site_opening_hours' => ['nullable', 'string', 'max:1000'],
 
             'site_logo' => [
                 'nullable',
@@ -104,6 +123,15 @@ class SettingController extends Controller
                     'site_objectives',
                     'site_attributions',
                     'site_intervention_areas',
+                    'site_address',
+                    'site_postal_code',
+                    'site_city',
+                    'site_region',
+                    'site_phone',
+                    'site_phone_secondary',
+                    'site_email',
+                    'site_email_secondary',
+                    'site_opening_hours',
                 ];
 
                 foreach ($textSettings as $key) {

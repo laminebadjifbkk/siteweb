@@ -115,8 +115,26 @@
                 Dakar, Sénégal
             </span>
 
-            <a href="tel:+221338279251">(+221) 33 827 92 51 / 77 291 18 38</a>
-            <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
+            <a href="tel:+221338279251"><div style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+    @if(!empty($siteSettings['site_phone']))
+        <a href="tel:{{ preg_replace('/\s+/', '', $siteSettings['site_phone']) }}">
+            {{ $siteSettings['site_phone'] }}
+        </a>
+    @endif
+
+    @if(!empty($siteSettings['site_phone']) && !empty($siteSettings['site_phone_secondary']))
+        <span>/</span>
+    @endif
+
+    @if(!empty($siteSettings['site_phone_secondary']))
+        <a href="tel:{{ preg_replace('/\s+/', '', $siteSettings['site_phone_secondary']) }}">
+            {{ $siteSettings['site_phone_secondary'] }}
+        </a>
+    @endif
+</div></a>
+            <a href="mailto:{{ $siteSettings['site_email'] ?? '' }}">
+    {{ $siteSettings['site_email'] ?? '' }}
+</a>
 
             <div class="footer-newsletter">
                 <h4>Lettre d'information</h4>

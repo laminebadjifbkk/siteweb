@@ -30,7 +30,7 @@
             color: #172033;
         }
 
-        .settings-card > p {
+        .settings-card>p {
             margin: 0 0 24px;
             color: #64748b;
             font-size: 14px;
@@ -233,11 +233,7 @@
             </div>
         @endif
 
-        <form
-            method="POST"
-            action="{{ route('admin.settings.update') }}"
-            enctype="multipart/form-data"
-        >
+        <form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
@@ -257,49 +253,26 @@
 
                     <div class="settings-field full">
                         <label for="site_ministry">Ministère de tutelle</label>
-                        <input
-                            type="text"
-                            id="site_ministry"
-                            name="site_ministry"
-                            value="{{ old('site_ministry', $settings['site_ministry']) }}"
-                            maxlength="180"
-                            required
-                        >
+                        <input type="text" id="site_ministry" name="site_ministry"
+                            value="{{ old('site_ministry', $settings['site_ministry']) }}" maxlength="180" required>
                     </div>
 
                     <div class="settings-field full">
                         <label for="site_name">Nom officiel de l'institution</label>
-                        <input
-                            type="text"
-                            id="site_name"
-                            name="site_name"
-                            value="{{ old('site_name', $settings['site_name']) }}"
-                            maxlength="180"
-                            required
-                        >
+                        <input type="text" id="site_name" name="site_name"
+                            value="{{ old('site_name', $settings['site_name']) }}" maxlength="180" required>
                     </div>
 
                     <div class="settings-field">
                         <label for="site_acronym">Sigle</label>
-                        <input
-                            type="text"
-                            id="site_acronym"
-                            name="site_acronym"
-                            value="{{ old('site_acronym', $settings['site_acronym']) }}"
-                            maxlength="30"
-                            required
-                        >
+                        <input type="text" id="site_acronym" name="site_acronym"
+                            value="{{ old('site_acronym', $settings['site_acronym']) }}" maxlength="30" required>
                     </div>
 
                     <div class="settings-field">
                         <label for="site_motto">Devise institutionnelle</label>
-                        <input
-                            type="text"
-                            id="site_motto"
-                            name="site_motto"
-                            value="{{ old('site_motto', $settings['site_motto']) }}"
-                            maxlength="180"
-                        >
+                        <input type="text" id="site_motto" name="site_motto"
+                            value="{{ old('site_motto', $settings['site_motto']) }}" maxlength="180">
                     </div>
                 </div>
             </section>
@@ -318,12 +291,8 @@
 
                 <div class="settings-field">
                     <label for="site_description">Description institutionnelle</label>
-                    <textarea
-                        id="site_description"
-                        name="site_description"
-                        maxlength="3000"
-                        placeholder="Présentez l'institution, son rôle et son positionnement..."
-                    >{{ old('site_description', $settings['site_description']) }}</textarea>
+                    <textarea id="site_description" name="site_description" maxlength="3000"
+                        placeholder="Présentez l'institution, son rôle et son positionnement...">{{ old('site_description', $settings['site_description']) }}</textarea>
 
                     <span class="settings-help">
                         Maximum 3 000 caractères. Privilégiez un texte clair,
@@ -345,12 +314,8 @@
 
                 <div class="settings-field">
                     <label for="site_mission">Mission principale</label>
-                    <textarea
-                        id="site_mission"
-                        name="site_mission"
-                        maxlength="5000"
-                        placeholder="Saisissez ici la formulation officielle de la mission de l'ONFP..."
-                    >{{ old('site_mission', $settings['site_mission']) }}</textarea>
+                    <textarea id="site_mission" name="site_mission" maxlength="5000"
+                        placeholder="Saisissez ici la formulation officielle de la mission de l'ONFP...">{{ old('site_mission', $settings['site_mission']) }}</textarea>
 
                     <span class="settings-help">
                         Utilisez de préférence la formulation institutionnelle
@@ -372,13 +337,8 @@
 
                 <div class="settings-field">
                     <label for="site_objectives">Liste des objectifs</label>
-                    <textarea
-                        class="list-input"
-                        id="site_objectives"
-                        name="site_objectives"
-                        maxlength="5000"
-                        placeholder="Premier objectif&#10;Deuxième objectif&#10;Troisième objectif"
-                    >{{ old('site_objectives', $settings['site_objectives']) }}</textarea>
+                    <textarea class="list-input" id="site_objectives" name="site_objectives" maxlength="5000"
+                        placeholder="Premier objectif&#10;Deuxième objectif&#10;Troisième objectif">{{ old('site_objectives', $settings['site_objectives']) }}</textarea>
 
                     <span class="settings-help">
                         Conseil : saisissez un objectif par ligne. Évitez les
@@ -402,13 +362,8 @@
 
                 <div class="settings-field">
                     <label for="site_attributions">Liste des attributions</label>
-                    <textarea
-                        class="list-input"
-                        id="site_attributions"
-                        name="site_attributions"
-                        maxlength="5000"
-                        placeholder="Première attribution&#10;Deuxième attribution&#10;Troisième attribution"
-                    >{{ old('site_attributions', $settings['site_attributions']) }}</textarea>
+                    <textarea class="list-input" id="site_attributions" name="site_attributions" maxlength="5000"
+                        placeholder="Première attribution&#10;Deuxième attribution&#10;Troisième attribution">{{ old('site_attributions', $settings['site_attributions']) }}</textarea>
 
                     <span class="settings-help">
                         Une attribution par ligne. Renseignez uniquement les
@@ -430,19 +385,96 @@
 
                 <div class="settings-field">
                     <label for="site_intervention_areas">Liste des domaines</label>
-                    <textarea
-                        class="list-input"
-                        id="site_intervention_areas"
-                        name="site_intervention_areas"
+                    <textarea class="list-input" id="site_intervention_areas" name="site_intervention_areas"
                         maxlength="5000"
-                        placeholder="Premier domaine&#10;Deuxième domaine&#10;Troisième domaine"
-                    >{{ old('site_intervention_areas', $settings['site_intervention_areas']) }}</textarea>
+                        placeholder="Premier domaine&#10;Deuxième domaine&#10;Troisième domaine">{{ old('site_intervention_areas', $settings['site_intervention_areas']) }}</textarea>
 
                     <span class="settings-help">
                         Un domaine par ligne. Cette organisation facilitera
                         leur présentation sous forme de liste ou de blocs
                         sur le site public.
                     </span>
+                </div>
+            </section>
+
+            {{-- COORDONNÉES ET CONTACTS --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">7</span>
+                    <h2>Coordonnées et contacts</h2>
+                </div>
+
+                <p>
+                    Informations officielles permettant au public, aux partenaires
+                    et aux bénéficiaires de contacter et de localiser l'ONFP.
+                </p>
+
+                <div class="settings-grid">
+
+                    <div class="settings-field full">
+                        <label for="site_address">Adresse du siège</label>
+                        <input type="text" id="site_address" name="site_address"
+                            value="{{ old('site_address', $settings['site_address']) }}" maxlength="255"
+                            placeholder="Adresse officielle du siège de l'ONFP">
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_postal_code">Code postal</label>
+                        <input type="text" id="site_postal_code" name="site_postal_code"
+                            value="{{ old('site_postal_code', $settings['site_postal_code']) }}" maxlength="20">
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_city">Ville</label>
+                        <input type="text" id="site_city" name="site_city"
+                            value="{{ old('site_city', $settings['site_city']) }}" maxlength="100" placeholder="Dakar">
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_region">Région</label>
+                        <input type="text" id="site_region" name="site_region"
+                            value="{{ old('site_region', $settings['site_region']) }}" maxlength="100"
+                            placeholder="Région de Dakar">
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_phone">Téléphone principal</label>
+                        <input type="tel" id="site_phone" name="site_phone"
+                            value="{{ old('site_phone', $settings['site_phone']) }}" maxlength="30"
+                            placeholder="+221 XX XXX XX XX">
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_phone_secondary">Téléphone secondaire</label>
+                        <input type="tel" id="site_phone_secondary" name="site_phone_secondary"
+                            value="{{ old('site_phone_secondary', $settings['site_phone_secondary']) }}" maxlength="30"
+                            placeholder="+221 XX XXX XX XX">
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_email">Adresse e-mail officielle</label>
+                        <input type="email" id="site_email" name="site_email"
+                            value="{{ old('site_email', $settings['site_email']) }}" maxlength="180"
+                            placeholder="contact@onfp.sn">
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="site_email_secondary">Adresse e-mail secondaire</label>
+                        <input type="email" id="site_email_secondary" name="site_email_secondary"
+                            value="{{ old('site_email_secondary', $settings['site_email_secondary']) }}" maxlength="180"
+                            placeholder="Adresse e-mail secondaire">
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_opening_hours">Horaires d'ouverture</label>
+                        <textarea id="site_opening_hours" name="site_opening_hours" maxlength="1000"
+                            placeholder="Exemple :&#10;Lundi au vendredi : 8h00 - 17h00">{{ old('site_opening_hours', $settings['site_opening_hours']) }}</textarea>
+
+                        <span class="settings-help">
+                            Indiquez les horaires officiels d'accueil du public.
+                        </span>
+                    </div>
+
                 </div>
             </section>
 
@@ -461,12 +493,7 @@
                 <div class="settings-grid">
                     <div class="settings-field">
                         <label for="site_logo">Nouveau logo</label>
-                        <input
-                            type="file"
-                            id="site_logo"
-                            name="site_logo"
-                            accept=".png,.jpg,.jpeg,.webp"
-                        >
+                        <input type="file" id="site_logo" name="site_logo" accept=".png,.jpg,.jpeg,.webp">
                         <span class="settings-help">
                             PNG, JPG, JPEG ou WebP. Taille maximale : 4 Mo.
                         </span>
@@ -476,10 +503,7 @@
                         <label>Logo actuellement enregistré</label>
                         <div class="settings-preview">
                             @if ($settings['site_logo'])
-                                <img
-                                    src="{{ asset('storage/' . $settings['site_logo']) }}"
-                                    alt="Logo actuel de l'ONFP"
-                                >
+                                <img src="{{ asset('storage/' . $settings['site_logo']) }}" alt="Logo actuel de l'ONFP">
                             @else
                                 <span class="settings-help">
                                     Aucun logo enregistré.
@@ -504,12 +528,7 @@
                 <div class="settings-grid">
                     <div class="settings-field">
                         <label for="site_favicon">Nouveau favicon</label>
-                        <input
-                            type="file"
-                            id="site_favicon"
-                            name="site_favicon"
-                            accept=".png,.jpg,.jpeg,.webp,.ico"
-                        >
+                        <input type="file" id="site_favicon" name="site_favicon" accept=".png,.jpg,.jpeg,.webp,.ico">
                         <span class="settings-help">
                             PNG, JPG, JPEG, WebP ou ICO. Taille maximale : 2 Mo.
                         </span>
@@ -519,10 +538,7 @@
                         <label>Favicon actuellement enregistré</label>
                         <div class="settings-preview">
                             @if ($settings['site_favicon'])
-                                <img
-                                    src="{{ asset('storage/' . $settings['site_favicon']) }}"
-                                    alt="Favicon actuel"
-                                >
+                                <img src="{{ asset('storage/' . $settings['site_favicon']) }}" alt="Favicon actuel">
                             @else
                                 <span class="settings-help">
                                     Aucun favicon enregistré.

@@ -267,7 +267,11 @@
         <div class="offre-liens"><a class="btn btn-green btn-sm" href="{{ url('missions') }}#construction">En savoir plus</a><a class="btn btn-outline btn-sm" href="{{ url('contact') }}">Nous contacter</a></div>
       </article>
     </div>
-    <p class="offres-contact"><strong>Besoin d'orientation ?</strong> Appelez le <a href="tel:+221338279251">+221 33 827 92 51</a>, écrivez à <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a> ou rapprochez-vous de votre <a href="{{ route('poles-regionaux') }}">pôle régional</a>.</p>
+    <p class="offres-contact"><strong>Besoin d'orientation ?</strong> Appelez le <a href="tel:{{ $siteSettings['site_phone'] ?? '' }}">
+    {{ $siteSettings['site_phone'] ?? '' }}
+</a>, écrivez à <a href="mailto:{{ $siteSettings['site_email'] ?? '' }}">
+    {{ $siteSettings['site_email'] ?? '' }}
+</a> ou rapprochez-vous de votre <a href="{{ route('poles-regionaux') }}">pôle régional</a>.</p>
   </div>
 </section>
 
