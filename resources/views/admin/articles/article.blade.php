@@ -1,22 +1,72 @@
 <!DOCTYPE html>
 <html lang="fr">
 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{{ $article->meta_title ?: $article->title }} - ONFP</title>
+    @php
+        $seoTitle = trim(strip_tags((string) ($article->meta_title ?: $article->title)));
+        $seoTitle = $seoTitle . ' - ONFP';
 
-    <meta name="description"
-        content="{{ $article->meta_description ?: Str::limit(strip_tags($article->excerpt ?? ''), 160) }}">
+        $seoDescription = $article->meta_description
+            ?: Str::limit(strip_tags($article->excerpt ?: ''), 160);
 
-    @unless ($article->seo_index)
-        <meta name="robots" content="noindex">
-    @endunless
+        $seoDescription = trim(preg_replace('/\s+/', ' ', strip_tags($seoDescription)));
 
-    @if(!empty($siteSettings['site_favicon']))
-    <link rel="icon" href="{{ asset('storage/' . $siteSettings['site_favicon']) }}">
-@endif
+        // Photo principale de l'article.
+        // Image institutionnelle en secours si aucune photo n'est renseignée.
+        $seoImagePath = $article->featured_image
+            ?: ($siteSettings['site_og_image'] ?? null);
+
+        $seoImageUrl = $seoImagePath
+            ? asset('storage/' . ltrim($seoImagePath, '/'))
+            : null;
+
+        $seoCanonical = url()->current();
+
+        $seoImageAlt = $article->image_alt ?: $article->title;
+        $seoIndexable = (bool) $article->seo_index;
+    @endphp
+
+    <title>{{ $seoTitle }}</title>
+
+    <meta name="description" content="{{ $seoDescription }}">
+
+    <meta name="robots"
+        content="{{ $seoIndexable ? 'index, follow' : 'noindex, nofollow' }}">
+
+    <link rel="canonical" href="{{ $seoCanonical }}">
+
+    {{-- Open Graph : WhatsApp, Facebook, LinkedIn --}}
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Office National de Formation Professionnelle">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ $seoCanonical }}">
+    <meta property="og:locale" content="fr_SN">
+
+    @if ($seoImageUrl)
+        <meta property="og:image" content="{{ $seoImageUrl }}">
+        <meta property="og:image:secure_url" content="{{ $seoImageUrl }}">
+        <meta property="og:image:alt" content="{{ $seoImageAlt }}">
+        <meta property="og:image:type" content="image/jpeg">
+    @endif
+
+    {{-- Twitter / X --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+
+    @if ($seoImageUrl)
+        <meta name="twitter:image" content="{{ $seoImageUrl }}">
+        <meta name="twitter:image:alt" content="{{ $seoImageAlt }}">
+    @endif
+
+    @if (!empty($siteSettings['site_favicon']))
+        <link rel="icon" href="{{ asset('storage/' . $siteSettings['site_favicon']) }}">
+    @endif
 
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
