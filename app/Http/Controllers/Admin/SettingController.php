@@ -43,6 +43,12 @@ class SettingController extends Controller
             'site_email' => 'onfp@onfp.sn',
             'site_email_secondary' => 'lamine.badji@onfp.sn',
             'site_opening_hours' => '08h-17h',
+            'site_facebook' => 'https://www.facebook.com/profile.php?id=61566912421177',
+            'site_linkedin' => 'https://www.linkedin.com/company/104719756/admin/dashboard/',
+            'site_x' => 'https://x.com/ONFP_Officiel/',
+            'site_youtube' => 'https://www.youtube.com/@CelluleCommunicationONFP',
+            'site_instagram' => 'https://www.instagram.com/onfp.sn/',
+            'site_whatsapp' => 'https://wa.me/221772911838',
         ];
 
         return view('admin.settings.index', [
@@ -73,6 +79,12 @@ class SettingController extends Controller
             'site_email' => ['nullable', 'email', 'max:180'],
             'site_email_secondary' => ['nullable', 'email', 'max:180'],
             'site_opening_hours' => ['nullable', 'string', 'max:1000'],
+            'site_facebook' => ['nullable', 'url:http,https', 'max:255'],
+            'site_linkedin' => ['nullable', 'url:http,https', 'max:255'],
+            'site_x' => ['nullable', 'url:http,https', 'max:255'],
+            'site_youtube' => ['nullable', 'url:http,https', 'max:255'],
+            'site_instagram' => ['nullable', 'url:http,https', 'max:255'],
+            'site_whatsapp' => ['nullable', 'url:http,https', 'max:255'],
 
             'site_logo' => [
                 'nullable',
@@ -132,6 +144,12 @@ class SettingController extends Controller
                     'site_email',
                     'site_email_secondary',
                     'site_opening_hours',
+                    'site_facebook',
+                    'site_linkedin',
+                    'site_x',
+                    'site_youtube',
+                    'site_instagram',
+                    'site_whatsapp',
                 ];
 
                 foreach ($textSettings as $key) {

@@ -478,10 +478,74 @@
                 </div>
             </section>
 
+
+            {{-- RÉSEAUX SOCIAUX --}}
+            <section class="settings-card">
+                <div class="settings-section-heading">
+                    <span class="settings-section-number">8</span>
+                    <h2>Réseaux sociaux</h2>
+                </div>
+
+                <p>
+                    Gérez les liens vers les comptes officiels de l'ONFP.
+                    Les réseaux non renseignés ne seront pas affichés sur le site public.
+                </p>
+
+                <div class="settings-grid">
+
+                    <div class="settings-field full">
+                        <label for="site_facebook">Facebook</label>
+                        <input type="url" id="site_facebook" name="site_facebook"
+                            value="{{ old('site_facebook', $settings['site_facebook']) }}" maxlength="255"
+                            placeholder="https://www.facebook.com/...">
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_linkedin">LinkedIn</label>
+                        <input type="url" id="site_linkedin" name="site_linkedin"
+                            value="{{ old('site_linkedin', $settings['site_linkedin']) }}" maxlength="255"
+                            placeholder="https://www.linkedin.com/company/...">
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_x">X (anciennement Twitter)</label>
+                        <input type="url" id="site_x" name="site_x" value="{{ old('site_x', $settings['site_x']) }}"
+                            maxlength="255" placeholder="https://x.com/...">
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_youtube">YouTube</label>
+                        <input type="url" id="site_youtube" name="site_youtube"
+                            value="{{ old('site_youtube', $settings['site_youtube']) }}" maxlength="255"
+                            placeholder="https://www.youtube.com/@...">
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_instagram">Instagram</label>
+                        <input type="url" id="site_instagram" name="site_instagram"
+                            value="{{ old('site_instagram', $settings['site_instagram']) }}" maxlength="255"
+                            placeholder="https://www.instagram.com/...">
+                    </div>
+
+                    <div class="settings-field full">
+                        <label for="site_whatsapp">WhatsApp</label>
+                        <input type="url" id="site_whatsapp" name="site_whatsapp"
+                            value="{{ old('site_whatsapp', $settings['site_whatsapp']) }}" maxlength="255"
+                            placeholder="https://wa.me/221...">
+
+                        <span class="settings-help">
+                            Utilisez un lien WhatsApp au format https://wa.me/221XXXXXXXXX,
+                            avec l'indicatif du pays et sans espaces.
+                        </span>
+                    </div>
+
+                </div>
+            </section>
+
             {{-- LOGO --}}
             <section class="settings-card">
                 <div class="settings-section-heading">
-                    <span class="settings-section-number">7</span>
+                    <span class="settings-section-number">9</span>
                     <h2>Logo institutionnel</h2>
                 </div>
 
@@ -517,7 +581,7 @@
             {{-- FAVICON --}}
             <section class="settings-card">
                 <div class="settings-section-heading">
-                    <span class="settings-section-number">8</span>
+                    <span class="settings-section-number">10</span>
                     <h2>Favicon</h2>
                 </div>
 
