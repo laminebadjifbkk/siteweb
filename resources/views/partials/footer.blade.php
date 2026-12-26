@@ -106,59 +106,106 @@
         </div>
 
         {{-- CONTACT ET NEWSLETTER --}}
+
+        {{-- CONTACT ET NEWSLETTER --}}
         <div class="fcol footer-contact">
-            <h4>Contact</h4>
 
-            <span>
-                Sipres 1, lot 2 - 2 voies Liberté 6,
-                extension VDN<br>
-                Dakar, Sénégal
-            </span>
+            <h4>CONTACT</h4>
 
-            <a href="tel:+221338279251"><div style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
-    @if(!empty($siteSettings['site_phone']))
-        <a href="tel:{{ preg_replace('/\s+/', '', $siteSettings['site_phone']) }}">
-            {{ $siteSettings['site_phone'] }}
-        </a>
-    @endif
+            {{-- ADRESSE --}}
+            @if(
+                    !empty($siteSettings['site_address']) ||
+                    !empty($siteSettings['site_city']) ||
+                    !empty($siteSettings['site_region'])
+                )
+                <address class="site-address">
+                    @if(!empty($siteSettings['site_address']))
+                        <span>{{ $siteSettings['site_address'] }}</span>
+                    @endif
 
-    @if(!empty($siteSettings['site_phone']) && !empty($siteSettings['site_phone_secondary']))
-        <span>/</span>
-    @endif
+                    @if(!empty($siteSettings['site_postal_code']) || !empty($siteSettings['site_city']))
+                        <span>
+                            {{ $siteSettings['site_postal_code'] ?? '' }}
+                            {{ $siteSettings['site_city'] ?? '' }}
+                        </span>
+                    @endif
 
-    @if(!empty($siteSettings['site_phone_secondary']))
-        <a href="tel:{{ preg_replace('/\s+/', '', $siteSettings['site_phone_secondary']) }}">
-            {{ $siteSettings['site_phone_secondary'] }}
-        </a>
-    @endif
-</div></a>
-            <a href="mailto:{{ $siteSettings['site_email'] ?? '' }}">
-    {{ $siteSettings['site_email'] ?? '' }}
-</a>
+                    {{-- @if(!empty($siteSettings['site_region']))
+                        <span>{{ $siteSettings['site_region'] }}</span>
+                    @endif --}}
+                </address>
+            @endif
 
+            {{-- TELEPHONES --}}
+            @if(!empty($siteSettings['site_phone']) || !empty($siteSettings['site_phone_secondary']))
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone"></i>
+
+                    <div class="footer-contact-values">
+                        @if(!empty($siteSettings['site_phone']))
+                            <a href="tel:{{ preg_replace('/[^\d+]/', '', $siteSettings['site_phone']) }}">
+                                {{ $siteSettings['site_phone'] }}
+                            </a>
+                        @endif
+
+                        @if(!empty($siteSettings['site_phone_secondary']))
+                            @if(!empty($siteSettings['site_phone']))
+                                <span>/</span>
+                            @endif
+
+                            <a href="tel:{{ preg_replace('/[^\d+]/', '', $siteSettings['site_phone_secondary']) }}">
+                                {{ $siteSettings['site_phone_secondary'] }}
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            @endif
+
+            {{-- EMAILS --}}
+            @if(!empty($siteSettings['site_email']) || !empty($siteSettings['site_email_secondary']))
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope"></i>
+
+                    <div class="footer-contact-values">
+                        @if(!empty($siteSettings['site_email']))
+                            <a href="mailto:{{ $siteSettings['site_email'] }}">
+                                {{ $siteSettings['site_email'] }}
+                            </a>
+                        @endif
+
+                        @if(!empty($siteSettings['site_email_secondary']))
+                            <a href="mailto:{{ $siteSettings['site_email_secondary'] }}">
+                                {{ $siteSettings['site_email_secondary'] }}
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            @endif
+
+            {{-- HORAIRES --}}
+            @if(!empty($siteSettings['site_opening_hours']))
+                <div class="footer-contact-item">
+                    <i class="fas fa-clock"></i>
+
+                    <div>
+                        <strong>Horaires d'ouverture</strong>
+
+                        <div class="site-opening-hours">
+                            {!! nl2br(e($siteSettings['site_opening_hours'])) !!}
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- NEWSLETTER --}}
             <div class="footer-newsletter">
-                <h4>Lettre d'information</h4>
+
+                <h4>LETTRE D'INFORMATION</h4>
 
                 <p>
                     Recevez les actualités et les informations
                     de l'ONFP directement par e-mail.
                 </p>
-
-                {{-- <form class="newsletter" action="#" method="POST">
-
-                    @csrf
-
-                    <label class="sr-only" for="nl-email">
-                        Votre adresse e-mail
-                    </label>
-
-                    <input id="nl-email" type="email" name="email" placeholder="Votre adresse e-mail"
-                        autocomplete="email" required>
-
-                    <button class="btn btn-solid btn-sm" type="submit">
-                        S'inscrire
-                    </button>
-                </form> --}}
 
                 <form class="newsletter" action="{{ route('newsletter.subscribe') }}" method="POST">
 
@@ -173,13 +220,16 @@
 
                     <div
                         style="display:flex; align-items:flex-start; gap:8px; margin:10px 0; font-size:12px; line-height:1.5;">
+
                         <input id="nl-consent-footer" type="checkbox" name="consent" value="1" required
                             style="width:14px; height:14px; flex-shrink:0; margin:2px 0 0;">
 
                         <label for="nl-consent-footer" style="margin:0;">
                             J'accepte de recevoir les informations de l'ONFP par e-mail.
                         </label>
+
                     </div>
+
                     <button class="btn btn-solid btn-sm" type="submit">
                         S'inscrire
                     </button>
@@ -190,8 +240,11 @@
                     Votre adresse sera utilisée uniquement
                     pour les communications de l'ONFP.
                 </small>
+
             </div>
+
         </div>
+
     </div>
 
     {{-- PIED DE PAGE --}}

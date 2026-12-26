@@ -2503,3 +2503,36 @@ footer.site {
         scroll-behavior: auto !important;
     }
 }
+
+.site-address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+
+.footer-contact-item>i {
+    color: #F28500;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.footer-contact-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.site-opening-hours {
+    line-height: 1.8;
+    margin-top: 4px;
+}
