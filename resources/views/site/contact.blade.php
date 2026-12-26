@@ -381,7 +381,7 @@
                 <a href="tel:+221338279251">+221 33 827 92 51</a>
                 <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
                 <h4 style="margin-top:22px">Lettre d'information</h4>
-                
+
             </div>
         </div>
         <div class="foot-bottom">
