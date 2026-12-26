@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Administration-Tableau de bord')</title>
+    @if(!empty($siteSettings['site_favicon']))
+        <link rel="icon" href="{{ asset('storage/' . $siteSettings['site_favicon']) }}">
+    @endif
     <style>
         :root {
             --bg: #f2f4f6;

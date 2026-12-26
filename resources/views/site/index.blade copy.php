@@ -16,7 +16,9 @@
     <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
     <meta property="og:locale" content="fr_SN">
     <link rel="canonical" href="https://www.onfp.sn/">
-    <link rel="icon" href="{{ asset('assets/img/favicon.ico') }}" sizes="any">
+    @if(!empty($siteSettings['site_favicon']))
+    <link rel="icon" href="{{ asset('storage/' . $siteSettings['site_favicon']) }}">
+@endif
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon-32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">

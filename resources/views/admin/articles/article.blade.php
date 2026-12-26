@@ -14,7 +14,9 @@
         <meta name="robots" content="noindex">
     @endunless
 
-    <link rel="icon" href="{{ asset('assets/img/favicon.ico') }}" sizes="any">
+    @if(!empty($siteSettings['site_favicon']))
+    <link rel="icon" href="{{ asset('storage/' . $siteSettings['site_favicon']) }}">
+@endif
 
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"

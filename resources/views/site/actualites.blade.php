@@ -21,7 +21,9 @@
 
     <link rel="canonical" href="{{ url()->current() }}">
 
-    <link rel="icon" href="{{ asset('assets/img/favicon.ico') }}" sizes="any">
+    @if(!empty($siteSettings['site_favicon']))
+    <link rel="icon" href="{{ asset('storage/' . $siteSettings['site_favicon']) }}">
+@endif
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon-32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
 

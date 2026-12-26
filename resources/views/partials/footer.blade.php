@@ -9,7 +9,11 @@
 
         {{-- IDENTITE ONFP --}}
         <div class="footer-brand">
-            <img src="{{ asset('assets/img/ONFP_logo_header.svg') }}" alt="Logo ONFP" width="81" height="84">
+
+            @if(!empty($siteSettings['site_logo']))
+                <img src="{{ asset('storage/' . $siteSettings['site_logo']) }}"
+                    alt="{{ $siteSettings['site_name'] ?? 'ONFP' }}">
+            @endif
 
             <p>
                 Établissement public créé par la loi n°86-44 du 11 août 1986,

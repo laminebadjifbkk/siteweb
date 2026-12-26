@@ -16,7 +16,9 @@
     <meta property="og:image" content="https://www.onfp.sn/assets/img/logo-onfp.png">
     <meta property="og:locale" content="fr_SN">
     <link rel="canonical" href="{{ route('poles-regionaux') }}">
-    <link rel="icon" href="{{ asset('assets/img/favicon.ico') }}" sizes="any">
+    @if(!empty($siteSettings['site_favicon']))
+    <link rel="icon" href="{{ asset('storage/' . $siteSettings['site_favicon']) }}">
+@endif
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon-32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -616,7 +618,7 @@
                 <a href="tel:+221338279251">+221 33 827 92 51</a>
                 <a href="mailto:onfp@onfp.sn">onfp@onfp.sn</a>
                 <h4 style="margin-top:22px">Lettre d'information</h4>
-                
+
             </div>
         </div>
         <div class="foot-bottom">

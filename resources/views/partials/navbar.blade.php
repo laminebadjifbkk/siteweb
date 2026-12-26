@@ -203,8 +203,12 @@
 <header class="site">
     <div class="container nav-wrap">
         <a class="brand" href="{{ route('home') }}" aria-label="ONFP-Accueil">
-            <img src="{{ asset('assets/img/ONFP_logo_header.svg') }}"
-                alt="Logo ONFP-Office National de Formation Professionnelle" width="64" height="67">
+            {{-- <img src="{{ asset('assets/img/ONFP_logo_header.svg') }}"
+                alt="Logo ONFP-Office National de Formation Professionnelle" width="64" height="67"> --}}
+            @if(!empty($siteSettings['site_logo']))
+                <img src="{{ asset('storage/' . $siteSettings['site_logo']) }}"
+                    alt="{{ $siteSettings['site_name'] ?? 'ONFP' }}" style="height: 40px; width: auto;">
+            @endif
         </a>
         <nav class="main" aria-label="Navigation principale">
             <ul>
