@@ -34,8 +34,7 @@
 
     <meta name="description" content="{{ $seoDescription }}">
 
-    <meta name="robots"
-        content="{{ $seoIndexable ? 'index, follow' : 'noindex, nofollow' }}">
+    <meta name="robots" content="{{ $seoIndexable ? 'index, follow' : 'noindex, nofollow' }}">
 
     <link rel="canonical" href="{{ $seoCanonical }}">
 
@@ -651,31 +650,77 @@
             }
         }
 
-
         /* =========================================
-   PARTAGE ARTICLE
+   PARTAGE DE L'ARTICLE
 ========================================= */
 
         .article-share {
+            position: relative;
             margin-top: 42px;
-            padding: 25px;
-            background: #F7F8FA;
+            padding: 28px;
+            background: linear-gradient(135deg, #F8FAFC 0%, #FFF8EF 100%);
             border: 1px solid #E9EDF1;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .article-share::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #F28500;
+        }
+
+        .share-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .share-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             border-radius: 12px;
+            background: rgba(242, 133, 0, .12);
+            color: #E57C00;
+            font-size: 20px;
         }
 
-        .article-share h2 {
-            margin: 0 0 7px;
-            color: #263746;
-            font-family: 'Manrope', sans-serif;
-            font-size: 19px;
+        .share-heading {
+            min-width: 0;
+        }
+
+        .share-eyebrow {
+            display: block;
+            margin-bottom: 5px;
+            color: #C66D00;
+            font-size: 10px;
             font-weight: 800;
+            letter-spacing: 1.1px;
         }
 
-        .article-share>p {
-            margin: 0 0 20px;
+        .share-heading h2 {
+            margin: 0 0 7px;
+            color: #202B38;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .share-heading p {
+            margin: 0;
             color: #77818D;
             font-size: 13px;
+            line-height: 1.7;
         }
 
         .share-buttons {
@@ -685,68 +730,110 @@
         }
 
         .share-btn {
-            min-height: 43px;
+            min-height: 45px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 9px;
-            padding: 10px 17px;
-            border: 0;
-            border-radius: 6px;
+            padding: 11px 17px;
+            border: 1px solid transparent;
+            border-radius: 8px;
             color: #fff;
             font-family: 'Manrope', sans-serif;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 800;
             text-decoration: none;
             cursor: pointer;
-            transition: transform .2s ease, opacity .2s ease;
+            transition: transform .2s ease, box-shadow .2s ease,
+                background .2s ease;
+        }
+
+        .share-btn i {
+            font-size: 16px;
         }
 
         .share-btn:hover {
             color: #fff;
-            opacity: .9;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(25, 40, 55, .13);
+        }
+
+        .share-btn:focus-visible {
+            outline: 3px solid rgba(242, 133, 0, .35);
+            outline-offset: 3px;
         }
 
         .share-facebook {
-            background: #4267A9;
+            background: #1877F2;
         }
 
         .share-x {
             background: #171717;
         }
 
-        .share-email {
-            background: #7B8490;
-        }
-
         .share-whatsapp {
             background: #20B96B;
         }
 
+        .share-email {
+            background: #526273;
+        }
+
         .share-copy {
-            background: #F28500;
+            background: #FFF;
+            color: #C66D00;
+            border-color: #F1C48F;
+        }
+
+        .share-copy:hover {
+            background: #FFF3E4;
+            color: #A95C00;
         }
 
         .copy-feedback {
             min-height: 18px;
-            margin: 10px 0 0 !important;
+            margin: 12px 0 0 !important;
             color: #218653 !important;
             font-size: 12px !important;
+            font-weight: 700;
         }
 
         @media (max-width: 600px) {
             .article-share {
-                padding: 18px;
+                padding: 22px 17px;
+            }
+
+            .share-header {
+                gap: 12px;
+            }
+
+            .share-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 17px;
+            }
+
+            .share-heading h2 {
+                font-size: 20px;
             }
 
             .share-buttons {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
             }
 
             .share-btn {
-                padding: 10px 8px;
+                min-width: 0;
+                padding: 11px 7px;
+                font-size: 11px;
+                gap: 7px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .share-buttons {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -1652,49 +1739,58 @@
                     </section>
 
                     {{-- PARTAGE DE L'ARTICLE --}}
-                    <section class="article-share" aria-label="Partager cet article">
+                    <section class="article-share" aria-label="Partager cette actualité">
 
-                        <h2>Vous avez aimé cet article ?</h2>
+                        <div class="share-header">
+                            <span class="share-icon">
+                                <i class="fas fa-share-alt" aria-hidden="true"></i>
+                            </span>
 
-                        <p>Partagez cette actualité autour de vous.</p>
+                            <div class="share-heading">
+                                <span class="share-eyebrow">FAITES CIRCULER L'INFORMATION</span>
+                                <h2>Partager cette actualité</h2>
+                                <p>Vous souhaitez faire connaître cette information ? Partagez-la avec votre réseau.</p>
+                            </div>
+                        </div>
 
                         <div class="share-buttons">
 
                             <a class="share-btn share-facebook"
-                                href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}"
-                                target="_blank" rel="noopener noreferrer">
+                                href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($seoCanonical) }}"
+                                target="_blank" rel="noopener noreferrer" aria-label="Partager sur Facebook">
                                 <i class="fab fa-facebook-f" aria-hidden="true"></i>
-                                Facebook
+                                <span>Facebook</span>
                             </a>
 
                             <a class="share-btn share-x"
-                                href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}&text={{ urlencode($article->title) }}"
-                                target="_blank" rel="noopener noreferrer">
+                                href="https://twitter.com/intent/tweet?url={{ urlencode($seoCanonical) }}&text={{ urlencode($article->title) }}"
+                                target="_blank" rel="noopener noreferrer" aria-label="Partager sur X">
                                 <i class="fab fa-x-twitter" aria-hidden="true"></i>
-                                Publier
-                            </a>
-
-                            <a class="share-btn share-email"
-                                href="mailto:?subject={{ rawurlencode($article->title) }}&body={{ rawurlencode(url()->current()) }}">
-                                <i class="far fa-envelope" aria-hidden="true"></i>
-                                E-mail
+                                <span>Partager sur X</span>
                             </a>
 
                             <a class="share-btn share-whatsapp"
-                                href="https://wa.me/?text={{ urlencode($article->title . ' - ' . url()->current()) }}"
-                                target="_blank" rel="noopener noreferrer">
+                                href="https://wa.me/?text={{ urlencode($article->title . ' - ' . $seoCanonical) }}"
+                                target="_blank" rel="noopener noreferrer" aria-label="Partager sur WhatsApp">
                                 <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                                WhatsApp
+                                <span>WhatsApp</span>
+                            </a>
+
+                            <a class="share-btn share-email"
+                                href="mailto:?subject={{ rawurlencode($article->title) }}&body={{ rawurlencode($seoCanonical) }}"
+                                aria-label="Partager par e-mail">
+                                <i class="far fa-envelope" aria-hidden="true"></i>
+                                <span>E-mail</span>
                             </a>
 
                             <button class="share-btn share-copy" type="button" id="copyArticleLink">
-                                <i class="fas fa-link" aria-hidden="true"></i>
-                                Copier le lien
+                                <i class="fas fa-copy" aria-hidden="true"></i>
+                                <span>Copier le lien</span>
                             </button>
 
                         </div>
 
-                        <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+                        <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
 
                     </section>
 
